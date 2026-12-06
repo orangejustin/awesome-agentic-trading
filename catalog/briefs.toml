@@ -313,13 +313,13 @@ tagline_zh = "Kalshi 与 Polymarket 预测市场代理工具包"
 audience_zh = "构建预测市场交易代理的开发者"
 limit_zh = "只有声明，没有公开回测或记录"
 
-[tradingview-api]
-tagline = "Unofficial TypeScript client for TradingView candles, indicators, screener and replay, with a look-ahead-guarded backtest module"
-audience = "Developers feeding TradingView data and indicator values to an agent"
-limit = "Unofficial, undocumented endpoints with Terms-of-Use risk; no root LICENSE file (package.json says ISC)"
-tagline_zh = "非官方的 TradingView TypeScript 客户端，可取 K 线、指标、选股器与回放数据，附防前视的回测模块"
-audience_zh = "希望把 TradingView 数据与指标值提供给智能体的开发者"
-limit_zh = "非官方，依赖未公开接口，存在条款风险；根目录无 LICENSE 文件（package.json 声明 ISC）"
+[tickwire]
+tagline = "TypeScript market toolkit for coding agents on official exchange and broker APIs: candles, watchers, backtests and guarded paper or live orders"
+audience = "Developers who want an agent to watch markets, backtest and trade through official venue APIs"
+limit = "Live orders reach real accounts once the trader opts in with limits; no per-order confirmation by default"
+tagline_zh = "面向编程智能体的 TypeScript 行情工具包，走交易所与券商官方接口：K 线、盯盘、回测，以及带防护的模拟或实盘下单"
+audience_zh = "想让智能体通过官方接口盯盘、回测和交易的开发者"
+limit_zh = "交易者设置限额并开启后即可向真实账户下单；默认不逐单确认"
 
 [tradingview-mcp]
 tagline = "MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts"
@@ -569,13 +569,13 @@ tagline_zh = "Kraken 官方命令行与 MCP 服务：实盘下单、出入金，
 audience_zh = "想把智能体接入 Kraken 账户、并先用同一套命令做模拟演练的开发者"
 limit_zh = "命令行实盘下单没有确认提示；MCP 的审批关卡取决于客户端，且可以关闭"
 
-[tradingview-mcp-data]
-tagline = "Headless MCP server for screeners, indicator reads and simple backtests, no TradingView account needed"
-audience = "Assistant users who want quick multi-exchange screens and technical reads in chat"
-limit = "Unofficial public endpoints with rate limits; README promotes a paid hosted tier; backtests unaudited"
-tagline_zh = "无需 TradingView 账户的 MCP 服务：筛选器、技术指标解读与简单回测"
-audience_zh = "想在对话中快速做多交易所筛选和技术面解读的助手用户"
-limit_zh = "依赖非官方公开接口且有限流；README 推广付费托管版；回测结果未经审计"
+[tradingmcp]
+tagline = "Headless MCP server for quotes, options, smart-money reads, walk-forward backtests and news sentiment from Yahoo Finance, CoinGecko and Marketaux"
+audience = "Assistant users who want quick quotes, options and technical reads in chat"
+limit = "Yahoo and CoinGecko data may be delayed; README promotes paid hosted tiers; backtests unaudited"
+tagline_zh = "无界面 MCP 服务：行情、期权、主力资金解读、滚动回测与新闻情绪，数据来自 Yahoo Finance、CoinGecko 与 Marketaux"
+audience_zh = "想在对话中快速查看行情、期权和技术面的助手用户"
+limit_zh = "Yahoo 与 CoinGecko 数据可能延迟；README 推广付费托管版；回测结果未经审计"
 
 [condor]
 tagline = "Telegram bot and dashboard with LLM agents that monitor and trade through a Hummingbot API deployment"
@@ -594,12 +594,12 @@ audience_zh = "想让智能体在 Bybit 账户上拥有下单权限、并先在�
 limit_zh = "不设 BYBIT_TESTNET=true 即为主网；高风险工具要求客户端能弹出确认表单；没有只读开关"
 
 [longbridge-mcp]
-tagline = "Longbridge's official MCP server: 164 tools for US and HK quotes, research, orders, DCA and grid trading"
+tagline = "Longbridge's official MCP server: 203 tools for US and HK quotes, research, orders, funds, DCA and grid trading"
 audience = "Builders who hold a Longbridge account and want an agent to research and place US or HK orders"
-limit = "Real account by default; orders need a confirmation code from a dry run; paper mode is opt-in; needs a Longbridge login"
-tagline_zh = "长桥官方 MCP 服务：164 个工具，覆盖美股港股行情、研究、下单、定投与网格"
+limit = "Real account by default; writes need a confirmation form or a code from a dry run; paper mode is opt-in"
+tagline_zh = "长桥官方 MCP 服务：203 个工具，覆盖美股港股行情、研究、下单、基金、定投与网格"
 audience_zh = "持有长桥账户、想让智能体做研究并下美股或港股订单的开发者"
-limit_zh = "默认作用于真实账户；下单须引用预演返回的确认码；模拟盘需手动开启；需要长桥账户登录"
+limit_zh = "默认作用于真实账户；写操作须经确认表单或引用预演返回的确认码；模拟盘需手动开启"
 
 [openalice]
 tagline = "Local workspace that gives Claude Code, Codex and other agents market tools and an approved order path"

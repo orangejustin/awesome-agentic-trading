@@ -15,7 +15,7 @@
 
 > 一份逐條核對過來源的指南，幫助你構建和評測**由 LLM 驅動的交易系統**：公開倉庫、論文、文章與貼文，按系統的五層組織：**資料層 → Agent 層 → 執行層 → Harness 層 → 應用層**。
 
-<!-- gen:headline -->80 個倉庫（66 個開源 · 6 個混合或受限授權 · 8 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline -->。每個倉庫條目都寫明做什麼、能否下單、採用什麼授權條款，以及最關鍵的限制；每篇論文都標明我們實際讀到了什麼程度。
+<!-- gen:headline -->80 個倉庫（67 個開源 · 6 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline -->。每個倉庫條目都寫明做什麼、能否下單、採用什麼授權條款，以及最關鍵的限制；每篇論文都標明我們實際讀到了什麼程度。
 
 **“核驗”指什麼。** 每個倉庫都在一個確定的提交上讀過：README、授權條款檔案，以及決定它能否下單的那幾行。這是*來源核查*：它說明倉庫裡有什麼，不說明策略有效，也不說明任何收益屬實。安裝專案、端到端跑通是更強的結論，只有頁面明確寫出時才成立（見[元件矩陣](docs/components.md)，英文）。程式每週重新檢查全部連結（[最新報告](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)）；條目上的核驗日期是人最後一次讀它的日期，程式不會改動。
 
@@ -68,9 +68,9 @@
 <!-- gen:stack -->
 | 層 | 回答的問題 | 倉庫 | 論文 | 文章 |
 |---|---|---|---|---|
-| [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 17 | 6 | 7 |
+| [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 16 | 6 | 7 |
 | [2. Agent 層](layers/agent.md) | 拿到訊號之後，結論是什麼？理由如何論證？ | 8 | 22 | 3 |
-| [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 15 | 3 | 10 |
+| [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 16 | 3 | 10 |
 | [4. Harness 層](layers/harness.md) | 結果是真的嗎？如果它不再成立，我們能及時發現嗎？ | 21 | 30 | 16 |
 | [5. 應用層](layers/application.md) | 它為使用者端到端完成什麼工作？ | 19 | 8 | 10 |
 <!-- /gen:stack -->
@@ -104,12 +104,11 @@
 
 > 智慧體知道什麼？什麼時候知道的？
 
-**17 個倉庫 · 6 篇論文 · 7 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/data.md)
+**16 個倉庫 · 6 篇論文 · 7 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/data.md)
 
 #### 行情與基本面資料
 
 - [OpenBB](https://github.com/openbq-org/OpenBB) — 面向 Python 與 AI 智慧體的開放金融資料整合平臺。 ⚠️ 只管取數，時點正確性需自己保證。
-- [TradingView-API](https://github.com/Mathieu2301/TradingView-API) ❓ `ISC` — 非官方的 TradingView TypeScript 客戶端，可取 K 線、指標、選股器與回放資料，附防前視的回測模組。 ⚠️ 非官方，依賴未公開介面，存在條款風險；根目錄無 LICENSE 檔案（package.json 宣告 ISC）
 - [AKShare](https://github.com/akfamily/akshare) 🧰 — 把中國及全球公開行情、宏觀與新聞資料取成 pandas，附面向 LLM 的 llms.txt。 ⚠️ 抓取型介面會隨網站改版失效；為當前資料而非時點資料；MCP 與 HTTP 介面由獨立的 AKTools 專案提供。
 
 #### 財報、新聞與文字
@@ -122,7 +121,7 @@
 
 #### 面向智慧體的資料服務（MCP）
 
-- [TradingView MCP (screener and data)](https://github.com/atilaahmettaner/tradingview-mcp) — 無需 TradingView 帳戶的 MCP 服務：篩選器、技術指標解讀與簡單回測。 ⚠️ 依賴非官方公開介面且有限流；README 推廣付費託管版；回測結果未經審計。
+- [TradingMCP](https://github.com/atilaahmettaner/tradingmcp) — 無介面 MCP 服務：行情、期權、主力資金解讀、滾動回測與新聞情緒，資料來自 Yahoo Finance、CoinGecko 與 Marketaux。 ⚠️ Yahoo 與 CoinGecko 資料可能延遲；README 推廣付費託管版；回測結果未經審計。
 - [Financial Datasets MCP Server](https://github.com/financial-datasets/mcp-server) ⚪ — 提供 Financial Datasets API 財務、價格與新聞的 MCP 伺服器。 ⚠️ 需要 Financial Datasets API 金鑰；最後提交於 2025-06-05。
 - [Massive MCP Server](https://github.com/massive-com/mcp_massive) — Massive（原 Polygon.io）行情 API 的官方 MCP 伺服器。 ⚠️ 作者標註為實驗性，且需要 API 金鑰。
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — 為 LLM 客戶端提供 Yahoo Finance 資料的 MCP 伺服器。 ⚠️ 基於 yfinance 當前資料而非時點存檔，不適合回測。
@@ -178,7 +177,7 @@
 
 > 決策如何安全地變成成交？
 
-**15 個倉庫 · 3 篇論文 · 10 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/execution.md)
+**16 個倉庫 · 3 篇論文 · 10 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/execution.md)
 
 #### 券商與交易場所工具
 
@@ -193,11 +192,12 @@
 - [Schwab MCP](https://github.com/jkoelker/schwab-mcp) [⚡](https://github.com/jkoelker/schwab-mcp/blob/95ab0d45907a12b93ba0008a2072ec282a0644c2/README.md?plain=1#L144-L162) — 嘉信理財（Schwab）社群版 MCP 服務：行情、期權鏈、持倉與下單，下單前需人工審批。 ⚠️ 非官方；審批後即對真實帳戶下單；需申請 Schwab 開發者應用。
 - [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp) [⚡](https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/tools/trade/createOrder.ts#L46-L51) — Bybit 官方 MCP 服務：約 400 個 V5 介面工具，覆蓋行情、下單、借貸和理財。 ⚠️ 不設 BYBIT_TESTNET=true 即為主網；高風險工具要求客戶端能彈出確認表單；沒有隻讀開關。
 - [tastytrade MCP](https://github.com/tastytrade/tastytrade-mcp) [⚡](https://github.com/tastytrade/tastytrade-mcp/blob/140dcb046127c45faa4f250ce8a049aa11d7248a/README.md?plain=1#L10-L19) — tastytrade 官方 MCP 服務：行情、期權鏈、持倉與下單。 ⚠️ 預設連線生產環境（真實資金）；應先用唯讀或沙箱模式。
-- [Longbridge MCP Server](https://github.com/longbridge/longbridge-mcp) [⚡](https://github.com/longbridge/longbridge-mcp/blob/3a2323253dcd4be2e0b28576ad693a30233a7933/README.md?plain=1#L139) — 長橋官方 MCP 服務：164 個工具，覆蓋美股港股行情、研究、下單、定投與網格。 ⚠️ 預設作用於真實帳戶；下單須引用預演返回的確認碼；模擬盤需手動開啟；需要長橋帳戶登入。
+- [Longbridge MCP Server](https://github.com/longbridge/longbridge-mcp) [⚡](https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/README.md?plain=1#L140) — 長橋官方 MCP 服務：203 個工具，覆蓋美股港股行情、研究、下單、基金、定投與網格。 ⚠️ 預設作用於真實帳戶；寫操作須經確認表單或引用預演返回的確認碼；模擬盤需手動開啟。
+- [TickWire](https://github.com/Mathieu2301/tickwire) [⚡](https://github.com/Mathieu2301/tickwire/blob/1e3019970e563934db46ee1c1a34785de4eff78f/docs/agents.md?plain=1#L307-L311) — 面向程式設計智慧體的 TypeScript 行情工具包，走交易所與券商官方介面：K 線、盯盤、回測，以及帶防護的模擬或實盤下單。 ⚠️ 交易者設定限額並開啟後即可向真實帳戶下單；預設不逐單確認。
 
 #### 交易引擎（回測與實盤同一套程式碼）
 
-- [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/a8786259f83c9787293adc456444bfd38c361df6/README.md?plain=1#L64) — 同一策略程式碼可用於回測與實盤的事件驅動引擎。 ⚠️ 通用引擎，非 LLM 專用，智慧體接入需自建。
+- [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L61) — 同一策略程式碼可用於回測與實盤的事件驅動引擎。 ⚠️ 通用引擎，非 LLM 專用，智慧體接入需自建。
 - [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L97) — 用於研究、回測與實盤交易的事件驅動交易引擎。 ⚠️ 通用引擎，非 LLM 專用，智慧體接入需自建。
 
 #### 從目標權重到訂單
@@ -282,7 +282,7 @@
 #### AI 基金與組合管理
 
 - [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) [📝](https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L57) — LLM 投資者智慧體在真實交易日上執行模擬基金，並支援歷史回測回放。 ⚠️ 作者宣告僅供教學；只有模擬基金，不下真實訂單；結果未經復現。
-- [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) [⚡](https://github.com/HKUDS/Vibe-Trading/blob/dbff8165f47401db4c3ec98acdf0577acdf87aa6/guides/capabilities.md?plain=1#L203-L205) — 個人交易智慧體全棧（CLI、MCP、Web）：投研、帶執行卡與驗證的回測、模擬帳戶，以及會對賬的實盤執行器。 ⚠️ 實盤券商連線有真實執行風險；未核對表現宣告；注意冒名社群與誘導錢包簽名的騙局。
+- [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) [⚡](https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L196-L198) — 個人交易智慧體全棧（CLI、MCP、Web）：投研、帶執行卡與驗證的回測、模擬帳戶，以及會對賬的實盤執行器。 ⚠️ 實盤券商連線有真實執行風險；未核對表現宣告；注意冒名社群與誘導錢包簽名的騙局。
 - [TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) [📝](https://github.com/hsliuping/TradingAgents-CN/blob/7f7afac61695d599edb7b579af004c236d940aa2/README.md?plain=1#L106) 🧩 `Apache-2.0 + proprietary` — 面向 A 股的 TradingAgents 社群衍生框架。 ⚠️ 混合授權：應用層僅原始碼可見，並非開源。
 - [QuantDinger](https://github.com/OpenByteInc/QuantDinger) [⚡](https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L124-L127) 🧩 `Apache-2.0 + source-available clients` — 自託管的 AI 研究、回測與實盤交易後端，帶智慧體閘道器和 MCP 服務。 ⚠️ 可下真實訂單；智慧體預設僅限模擬。網頁和移動端為原始碼可見授權，並非 Apache-2.0。
 
