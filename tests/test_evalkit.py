@@ -38,6 +38,14 @@ class MinTrackRecord(unittest.TestCase):
         fat = stats.min_track_record_years(1.0, skew=-1.0, kurt=8.0)
         self.assertGreater(fat, base)
 
+    def test_detecting_a_true_sharpe_needs_a_longer_record_than_clearing_the_bar_once(self):
+        # docs/06: an observed Sharpe of 1 clears a one-sided 95% test after 2.7 years; detecting a
+        # true Sharpe of 1 four times out of five takes about 6.2.
+        self.assertAlmostEqual(stats.min_track_record_years(1.0), 2.71, places=2)
+        self.assertAlmostEqual(stats.min_track_record_years(1.0, power=0.8), 6.2, places=1)
+        self.assertAlmostEqual(stats.min_track_record_years(1.0, power=0.5),
+                               stats.min_track_record_years(1.0), places=9)
+
     def test_larger_benchmark_needs_longer(self):
         self.assertGreater(stats.min_track_record_years(1.5, 1.0), stats.min_track_record_years(1.5, 0.0))
 

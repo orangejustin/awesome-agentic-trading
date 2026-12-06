@@ -44,7 +44,7 @@ The practical rule: freeze the data with a record of when each item became publi
 
 ## 5. You cannot see an edge in a short window
 
-The Sharpe ratio is an estimate with an error bar of about 1 / √years. Three months of data leaves an error of about ±2; a good strategy with a true Sharpe of 1 needs close to three years of record before it separates from zero. Daily decisions across twenty stocks are not 5,000 independent bets a year, because stocks move together and an agent's decisions on adjacent days are correlated.
+The Sharpe ratio is an estimate with a standard error of about 1 / √years. Three months of data leaves a standard error of about 2, so a 95% interval roughly ±4 wide. An observed Sharpe of 1 needs about 2.7 years of record just to clear a one-sided 95% test against zero, and detecting a true Sharpe of 1 with 80% probability takes about six years. Daily decisions across twenty stocks are not 5,000 independent bets a year, because stocks move together and an agent's decisions on adjacent days are correlated.
 
 Two consequences. First, a headline number from a quarter or half-year says mostly what the market did in that window. Second, the useful unit of progress is not a better number but a **longer, settled record**: decisions timestamped before the outcome, scored later against a fixed rule. Details and tables: [reading a backtest](06-reading-a-backtest.md).
 

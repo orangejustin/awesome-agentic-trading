@@ -22,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--confidence", type=float, default=0.95, help="one-sided")
     p.add_argument("--skew", type=float, default=0.0)
     p.add_argument("--kurt", type=float, default=3.0)
+    p.add_argument("--power", type=float, default=0.5,
+                   help="chance of detecting a true Sharpe of --sr (0.5 = Bailey-Lopez de Prado's minimum record)")
 
     p = sub.add_parser("diff-years", help="years needed for a Sharpe difference between two correlated strategies")
     p.add_argument("--delta", type=float, required=True, help="annualized Sharpe difference to detect")
@@ -37,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "se":
         print(f"{stats.sharpe_se_annual(a.sr, a.years):.2f}")
     elif a.cmd == "min-record":
-        y = stats.min_track_record_years(a.sr, a.sr0, confidence=a.confidence, skew=a.skew, kurt=a.kurt)
+        y = stats.min_track_record_years(a.sr, a.sr0, confidence=a.confidence, skew=a.skew, kurt=a.kurt, power=a.power)
         print(f"{y:.2f} years")
     elif a.cmd == "diff-years":
         y = stats.years_to_resolve_sharpe_diff(a.delta, a.sr_low, a.rho, confidence=a.confidence)

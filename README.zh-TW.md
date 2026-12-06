@@ -78,7 +78,7 @@
 ## 證據告訴我們什麼
 
 - **我們沒能重新生成任何一個頭條交易結果。** 在我們檢查的提交上，讀過的三個公佈交易結果表的智慧體系統（TradingAgents、FinMem、ContestTrade）都沒有提供復現該表所需的完整程式碼和資料。這說的是這些倉庫在這些提交上的情況，不代表沒有人嘗試過：我們所知的唯一一次獨立重跑（FINSABER 重跑 FinMem）得到的收益低得多（[論文與程式碼核對](docs/05-claim-audit.md)）。
-- **頭條 Sharpe 只來自幾個月的資料。** 三個月資料下 Sharpe 的誤差約為 ±2；真實 Sharpe 為 1 的策略需要接近三年才能與零區分開（[如何讀回測](docs/06-reading-a-backtest.md)）。
+- **頭條 Sharpe 只來自幾個月的資料。** 三個月資料下 Sharpe 的標準誤約為 2，95% 區間大約是 ±4。觀測到的 Sharpe 為 1 時，需要約 2.7 年記錄才剛好透過對零的 95% 檢驗；要以 80% 的把握檢出真實 Sharpe 為 1，大約需要六年（[如何讀回測](docs/06-reading-a-backtest.md)）。
 - **架構對比很少控制成本。** TradingAgents 每個決策呼叫模型 11 次以上，卻只和規則基線比較，而不是和同一模型的單次呼叫比較（[公平評測](docs/04-fair-evaluation.md)）。
 - **熱門清單幾乎不重疊。** 四個清單共連結 584 個倉庫，沒有一個同時出現在四個清單裡（[清單對比](docs/03-lists-compared.md)）。
 
@@ -164,7 +164,7 @@
 
 #### 強化學習與學習型策略
 
-- [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/7e98df461cbc7772f16a545a2f13b521e5d0b8f4/README.md?plain=1#L55) — 面向股票交易環境的深度強化學習庫與教程。 ⚠️ 偏教學的強化學習環境，帶基礎的 Alpaca 實盤支援；生產用途請用 FinRL-X。
+- [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55) — 面向股票交易環境的深度強化學習庫與教程。 ⚠️ 偏教學的強化學習環境，帶基礎的 Alpaca 實盤支援；生產用途請用 FinRL-X。
 
 #### 必讀
 
@@ -181,23 +181,23 @@
 
 #### 券商與交易場所工具
 
-- [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/e1579cb6bf5519fe588e249fd60fc42d5fff8f8c/mcp/README.md?plain=1#L16-L22) — 統一接入 100 多家加密貨幣交易所的 API，現附以安全護欄為設計核心的官方 MCP 服務。 ⚠️ MCP 服務尚早期；交易授權權等級寫在同時儲存金鑰的本地配置中。
-- [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/f2f3e8c11a91d56a17979a229a172ba6e61a85c2/README.md?plain=1#L200-L204) — 為 AI 智慧體提供加密錢包與鏈上操作：轉賬、兌換、支付。 ⚠️ 預設無審批、限額與白名單：提示注入可能轉走資金，須先加護欄。
-- [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/63cc4278d87b31f3ed4efcfaa55624095c6d7be8/README.md?plain=1#L245-L258) — 讓 LLM 客戶端查詢行情並透過 Alpaca 下單的 MCP 伺服器。 ⚠️ 預設模擬盤，但一個開關即切到實盤；未限制時所有工具集均開啟。
+- [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L16-L22) — 統一接入 100 多家加密貨幣交易所的 API，現附以安全護欄為設計核心的官方 MCP 服務。 ⚠️ MCP 服務尚早期；交易授權權等級寫在同時儲存金鑰的本地配置中。
+- [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/7fdeb737b1c584db84fe368005b7f6630d114e3c/README.md?plain=1#L200-L204) — 為 AI 智慧體提供加密錢包與鏈上操作：轉賬、兌換、支付。 ⚠️ 預設無審批、限額與白名單：提示注入可能轉走資金，須先加護欄。
+- [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/9daa38cc41d2327467b8dd83cceb06b457074cbc/README.md?plain=1#L245-L258) — 讓 LLM 客戶端查詢行情並透過 Alpaca 下單的 MCP 伺服器。 ⚠️ 預設模擬盤，但一個開關即切到實盤；未限制時所有工具集均開啟。
 - [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L314-L317) — Kraken 官方命令列與 MCP 服務：實盤下單、出入金，並內建按實時價格成交的模擬引擎。 ⚠️ 命令列實盤下單沒有確認提示；MCP 的審批關卡取決於客戶端，且可以關閉。
-- [Polymarket MCP Server](https://github.com/caiovicentino/polymarket-mcp-server) [⚡](https://github.com/caiovicentino/polymarket-mcp-server/blob/21f65f319ff0fc4250ea1e5094581761906839e1/README.md?plain=1#L184-L195) — 提供 45 個 Polymarket 交易與監控工具的 MCP 伺服器。 ⚠️ 完整模式用錢包真實資金交易；DEMO 模式唯讀；Polymarket 沒有模擬盤帳戶。
-- [OKX Agent Trade Kit](https://github.com/okx/agent-trade-kit) [⚡](https://github.com/okx/agent-trade-kit/blob/e5b60e4f0bc2afc75fab19c8360dafa6b84f3ed7/packages/core/src/tools/spot-trade.ts#L30-L36) — OKX 官方 MCP 服務與命令列：行情、下單、劃轉、理財和機器人都成為智慧體工具。 ⚠️ 除非使用模擬盤配置或加 --read-only，寫入工具直接作用於真實帳戶；沒有內建確認步驟。
+- [Polymarket MCP Server](https://github.com/caiovicentino/polymarket-mcp-server) [⚡](https://github.com/caiovicentino/polymarket-mcp-server/blob/c81ac99980b2afab21a2d739614bebc56c6f0532/README.md?plain=1#L184-L195) — 提供 45 個 Polymarket 交易與監控工具的 MCP 伺服器。 ⚠️ 完整模式用錢包真實資金交易；DEMO 模式唯讀；Polymarket 沒有模擬盤帳戶。
+- [OKX Agent Trade Kit](https://github.com/okx/agent-trade-kit) [⚡](https://github.com/okx/agent-trade-kit/blob/ad9eef484761859ed9f54be40dd42c4d3a227b78/packages/core/src/tools/spot-trade.ts#L30-L36) — OKX 官方 MCP 服務與命令列：行情、下單、劃轉、理財和機器人都成為智慧體工具。 ⚠️ 除非使用模擬盤配置或加 --read-only，寫入工具直接作用於真實帳戶；沒有內建確認步驟。
 - [fintool](https://github.com/second-state/fintool) [⚡](https://github.com/second-state/fintool/blob/177a9b8e3a09e507cdb2c8458f2be4b9574abaaf/README.md?plain=1#L86-L97) 🟡 ❓ `MIT` — 為智慧體提供分交易所交易與行情的 Rust CLI 套件。 ⚠️ 可在真實交易所下單，建議先用小倉位或測試網。
-- [Condor](https://github.com/hummingbot/condor) [⚡](https://github.com/hummingbot/condor/blob/a817f6633a90afe41523377bfd360c0b9316d423/README.md?plain=1#L29-L31) — 透過 Hummingbot API 監控和交易的 Telegram 機器人與面板，內建 LLM 智慧體。 ⚠️ 會下真實加密訂單並儲存交易所金鑰；需部署 Hummingbot API；使用統計預設開啟。
-- [Schwab MCP](https://github.com/jkoelker/schwab-mcp) [⚡](https://github.com/jkoelker/schwab-mcp/blob/491960670d98dad9ed26f6631536b2db656f51be/README.md?plain=1#L133-L151) — 嘉信理財（Schwab）社群版 MCP 服務：行情、期權鏈、持倉與下單，下單前需人工審批。 ⚠️ 非官方；審批後即對真實帳戶下單；需申請 Schwab 開發者應用。
-- [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp) [⚡](https://github.com/bybit-exchange/trading-mcp/blob/7349c916816aeb42bcc4f9f6cd5798d35b9e5e4b/src/tools/trade/createOrder.ts#L46-L51) — Bybit 官方 MCP 服務：約 400 個 V5 介面工具，覆蓋行情、下單、借貸和理財。 ⚠️ 不設 BYBIT_TESTNET=true 即為主網；高風險工具要求客戶端能彈出確認表單；沒有隻讀開關。
-- [tastytrade MCP](https://github.com/tastytrade/tastytrade-mcp) [⚡](https://github.com/tastytrade/tastytrade-mcp/blob/7f2bb636a8a1906fecc28f5da27ab382dd966941/README.md?plain=1#L10-L19) — tastytrade 官方 MCP 服務：行情、期權鏈、持倉與下單。 ⚠️ 預設連線生產環境（真實資金）；應先用唯讀或沙箱模式。
+- [Condor](https://github.com/hummingbot/condor) [⚡](https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L29-L31) — 透過 Hummingbot API 監控和交易的 Telegram 機器人與面板，內建 LLM 智慧體。 ⚠️ 會下真實加密訂單並儲存交易所金鑰；需部署 Hummingbot API；使用統計預設開啟。
+- [Schwab MCP](https://github.com/jkoelker/schwab-mcp) [⚡](https://github.com/jkoelker/schwab-mcp/blob/95ab0d45907a12b93ba0008a2072ec282a0644c2/README.md?plain=1#L144-L162) — 嘉信理財（Schwab）社群版 MCP 服務：行情、期權鏈、持倉與下單，下單前需人工審批。 ⚠️ 非官方；審批後即對真實帳戶下單；需申請 Schwab 開發者應用。
+- [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp) [⚡](https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/tools/trade/createOrder.ts#L46-L51) — Bybit 官方 MCP 服務：約 400 個 V5 介面工具，覆蓋行情、下單、借貸和理財。 ⚠️ 不設 BYBIT_TESTNET=true 即為主網；高風險工具要求客戶端能彈出確認表單；沒有隻讀開關。
+- [tastytrade MCP](https://github.com/tastytrade/tastytrade-mcp) [⚡](https://github.com/tastytrade/tastytrade-mcp/blob/140dcb046127c45faa4f250ce8a049aa11d7248a/README.md?plain=1#L10-L19) — tastytrade 官方 MCP 服務：行情、期權鏈、持倉與下單。 ⚠️ 預設連線生產環境（真實資金）；應先用唯讀或沙箱模式。
 - [Longbridge MCP Server](https://github.com/longbridge/longbridge-mcp) [⚡](https://github.com/longbridge/longbridge-mcp/blob/3a2323253dcd4be2e0b28576ad693a30233a7933/README.md?plain=1#L139) — 長橋官方 MCP 服務：164 個工具，覆蓋美股港股行情、研究、下單、定投與網格。 ⚠️ 預設作用於真實帳戶；下單須引用預演返回的確認碼；模擬盤需手動開啟；需要長橋帳戶登入。
 
 #### 交易引擎（回測與實盤同一套程式碼）
 
 - [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/a8786259f83c9787293adc456444bfd38c361df6/README.md?plain=1#L64) — 同一策略程式碼可用於回測與實盤的事件驅動引擎。 ⚠️ 通用引擎，非 LLM 專用，智慧體接入需自建。
-- [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/3afb212b30eff5e73013b5130887a95bf9e4cb4b/readme.md?plain=1#L97) — 用於研究、回測與實盤交易的事件驅動交易引擎。 ⚠️ 通用引擎，非 LLM 專用，智慧體接入需自建。
+- [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L97) — 用於研究、回測與實盤交易的事件驅動交易引擎。 ⚠️ 通用引擎，非 LLM 專用，智慧體接入需自建。
 
 #### 從目標權重到訂單
 
@@ -217,11 +217,11 @@
 #### 研究與回測環境
 
 - [Qlib](https://github.com/microsoft/qlib) — 含資料層、ML 模型庫與回測工具的量化研究平臺。 ⚠️ 通用量化平臺，LLM 智慧體部分需自建。
-- [Agentic Trading Lab](https://github.com/Open-Finance-Lab/AgenticTrading) [⚡](https://github.com/Open-Finance-Lab/AgenticTrading/blob/e27b5eb141265df618a228a99aab41b3b97e9767/dashboard/backend/api/routers/robinhood_live.py#L1-L5) — 構建、回測與模擬交易 LLM 交易智慧體的研究平臺。 ⚠️ 自帶的 Robinhood 實盤通道預設關閉；採用不常見的 OpenMDW-1.0 授權條款。
+- [Agentic Trading Lab](https://github.com/Open-Finance-Lab/AgenticTrading) [⚡](https://github.com/Open-Finance-Lab/AgenticTrading/blob/03f948ccebc6dfdcaa3a7a0a914b31ce92b07694/dashboard/backend/api/routers/robinhood_live.py#L1-L5) — 構建、回測與模擬交易 LLM 交易智慧體的研究平臺。 ⚠️ 自帶的 Robinhood 實盤通道預設關閉；採用不常見的 OpenMDW-1.0 授權條款。
 
 #### 模擬器與紙面交易環境
 
-- [FinRL-Meta](https://github.com/AI4Finance-Foundation/FinRL-Meta) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Meta/blob/286fef6c828a02a2ccf807c05b292d8cb28f8e95/README.md?plain=1#L132) — 面向金融強化學習的 Gym 式市場環境與基準。 ⚠️ 為強化學習而建，非 LLM 智慧體；模擬盤環境預設連線 Alpaca 模擬介面。
+- [FinRL-Meta](https://github.com/AI4Finance-Foundation/FinRL-Meta) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Meta/blob/fabd0077c1b6cb07d52d6de04315859705884696/README.md?plain=1#L132) — 面向金融強化學習的 Gym 式市場環境與基準。 ⚠️ 為強化學習而建，非 LLM 智慧體；模擬盤環境預設連線 Alpaca 模擬介面。
 - [StockAgent](https://github.com/MingyuJ666/Stockagent) 🟡 ❓ 無授權條款 — LLM 投資者在模擬股票交易所中交易。 ⚠️ 倉庫中沒有 LICENSE 檔案，使用條款不明確。
 - [polymarket-paper-trader](https://github.com/agent-next/polymarket-paper-trader) [📝](https://github.com/agent-next/polymarket-paper-trader/blob/55bb35b7956815c71f5fb58292b2d1e859abff05/README.md?plain=1#L13) — 基於 Polymarket 實時訂單簿的智慧體模擬交易環境。 ⚠️ 僅限預測市場而非股票，成交逼真度為作者自述。
 
@@ -271,17 +271,17 @@
 - [Claude for Financial Services](https://github.com/anthropics/financial-services) — Anthropic 官方參考實現：面向投研、投行和基金運營的智慧體、技能與資料聯結器。 ⚠️ 只起草分析材料供人工籤核，不做交易；需要 Claude 及付費資料商訂閱。
 - [Dexter](https://github.com/virattt/dexter) ❓ `MIT` — 自主投研智慧體：拆解問題、呼叫金融資料工具、自查並迭代。 ⚠️ 僅限研究；依賴付費資料 API；README 稱 MIT 但無 LICENSE 檔案。
 - [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) [🔬](docs/teardowns/finrobot.md) — 程式碼算數、LLM 寫敘述的股票研究智慧體平臺。 ⚠️ 屬於股票研究工作站而非交易系統，無可檢驗的交易業績宣告。
-- [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/c3e42f3e291ae1c9418c08aa0a6086a191eaca21/README.md?plain=1#L98-L101) — 本地工作臺：讓 Claude Code、Codex 等智慧體用上行情工具和需人工批准的下單流程。 ⚠️ 交易執行仍是測試版，啟用後可觸達真實帳戶；AGPL-3.0；需自備智慧體和模型額度。
+- [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101) — 本地工作臺：讓 Claude Code、Codex 等智慧體用上行情工具和需人工批准的下單流程。 ⚠️ 交易執行仍是測試版，啟用後可觸達真實帳戶；AGPL-3.0；需自備智慧體和模型額度。
 - [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills) — 一組 Claude Skills：市場環境檢查、選股、倉位計算、交易日誌與回測評審。 ⚠️ 僅輔助決策、不下單；多數選股需 FMP 金鑰或付費 FINVIZ Elite；無業績記錄。
 - [Trading-R1](https://github.com/TauricResearch/Trading-R1) — 終端裡的投研智慧體：行情資料、網頁檢索與估值工具，可匯出 PDF 報告並定時推送。 ⚠️ 資料工具需要 Tauric 金鑰，會話預設同步到 Tauric；論文模型的權重、訓練程式碼與回測均未釋出。
-- [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) [📝](https://github.com/Hitheshkaranth/OpenTerminalUI/blob/48912fb420b1d16d6e412e9dec69871b242b93b2/README.md?plain=1#L187) — 可自託管的投研終端，AI 分析師會引用公告並標註每個數字的來源。 ⚠️ 單人維護的小專案；免費資料可能延遲或為合成資料（有標註）；僅支援模擬操作。
+- [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) [📝](https://github.com/Hitheshkaranth/OpenTerminalUI/blob/6800518578528e28a1849773d079f7ae5406662a/README.md?plain=1#L209) — 可自託管的投研終端，AI 分析師會引用公告並標註每個數字的來源。 ⚠️ 單人維護的小專案；免費資料可能延遲或為合成資料（有標註）；僅支援模擬操作。
 
 #### AI 基金與組合管理
 
 - [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) [📝](https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L57) — LLM 投資者智慧體在真實交易日上執行模擬基金，並支援歷史回測回放。 ⚠️ 作者宣告僅供教學；只有模擬基金，不下真實訂單；結果未經復現。
 - [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) [⚡](https://github.com/HKUDS/Vibe-Trading/blob/dbff8165f47401db4c3ec98acdf0577acdf87aa6/guides/capabilities.md?plain=1#L203-L205) — 個人交易智慧體全棧（CLI、MCP、Web）：投研、帶執行卡與驗證的回測、模擬帳戶，以及會對賬的實盤執行器。 ⚠️ 實盤券商連線有真實執行風險；未核對表現宣告；注意冒名社群與誘導錢包簽名的騙局。
-- [TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) [📝](https://github.com/hsliuping/TradingAgents-CN/blob/51060a7682cf51810b4bc3a704829438d18cd8dc/README.md?plain=1#L23) 🧩 `Apache-2.0 + proprietary` — 面向 A 股的 TradingAgents 社群衍生框架。 ⚠️ 混合授權：應用層僅原始碼可見，並非開源。
-- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) [⚡](https://github.com/OpenByteInc/QuantDinger/blob/9c5b23d835a161960a4e8d50d112bf1f23029ad5/README.md?plain=1#L125-L128) 🧩 `Apache-2.0 + source-available clients` — 自託管的 AI 研究、回測與實盤交易後端，帶智慧體閘道器和 MCP 服務。 ⚠️ 可下真實訂單；智慧體預設僅限模擬。網頁和移動端為原始碼可見授權，並非 Apache-2.0。
+- [TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) [📝](https://github.com/hsliuping/TradingAgents-CN/blob/7f7afac61695d599edb7b579af004c236d940aa2/README.md?plain=1#L106) 🧩 `Apache-2.0 + proprietary` — 面向 A 股的 TradingAgents 社群衍生框架。 ⚠️ 混合授權：應用層僅原始碼可見，並非開源。
+- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) [⚡](https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L124-L127) 🧩 `Apache-2.0 + source-available clients` — 自託管的 AI 研究、回測與實盤交易後端，帶智慧體閘道器和 MCP 服務。 ⚠️ 可下真實訂單；智慧體預設僅限模擬。網頁和移動端為原始碼可見授權，並非 Apache-2.0。
 
 #### 因子工廠（量化研究自動化）
 
@@ -292,7 +292,7 @@
 #### 預測市場
 
 - [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot) [⚡](https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/5d7b70addcc61a1cc1f64f1025f3386888a210b7/README.md?plain=1#L212-L215) — 帶邊際審計、MCP server 與代理工具的 Kalshi 交易工具包。 ⚠️ 其自身 55 筆前向交易的結論為無可測邊際，帳戶含人工交易。
-- [Oracle3](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent) [⚡](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/267fb7c48dae7c4ff8922c02a3a223443e51bf0b/README.md?plain=1#L24-L27) — Kalshi 與 Polymarket 預測市場代理工具包。 ⚠️ 只有宣告，沒有公開回測或記錄。
+- [Oracle3](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent) [⚡](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/8b2aa9901eeeb2ef5e4f349fbbe5e39b3e43eecb/README.md?plain=1#L24-L27) — Kalshi 與 Polymarket 預測市場代理工具包。 ⚠️ 只有宣告，沒有公開回測或記錄。
 - [Kalshi Trading Bot CLI](https://github.com/OctagonAI/kalshi-trading-bot-cli) [⚡](https://github.com/OctagonAI/kalshi-trading-bot-cli/blob/fcba2ff115de7cf736b51a0b5611ee7ef709142e/README.md?plain=1#L189-L191) — 估算 Kalshi 市場機率並以分數 Kelly 定倉的 CLI。 ⚠️ 會在 Kalshi 下真實訂單；先用自帶模擬帳本或 Kalshi 演示環境；未公佈業績記錄。
 
 #### 必讀
@@ -356,7 +356,7 @@ python tools/verify.py all                                  # 重新核對每個
 - [LLMQuant awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents) — 智慧體交易倉庫與工具的連結清單（按我們的連結計數，除自身外有 116 個 GitHub 倉庫、3 個 arXiv 連結）。
 - [Awesome-LLM-Quantitative-Trading-Papers](https://github.com/Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers) — LLM 量化交易論文清單（按我們的連結計數，37 個 arXiv 連結、12 個 GitHub 倉庫）。
 - [awesome-open-source-trading](https://github.com/WallStreetPete/awesome-open-source-trading) — 規模最大的清單：按我們的連結計數有 470 個 GitHub 倉庫、94 個 arXiv 連結（含其 JSON 資料檔案）。
-- [awesome-llm-trading-agents](https://github.com/bettyguo/awesome-llm-trading-agents) — 倉庫與論文混合清單，每個條目一個檔案（按我們的連結計數，37 個 GitHub 倉庫、33 個 arXiv 連結）。
+- [trading-agents (formerly awesome-llm-trading-agents)](https://github.com/bettyguo/trading-agents) — 倉庫與論文混合清單，每個條目一個檔案（按我們的連結計數，37 個 GitHub 倉庫、33 個 arXiv 連結）。
 <!-- /gen:related -->
 
 ## 收錄原則

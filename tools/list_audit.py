@@ -3,7 +3,7 @@
 
     git clone --depth 1 https://github.com/LLMQuant/awesome-trading-agents            DIR/awesome-trading-agents
     git clone --depth 1 https://github.com/Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers DIR/Awesome-LLM-Quantitative-Trading-Papers
-    git clone --depth 1 https://github.com/bettyguo/awesome-llm-trading-agents        DIR/awesome-llm-trading-agents
+    git clone --depth 1 https://github.com/bettyguo/trading-agents                     DIR/trading-agents
     git clone --depth 1 https://github.com/WallStreetPete/awesome-open-source-trading DIR/awesome-open-source-trading
     python tools/list_audit.py --src DIR [--json]
     python tools/list_audit.py --src DIR --catalog   # check the catalog against the inclusion rule
@@ -30,7 +30,7 @@ from pathlib import Path
 LISTS = {
     "LLMQuant/awesome-trading-agents": ("awesome-trading-agents", ["README.md"]),
     "Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers": ("Awesome-LLM-Quantitative-Trading-Papers", ["README.md"]),
-    "bettyguo/awesome-llm-trading-agents": ("awesome-llm-trading-agents", ["README.md", "entries/**/*"]),
+    "bettyguo/trading-agents": ("trading-agents", ["README.md", "entries/**/*"]),
     "WallStreetPete/awesome-open-source-trading": (
         "awesome-open-source-trading",
         ["README.md", "docs/*.md", "data/papers.json", "data/tools.json"],

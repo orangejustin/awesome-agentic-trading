@@ -64,23 +64,29 @@ def sharpe_se_annual(sr_annual: float, years: float, periods_per_year: int = 252
 
 
 def min_track_record_periods(sr_per_period: float, sr0_per_period: float = 0.0,
-                             skew: float = 0.0, kurt: float = 3.0, confidence: float = 0.95) -> float:
+                             skew: float = 0.0, kurt: float = 3.0, confidence: float = 0.95,
+                             power: float = 0.5) -> float:
     """Minimum number of periods before a Sharpe ratio is distinguishable from `sr0` (Bailey and Lopez de Prado 2012).
 
-    `confidence` is one-sided. Returns inf when the observed Sharpe does not exceed sr0.
+    `confidence` is one-sided. With the default `power=0.5` this is Bailey and Lopez de Prado's
+    minimum track record length: the record over which an *observed* Sharpe equal to `sr` just clears
+    the test. A strategy whose *true* Sharpe is `sr` clears it only half the time at that length. Pass
+    `power=0.8` for the record that detects a true Sharpe of `sr` four times out of five.
+    Returns inf when the Sharpe does not exceed sr0.
     """
     if sr_per_period <= sr0_per_period:
         return math.inf
-    z = _N.inv_cdf(confidence)
+    z = _N.inv_cdf(confidence) + _N.inv_cdf(power)
     var_term = 1 - skew * sr_per_period + (kurt - 1) / 4 * sr_per_period ** 2
     return 1 + var_term * (z / (sr_per_period - sr0_per_period)) ** 2
 
 
 def min_track_record_years(sr_annual: float, sr0_annual: float = 0.0, periods_per_year: int = 252,
-                           skew: float = 0.0, kurt: float = 3.0, confidence: float = 0.95) -> float:
+                           skew: float = 0.0, kurt: float = 3.0, confidence: float = 0.95,
+                           power: float = 0.5) -> float:
     """Same as `min_track_record_periods`, with annual inputs and a result in years."""
     m = math.sqrt(periods_per_year)
-    n = min_track_record_periods(sr_annual / m, sr0_annual / m, skew, kurt, confidence)
+    n = min_track_record_periods(sr_annual / m, sr0_annual / m, skew, kurt, confidence, power)
     return n / periods_per_year
 
 

@@ -10,7 +10,7 @@ The Sharpe ratio is estimated, not observed. For a per-period Sharpe ratio measu
 
 > SE(annual Sharpe) ≈ √( (1 + SR²/504) / years ) ≈ 1 / √years
 
-The standard error depends almost only on how many years you have. A Sharpe measured over one year is uncertain by about ±1 (one standard error), over four years by about ±0.5.
+The standard error depends almost only on how many years you have: about 1 for one year of data, 0.5 for four years, 2 for three months. That is one standard error; a 95% interval is about twice as wide on each side, as the table below shows.
 
 Applied to the numbers in the papers we took apart:
 
@@ -30,18 +30,21 @@ Reproduce: `python -m tools.evalkit se --sr 5.6 --years 0.25`
 
 Two different questions need two different record lengths.
 
-**(a) Is the Sharpe ratio above zero?** The minimum track record length (Bailey and López de Prado, 2012) is the number of years before an observed Sharpe separates from a benchmark at a chosen confidence. To first order it is (z / SR)² years, with z = 1.645 for 95% one-sided; skewness and kurtosis lengthen it.
+**(a) Is the Sharpe ratio above zero?** Two record lengths answer two different versions of this question, and they are easy to confuse.
 
-| True annual Sharpe | Years needed (95%, one-sided, vs zero) | With fat tails (skew −0.5, kurtosis 6) |
-|---|---|---|
-| 0.5 | 10.8 | 11.0 |
-| 0.75 | 4.8 | 4.9 |
-| 1.0 | 2.7 | 2.8 |
-| 1.5 | 1.2 | 1.3 |
-| 2.0 | 0.7 | 0.7 |
-| 3.0 | 0.3 | 0.35 |
+- **The minimum track record length** (Bailey and López de Prado, 2012) is the record over which an *observed* Sharpe of a given size just clears a one-sided 95% test against zero. To first order it is (1.645 / SR)² years; skewness and kurtosis lengthen it. If the strategy's *true* Sharpe is exactly that size, a record of this length clears the test only about half the time.
+- **The record needed to detect a true Sharpe** four times out of five (80% power) is ((1.645 + 0.842) / SR)² years, a little over twice as long.
 
-A strategy with a real Sharpe of 1, which is a very good strategy, needs nearly three years before its record excludes "no skill".
+| Annual Sharpe | Observed Sharpe just clears 95% (years) | Same, with fat tails (skew −0.5, kurtosis 6) | True Sharpe detected with 80% probability (years) |
+|---|---|---|---|
+| 0.5 | 10.8 | 11.0 | 24.7 |
+| 0.75 | 4.8 | 4.9 | 11.0 |
+| 1.0 | 2.7 | 2.8 | 6.2 |
+| 1.5 | 1.2 | 1.3 | 2.8 |
+| 2.0 | 0.7 | 0.7 | 1.6 |
+| 3.0 | 0.3 | 0.35 | 0.7 |
+
+A Sharpe of 1 is a very good strategy. Observed over 2.7 years, it only just excludes "no skill" at 95%; to be reasonably sure of seeing a true Sharpe of 1 at all takes about six years. Both figures assume independent, normally distributed daily returns, which real strategies are not.
 
 **(b) Is strategy A better than strategy B?** This is the question an architecture paper asks, and it is harder. The variance of a Sharpe *difference* depends on how correlated the two return series are (Jobson and Korkie, 1981, with Memmel's 2003 correction):
 
@@ -59,7 +62,7 @@ Agents built on the same model and the same data are usually highly correlated, 
 
 Read the 0.9 row: two agents that are 90% correlated and differ by half a Sharpe point need about three years of daily data to be told apart. A benchmark with six months of data cannot rank the architectures it compares unless the gaps are enormous, and then it is mostly measuring the window.
 
-Reproduce: `python -m tools.evalkit min-record --sr 1.0` and `python -m tools.evalkit diff-years --delta 0.5 --sr-low 0.5 --rho 0.9`
+Reproduce: `python -m tools.evalkit min-record --sr 1.0` (add `--power 0.8` for the last column) and `python -m tools.evalkit diff-years --delta 0.5 --sr-low 0.5 --rho 0.9`
 
 ## 2. Selection inflates the winner
 
