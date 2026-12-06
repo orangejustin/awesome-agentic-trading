@@ -142,8 +142,9 @@ def git(args: list[str], cwd: str | None = None, timeout: int = 300) -> subproce
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
 
 
-def ls_remote(repo: str) -> str | None:
-    r = git(["ls-remote", f"https://github.com/{repo}.git", "HEAD"], timeout=60)
+def ls_remote(repo: str, branch: str | None = None) -> str | None:
+    """The commit at the default branch, or at `branch` for an entry that follows an older line."""
+    r = git(["ls-remote", f"https://github.com/{repo}.git", f"refs/heads/{branch}" if branch else "HEAD"], timeout=60)
     if r.returncode != 0 or not r.stdout.strip():
         return None
     return r.stdout.split()[0]
@@ -227,7 +228,7 @@ def compare_project(p: dict, head: str | None, facts: dict[str, dict], api: dict
 def verify_projects(projects: list[dict], token: str | None) -> list[dict]:
     out: list[dict] = []
     for p in projects:
-        head = ls_remote(p["repo"])
+        head = ls_remote(p["repo"], p.get("branch"))
         facts: dict[str, dict] = {}
         if head and head != p["last_sha"]:
             facts = commit_facts(p["repo"], [p["last_sha"], head], p.get("license_file", ""))

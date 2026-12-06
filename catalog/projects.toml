@@ -16,8 +16,9 @@
 
 [[project]]
 id = "tradingagents"
-name = "TradingAgents"
+name = "TradingAgents v0.7 (the paper's LangGraph framework)"
 repo = "TauricResearch/TradingAgents"
+branch = "0.7.x"
 paper = "2412.20138"
 kind = "framework"
 layer = "agent"
@@ -30,14 +31,41 @@ stars = "112.4k"
 stars_asof = "2026-10-21"
 last_commit = "2026-11-04"
 last_sha = "9fa1196fffbcfd9de5146d2dd2869df84ab99838"
-checked = "2026-11-10"
+checked = "2026-12-06"
 evidence = "L2"
 repro = "partial"
 read = "teardown"
 summary = "LangGraph 'trading firm': four analysts, bull/bear debate, research manager, trader, three-way risk debate, portfolio manager that emits a five-tier rating. Memory log settles each decision against later returns."
-caveat = "The repo evaluates decision quality only (its backtest module says it is not a portfolio simulator) and contains no Sharpe or drawdown code; the paper's Table 1 harness is not included."
+caveat = "The repo evaluates decision quality only (its backtest module says it is not a portfolio simulator) and contains no Sharpe or drawdown code; the paper's Table 1 harness is not included. Upstream main became a different product in v1.0 (2026-11-24); this entry follows the 0.7.x branch, which keeps the framework."
 sources = [
   { what = "orders", url = "https://github.com/TauricResearch/TradingAgents/blob/9fa1196fffbcfd9de5146d2dd2869df84ab99838/README.md?plain=1#L106" },
+]
+
+[[project]]
+id = "tradingagents-research"
+name = "TradingAgents v1 (research terminal)"
+repo = "TauricResearch/TradingAgents"
+kind = "platform"
+layer = "application"
+category = "app-research"
+also = ["data"]
+orders = "none"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-04"
+last_sha = "647ae8b7dde9571767a466cae08fe4290ef58f22"
+checked = "2026-12-06"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "What the TradingAgents repository became in v1.0: a TypeScript terminal research agent (Node 22+) in which a main agent plans the research, uses data and compute tools, and briefs four specialist agents with 16 skills. It answers questions and writes research; it shares the name, not the code, with the paper's LangGraph framework."
+caveat = "Most data (statements, filings, news, technicals, macro) is served only through Tauric's API and needs a Tauric key, whichever model you use; without one, Yahoo supplies quotes and daily prices. It places no trades, and the decision backtest of the 0.7 line is gone, so the paper's results cannot be studied from this version."
+sources = [
+  { what = "orders", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/README.md?plain=1#L118-L119" },
+  { what = "data", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/src/data/routes.ts#L13-L27" },
+  { what = "keys", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/README.md?plain=1#L72-L73" },
+  { what = "runtime", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/package.json#L5-L9" },
 ]
 
 [[project]]
@@ -1090,6 +1118,62 @@ sources = [
 ]
 
 [[project]]
+id = "macro-time-machine"
+name = "macro-time-machine (pitfred)"
+repo = "Nadimul96/macro-time-machine"
+kind = "data"
+layer = "data"
+category = "data-quality"
+orders = "none"
+license = "MIT code; bundled ALFRED data under FRED terms"
+license_status = "mixed"
+license_file = "LICENSE"
+last_commit = "2026-10-12"
+last_sha = "cfd4fad55210da244f0ad67d40bfcc3b701bb3be"
+checked = "2026-12-06"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "Python package and CLI (pitfred) that lands every ALFRED vintage of a FRED series into a bitemporal DuckDB or Postgres store, so as_of(series, date) returns the values as published that day. A bundled demo runs one payrolls rule on revised versus point-in-time data and reports 27 of 153 decisions flipping."
+caveat = "Covers four series (PAYEMS, GDPC1, UNRATE, INDPRO, plus DGS10 for the demo) with vintages from 2014-01-10 to 2026-10-02, resolved to the day, not the release time. The repo ships ALFRED data it calls public domain, while FRED's terms prohibit storing, caching or archiving FRED content and using it to develop software."
+sources = [
+  { what = "limit", url = "https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/README.md?plain=1#L247" },
+  { what = "data", url = "https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/README.md?plain=1#L224-L232" },
+  { what = "data", url = "https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/fixtures/MANIFEST.json?plain=1#L2-L5" },
+  { what = "runtime", url = "https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/README.md?plain=1#L32" },
+  { what = "limit", url = "https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/README.md?plain=1#L28" },
+]
+
+[[project]]
+id = "fab"
+name = "FAB: Finance Agents Benchmark"
+repo = "SecondState-ai/finance-agents-benchmark"
+kind = "benchmark"
+layer = "harness"
+category = "harness-bench"
+orders = "none"
+license = "MIT code / CC BY 4.0 data"
+license_status = "open"
+license_file = "LICENSE"
+stars = "5"
+stars_asof = "2026-12-06"
+last_commit = "2026-10-12"
+last_sha = "85d5a65587ac3cb1b1ca8f34af688c82c656a49c"
+checked = "2026-12-06"
+evidence = "bench"
+repro = "unverified"
+read = "readme"
+summary = "Benchmark of LLM agents doing financial due diligence in a sandboxed data room for one synthetic company: 50 tasks, 160 documents and 231 rubric criteria, a Docker harness with bash/read/write/grep tools, and an LLM judge scoring each criterion. It publishes all 600 runs (four models, three trials) with answers, grades and tool transcripts."
+caveat = "One fictional company and a due-diligence task, not trading; scores come from a gpt-6-luna judge, and the published results used an earlier data-room revision than the current one."
+sources = [
+  { what = "data", url = "https://github.com/SecondState-ai/finance-agents-benchmark/blob/85d5a65587ac3cb1b1ca8f34af688c82c656a49c/LICENSE-DATA#L15-L16" },
+  { what = "limit", url = "https://github.com/SecondState-ai/finance-agents-benchmark/blob/85d5a65587ac3cb1b1ca8f34af688c82c656a49c/README.md?plain=1#L39-L40" },
+  { what = "limit", url = "https://github.com/SecondState-ai/finance-agents-benchmark/blob/85d5a65587ac3cb1b1ca8f34af688c82c656a49c/README.md?plain=1#L42" },
+  { what = "data", url = "https://github.com/SecondState-ai/finance-agents-benchmark/blob/85d5a65587ac3cb1b1ca8f34af688c82c656a49c/results/published/README.md?plain=1#L3-L4" },
+  { what = "runtime", url = "https://github.com/SecondState-ai/finance-agents-benchmark/blob/85d5a65587ac3cb1b1ca8f34af688c82c656a49c/README.md?plain=1#L20-L21" },
+]
+
+[[project]]
 id = "list-llmquant"
 name = "LLMQuant awesome-trading-agents"
 repo = "LLMQuant/awesome-trading-agents"
@@ -1576,8 +1660,8 @@ sources = [
 
 [[project]]
 id = "tradingview-mcp"
-name = "TradingView MCP (Desktop)"
-repo = "tradesdontlie/tradingview-mcp"
+name = "TradingView MCP (Desktop), iliaal fork"
+repo = "iliaal/tradingview-mcp"
 kind = "tool"
 layer = "data"
 category = "data-mcp"
@@ -1585,14 +1669,22 @@ orders = "none"
 license = "MIT"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-07-28"
-last_sha = "c05b8f5755ed8e64ea242de88ddbf46aa24d56a4"
-checked = "2026-10-26"
+last_commit = "2026-11-22"
+last_sha = "d3b3575ed966413c409cc6d4232a5f36a7599fb8"
+checked = "2026-12-06"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
-summary = "MCP server and CLI that lets an agent read and drive a locally running TradingView Desktop over the Chrome DevTools Protocol: chart state, indicator tables, Pine Script editing, drawings and alerts."
-caveat = "Needs TradingView Desktop started with a remote-debugging port and a paid plan; uses undocumented internal APIs and its README warns of a possible Terms-of-Use conflict. No trade execution. A more actively maintained fork with CI and a tool on/off switch is iliaal/tradingview-mcp."
+summary = "MCP server and CLI that lets an agent read and drive a locally running TradingView Desktop over the Chrome DevTools Protocol: chart state, indicator tables, Pine Script editing, drawings, alerts and bar replay. The original repository, tradesdontlie/tradingview-mcp, was no longer reachable by 2026-12-06; this fork names it as its starting point."
+caveat = "Needs TradingView Desktop started with a remote-debugging port and a paid plan; drives undocumented internal APIs and its README warns of a possible Terms-of-Use conflict. No broker orders: the only trade tool acts inside bar replay, though indicator alerts can post to a webhook a bot could act on. There is no read-only mode; TV_DISABLED_TOOLS switches off whole tool groups. For research inside TradingView's own terms, use the official MCP server listed under articles."
+sources = [
+  { what = "orders", url = "https://github.com/iliaal/tradingview-mcp/blob/d3b3575ed966413c409cc6d4232a5f36a7599fb8/src/tools/replay.js#L39-L40" },
+  { what = "limit", url = "https://github.com/iliaal/tradingview-mcp/blob/d3b3575ed966413c409cc6d4232a5f36a7599fb8/README.md?plain=1#L24" },
+  { what = "limit", url = "https://github.com/iliaal/tradingview-mcp/blob/d3b3575ed966413c409cc6d4232a5f36a7599fb8/README.md?plain=1#L514" },
+  { what = "limit", url = "https://github.com/iliaal/tradingview-mcp/blob/d3b3575ed966413c409cc6d4232a5f36a7599fb8/README.md?plain=1#L157" },
+  { what = "runtime", url = "https://github.com/iliaal/tradingview-mcp/blob/d3b3575ed966413c409cc6d4232a5f36a7599fb8/README.md?plain=1#L59-L60" },
+  { what = "maintenance", url = "https://github.com/iliaal/tradingview-mcp/blob/d3b3575ed966413c409cc6d4232a5f36a7599fb8/CHANGELOG.md?plain=1#L304-L307" },
+]
 
 [[project]]
 id = "agent-reach"

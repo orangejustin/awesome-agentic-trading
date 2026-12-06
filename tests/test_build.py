@@ -86,6 +86,15 @@ class Catalog(unittest.TestCase):
         errs = build.check(self.c["papers"], [p, dict(p, id=p["id"] + "-copy", repo=p["repo"].upper())], self.c["layers"])
         self.assertTrue(any("already catalogued" in e for e in errs))
 
+    def test_a_repository_may_appear_twice_only_on_different_branches(self):
+        p = next(p for p in self.c["projects"] if p.get("layer") and not p.get("branch"))
+        twin = dict(p, id=p["id"] + "-old", branch="0.7.x")
+        errs = build.check(self.c["papers"], [p, twin], self.c["layers"])
+        self.assertFalse(any("already catalogued" in e for e in errs))
+        self.assertEqual(build.gh(twin), f"https://github.com/{p['repo']}/tree/0.7.x")
+        errs = build.check(self.c["papers"], [twin, dict(twin, id=twin["id"] + "2")], self.c["layers"])
+        self.assertTrue(any("already catalogued" in e for e in errs))
+
     def test_private_links_are_refused(self):
         c = dict(self.c, articles=[{"title": "t", "author": "a", "url": "https://x." + "slack.com/archives/1", "source": "blog",
                                     "date": "2026-01-01", "layer": "data", "why": "w", "checked": "2026-01-01"}])
@@ -119,7 +128,7 @@ class Catalog(unittest.TestCase):
             excluded = tomllib.load(f)["excluded"]
         repos = {p["repo"].lower() for p in self.c["projects"]}
         for e in excluded:
-            self.assertIn(e["reason"], {"general-list", "quant-library", "token", "referral", "duplicate", "no-code"})
+            self.assertIn(e["reason"], {"general-list", "quant-library", "token", "referral", "duplicate", "no-code", "upsell"})
             self.assertNotIn(e["repo"].lower(), repos)
 
 

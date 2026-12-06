@@ -2,12 +2,12 @@
 # entry only, then reviewed and partly rewritten by hand. tools/atlas.py check requires one entry per non-list project.
 
 [tradingagents]
-tagline = "LangGraph multi-agent trading firm whose analyst and risk debates yield five-tier ratings"
+tagline = "The paper's LangGraph trading firm: analyst and risk debates that end in five-tier ratings (0.7.x branch)"
 audience = "Developers building multi-agent LLM trading decision pipelines"
-limit = "Evaluates decision quality only; no portfolio simulator, Sharpe code or paper harness"
-tagline_zh = "基于 LangGraph 的多智能体交易公司，输出五级评级"
+limit = "Evaluates decision quality only; no portfolio simulator or paper harness; upstream main is now a different product"
+tagline_zh = "论文中的 LangGraph 多智能体交易公司，经分析与风控辩论输出五级评级（0.7.x 分支）"
 audience_zh = "构建多智能体 LLM 交易决策流程的开发者"
-limit_zh = "仅评估决策质量，无组合模拟、Sharpe 代码及论文评测框架"
+limit_zh = "仅评估决策质量，无组合模拟与论文评测框架；上游主分支已换成另一个产品"
 
 [finrobot]
 tagline = "Equity-research agent platform where code computes figures and LLMs write narrative"
@@ -324,10 +324,10 @@ limit_zh = "非官方，依赖未公开接口，存在条款风险；根目录�
 [tradingview-mcp]
 tagline = "MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts"
 audience = "Traders who want an agent to inspect their own charts and iterate on Pine strategies"
-limit = "Drives the desktop app through undocumented APIs (ToS risk); start read-only; maintained fork: iliaal/tradingview-mcp"
+limit = "Drives the desktop app through undocumented APIs (ToS risk); no read-only mode; the original repository is gone"
 tagline_zh = "让智能体读取并操作本地 TradingView 桌面版的 MCP 服务：图表、指标、Pine 脚本、告警"
 audience_zh = "希望智能体查看自己图表、迭代 Pine 策略的交易者"
-limit_zh = "经未公开接口操控桌面应用（有条款风险）；先只开只读工具；活跃分支见 iliaal/tradingview-mcp"
+limit_zh = "经未公开接口操控桌面应用（有条款风险）；没有只读模式；原仓库已不可访问"
 
 [agent-reach]
 tagline = "CLI that gives a coding agent read access to X, Reddit, Xiaohongshu, Xueqiu, video subtitles and more"
@@ -640,3 +640,27 @@ limit = "Needs an EODHD key; many tools require a specific paid plan; three tool
 tagline_zh = "EODHD 的 MCP 服务：88 个工具，覆盖全球日线、分钟线与逐笔行情、基本面、新闻和宏观"
 audience_zh = "需要在 MCP 客户端里从一家付费数据商获得广泛非美和历史数据的开发者"
 limit_zh = "需要 EODHD 密钥；许多工具要求特定付费套餐；有三个工具会触发邮件报告"
+
+[tradingagents-research]
+tagline = "TradingAgents v1: a terminal research agent with specialist agents, data tools and skills"
+audience = "Analysts who want a finance research agent in the terminal"
+limit = "Most data needs a Tauric key; places no trades; not the paper's framework"
+tagline_zh = "TradingAgents v1：终端里的研究智能体，带专项子智能体、数据工具与技能"
+audience_zh = "想在终端里使用金融研究智能体的分析人员"
+limit_zh = "多数数据需要 Tauric 密钥；不下单；并非论文中的框架"
+
+[macro-time-machine]
+tagline = "Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day"
+audience = "Builders backtesting macro-driven agents who need first-release, not revised, data"
+limit = "Four macro series, day-level timing only; bundled ALFRED data vs FRED terms on caching unresolved"
+tagline_zh = "FRED/ALFRED 时点数据库：按某一天实际发布的版本查询宏观序列"
+audience_zh = "需要首发值而非修订值来回测宏观驱动智能体的开发者"
+limit_zh = "仅 4 个宏观序列，精度到日；仓库自带 ALFRED 数据与 FRED 禁止缓存的条款未厘清"
+
+[fab]
+tagline = "Due-diligence benchmark: 50 rubric-graded tasks in a synthetic company data room, with 600 published runs"
+audience = "Teams evaluating LLM research agents on document-heavy financial analysis"
+limit = "One fictional company, due diligence rather than trading; an LLM judge grades every criterion"
+tagline_zh = "尽职调查基准：在虚构公司数据室中完成 50 道按评分细则打分的任务，公开 600 次运行"
+audience_zh = "评估 LLM 研究型智能体处理大量财务文档能力的团队"
+limit_zh = "仅一家虚构公司，考的是尽调而非交易；每条标准由 LLM 裁判评分"

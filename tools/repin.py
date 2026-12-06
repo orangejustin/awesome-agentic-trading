@@ -81,7 +81,7 @@ def compare(p: dict, root: Path = ROOT, out: Path | None = None, remote: str | N
         git(["remote", "add", "origin", remote or f"https://github.com/{repo}"], cwd=tmp)
         git(["config", "remote.origin.promisor", "true"], cwd=tmp)
         git(["config", "remote.origin.partialclonefilter", "blob:none"], cwd=tmp)
-        if git(["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", "HEAD"], cwd=tmp).returncode:
+        if git(["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", p.get("branch") or "HEAD"], cwd=tmp).returncode:
             return {**res, "error": "could not fetch HEAD"}
         new = git(["rev-parse", "FETCH_HEAD"], cwd=tmp).stdout.strip()
         res.update(new_sha=new, new_date=git(["log", "-1", "--format=%cs", new], cwd=tmp).stdout.strip(), moved=new != old)

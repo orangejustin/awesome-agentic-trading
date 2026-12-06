@@ -14,7 +14,7 @@
 
 > 一份逐条核对过来源的指南，帮助你构建和评测**由 LLM 驱动的交易系统**：公开仓库、论文、文章与帖子，按系统的五层组织：**数据层 → Agent 层 → 执行层 → Harness 层 → 应用层**。
 
-<!-- gen:headline -->77 个仓库（64 个开源 · 5 个混合或受限许可 · 8 个许可待确认）· 76 篇论文 · 45 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline -->。每个仓库条目都写明做什么、能否下单、采用什么许可证，以及最关键的限制；每篇论文都标明我们实际读到了什么程度。
+<!-- gen:headline -->80 个仓库（66 个开源 · 6 个混合或受限许可 · 8 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline -->。每个仓库条目都写明做什么、能否下单、采用什么许可证，以及最关键的限制；每篇论文都标明我们实际读到了什么程度。
 
 **“核验”指什么。** 每个仓库都在一个确定的提交上读过：README、许可证文件，以及决定它能否下单的那几行。这是*来源核查*：它说明仓库里有什么，不说明策略有效，也不说明任何收益属实。安装项目、端到端跑通是更强的结论，只有页面明确写出时才成立（见[组件矩阵](docs/components.md)，英文）。程序每周重新检查全部链接（[最新报告](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)）；条目上的核验日期是人最后一次读它的日期，程序不会改动。
 
@@ -67,11 +67,11 @@
 <!-- gen:stack -->
 | 层 | 回答的问题 | 仓库 | 论文 | 文章 |
 |---|---|---|---|---|
-| [1. 数据层](layers/data.md) | 智能体知道什么？什么时候知道的？ | 16 | 6 | 6 |
+| [1. 数据层](layers/data.md) | 智能体知道什么？什么时候知道的？ | 17 | 6 | 7 |
 | [2. Agent 层](layers/agent.md) | 拿到信号之后，结论是什么？理由如何论证？ | 8 | 22 | 3 |
 | [3. 执行层](layers/execution.md) | 决策如何安全地变成成交？ | 15 | 3 | 10 |
-| [4. Harness 层](layers/harness.md) | 结果是真的吗？如果它不再成立，我们能及时发现吗？ | 20 | 30 | 16 |
-| [5. 应用层](layers/application.md) | 它为用户端到端完成什么工作？ | 18 | 8 | 10 |
+| [4. Harness 层](layers/harness.md) | 结果是真的吗？如果它不再成立，我们能及时发现吗？ | 21 | 30 | 16 |
+| [5. 应用层](layers/application.md) | 它为用户端到端完成什么工作？ | 19 | 8 | 10 |
 <!-- /gen:stack -->
 
 ## 证据告诉我们什么
@@ -103,7 +103,7 @@
 
 > 智能体知道什么？什么时候知道的？
 
-**16 个仓库 · 6 篇论文 · 6 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/data.md)
+**17 个仓库 · 6 篇论文 · 7 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/data.md)
 
 #### 行情与基本面数据
 
@@ -127,17 +127,18 @@
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — 为 LLM 客户端提供 Yahoo Finance 数据的 MCP 服务器。 ⚠️ 基于 yfinance 当前数据而非时点存档，不适合回测。
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server) — EODHD 的 MCP 服务：88 个工具，覆盖全球日线、分钟线与逐笔行情、基本面、新闻和宏观。 ⚠️ 需要 EODHD 密钥；许多工具要求特定付费套餐；有三个工具会触发邮件报告。
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp) — Alpha Vantage 官方 MCP 服务：把行情、基本面、宏观和技术指标接口变成智能体工具。 ⚠️ 需要 API 密钥；免费密钥限速严格，部分功能需付费；不保证时点数据。
-- [TradingView MCP (Desktop)](https://github.com/tradesdontlie/tradingview-mcp) — 让智能体读取并操作本地 TradingView 桌面版的 MCP 服务：图表、指标、Pine 脚本、告警。 ⚠️ 经未公开接口操控桌面应用（有条款风险）；先只开只读工具；活跃分支见 iliaal/tradingview-mcp。
+- [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp) — 让智能体读取并操作本地 TradingView 桌面版的 MCP 服务：图表、指标、Pine 脚本、告警。 ⚠️ 经未公开接口操控桌面应用（有条款风险）；没有只读模式；原仓库已不可访问。
 
 #### 数据校验与证据记录
 
+- [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) 🧩 `MIT code; bundled ALFRED data under FRED terms` — FRED/ALFRED 时点数据库：按某一天实际发布的版本查询宏观序列。 ⚠️ 仅 4 个宏观序列，精度到日；仓库自带 ALFRED 数据与 FRED 禁止缓存的条款未厘清。
 - [pandera](https://github.com/unionai-oss/pandera) 🧰 — 数据框的模式与统计校验：缺 K 线、类型错误、价格越界时立即失败。 ⚠️ 只检查结构与取值，无法单独发现前视偏差、幸存者偏差或数据过期。
 
 #### 必读
 
 - [Can ChatGPT Forecast Stock Price Movements? Return Predictability and Large Language Models](https://arxiv.org/abs/2304.07619) — Alejandro Lopez-Lira et al., 2023 · 🗂️ 方法卡片. 用 ChatGPT/GPT-4 给新闻标题打分，并用模型截止日期之后的标题检验其对次日收益的预测力；预测力随 LLM 普及而减弱。
 - [FNSPID: A Comprehensive Financial News Dataset in Time Series](https://arxiv.org/abs/2402.06698) — Zihan Dong et al., 2024 · 🗂️ 方法卡片. FNSPID：与股价按时间对齐的金融新闻数据集，用于文本加数值的预测研究。
-- 📘 [TradingView MCP Server FAQ](https://www.tradingview.com/support/solutions/43000795700-mcp-server-faq/) — TradingView, 未注明日期（2026-10-26 核验）. 接入前必读：即使订阅实时行情，MCP 数据仍有延迟；测试版不支持 Pine 与指标告警；无人值守或服务器托管不在使用范围内。适合交互式研究，不适合作为无人值守的数据源。
+- 📘 [TradingView MCP Server FAQ](https://www.tradingview.com/support/solutions/43000795700-mcp-server-faq/) — TradingView, 未注明日期（2026-12-06 核验）. 接入前必读：不支持无人参与的自动或定时调用，试用账户无权使用，且仅限个人使用，不能接入团队或机器人。部分回答落后于文档（仍写着测试版不支持 Pine，但 2026-11-16 的更新已加入）。适合交互式研究，不适合作为无人值守的数据源。
 
 ### 2. Agent 层：智能体如何思考
 
@@ -153,7 +154,7 @@
 
 #### 多智能体决策架构
 
-- [TradingAgents](https://github.com/TauricResearch/TradingAgents) [🔬](docs/teardowns/tradingagents.md) — 基于 LangGraph 的多智能体交易公司，输出五级评级。 ⚠️ 仅评估决策质量，无组合模拟、Sharpe 代码及论文评测框架。
+- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md) — 论文中的 LangGraph 多智能体交易公司，经分析与风控辩论输出五级评级（0.7.x 分支） ⚠️ 仅评估决策质量，无组合模拟与论文评测框架；上游主分支已换成另一个产品。
 - [QuantAgent / QuantHarness](https://github.com/Y-Research-SBU/QuantHarness) — LangGraph 多智能体短线技术分析系统。 ⚠️ 论文回测未重跑，短周期结果需长记录验证。
 - [ContestTrade](https://github.com/FinStep-AI/ContestTrade) 🟡 [🔬](docs/teardowns/contesttrade.md) — 多智能体竞赛框架，按预测 Sharpe 分配权重。 ⚠️ 仓库无回测代码，无法复现论文 Table 1 结果。
 
@@ -211,7 +212,7 @@
 
 > 结果是真的吗？如果它不再成立，我们能及时发现吗？
 
-**20 个仓库 · 30 篇论文 · 16 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/harness.md)
+**21 个仓库 · 30 篇论文 · 16 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/harness.md)
 
 #### 研究与回测环境
 
@@ -233,6 +234,7 @@
 - [StockBench](https://github.com/ChenYXxxx/stockbench) ⚪ — 回测基准：LLM 智能体用 2024 年之后的数据连续数月管理 20 只道指成分股组合。 ⚠️ 仅 20 只股票、默认四个月窗口；只做回测；较新的模型可能已见过测试区间。
 - [Vals Finance Agent benchmark harness](https://github.com/vals-ai/finance-agent) — Vals AI 金融智能体基准的运行框架：让会用工具的 LLM 回答基于 SEC 文件的研究问题。 ⚠️ 完整题集需获批访问受限的 Vals 平台；公开题仅 50 道；搜索接口需付费密钥。
 - [Live Trade Bench](https://github.com/ulab-uiuc/live-trade-bench) [📝](https://github.com/ulab-uiuc/live-trade-bench/blob/05fbfec8df76c2c309201e6b4b7c26aff7e6d0f9/README.md?plain=1#L64-L71) 🟡 🔒 `PolyForm-Noncommercial-1.0.0` — 用美股与 Polymarket 的实时行情运行并监控 LLM 交易智能体（模拟组合） ⚠️ 只是实时行情上的模拟组合，不动用真实资金；非商业许可。
+- [FAB: Finance Agents Benchmark](https://github.com/SecondState-ai/finance-agents-benchmark) — 尽职调查基准：在虚构公司数据室中完成 50 道按评分细则打分的任务，公开 600 次运行。 ⚠️ 仅一家虚构公司，考的是尽调而非交易；每条标准由 LLM 裁判评分。
 
 #### 稳健性与偏差控制
 
@@ -262,7 +264,7 @@
 
 > 它为用户端到端完成什么工作？
 
-**18 个仓库 · 8 篇论文 · 10 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/application.md)
+**19 个仓库 · 8 篇论文 · 10 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/application.md)
 
 #### 投研与报告
 
@@ -274,6 +276,7 @@
 - [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills) — 一组 Claude Skills：市场环境检查、选股、仓位计算、交易日志与回测评审。 ⚠️ 仅辅助决策、不下单；多数选股需 FMP 密钥或付费 FINVIZ Elite；无业绩记录。
 - [Trading-R1](https://github.com/TauricResearch/Trading-R1) — 终端里的投研智能体：行情数据、网页检索与估值工具，可导出 PDF 报告并定时推送。 ⚠️ 数据工具需要 Tauric 密钥，会话默认同步到 Tauric；论文模型的权重、训练代码与回测均未发布。
 - [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) [📝](https://github.com/Hitheshkaranth/OpenTerminalUI/blob/6800518578528e28a1849773d079f7ae5406662a/README.md?plain=1#L209) — 可自托管的投研终端，AI 分析师会引用公告并标注每个数字的来源。 ⚠️ 单人维护的小项目；免费数据可能延迟或为合成数据（有标注）；仅支持模拟操作。
+- [TradingAgents v1 (research terminal)](https://github.com/TauricResearch/TradingAgents) — TradingAgents v1：终端里的研究智能体，带专项子智能体、数据工具与技能。 ⚠️ 多数数据需要 Tauric 密钥；不下单；并非论文中的框架。
 
 #### AI 基金与组合管理
 

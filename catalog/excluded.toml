@@ -55,7 +55,8 @@ reason = "quant-library"
 # Candidates that were read at a commit and declined. Stars are never a reason to include; these are the reasons not to.
 #          token = the repository ties the product to its own token or contract address;
 #          referral = exchange referral or partner links, or a hard-coded broker id, in the default path;
-#          duplicate = the job is already covered by a listed entry; no-code = snippets or prose only, no license.
+#          duplicate = the job is already covered by a listed entry; no-code = snippets or prose only, no license;
+#          upsell = a thin demo whose README sells a paid product.
 
 [[excluded]]
 repo = "Fincept-Corporation/FinceptTerminal"
@@ -77,3 +78,7 @@ repo = "Polymarket/agent-skills"
 reason = "no-code"
 note = "Checked 2026-11-10 at 91ee44a: nine Markdown files with code snippets, no runnable package and no license. Neither it nor the archived Polymarket/agents names the other as predecessor or successor."
 
+[[excluded]]
+repo = "Quantum-Karate/seduma-trade-agent-demo"
+reason = "upsell"
+note = "Proposed in pull request 8 by its maintainer. Checked 2026-12-06 at 1c7560e: a practice CLI of about 1,600 lines that turns decision files into simulated fills against 15 illustrative price rows; its README says it is not a backtester, links a paid companion product, and a test fails if that link is removed. Not a distinct use."

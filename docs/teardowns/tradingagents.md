@@ -7,6 +7,7 @@
 | Repo | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) · Apache-2.0 · 112.4k stars (2026-10-21) |
 | Paper | [arXiv 2412.20138](https://arxiv.org/abs/2412.20138) · v1 2024-12-28, version read: v7 (2025-06-03) |
 | Snapshot read | commit `e8f5503`, last commit 2026-10-16 (PT) |
+| Upstream since | v1.0 (2026-11-24) replaced main with a TypeScript research terminal that shares the name, not the code. The framework read here lives on the [`0.7.x` branch](https://github.com/TauricResearch/TradingAgents/tree/0.7.x); see the two catalog entries. |
 | Layer | Decision architecture |
 | Evidence | **L2** (disclosed backtest, 3 months, three tickers in the table) · repro **partial** |
 | Read depth | Teardown: paper read in full, graph, schemas, config, memory and backtest modules read in code |

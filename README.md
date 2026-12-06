@@ -14,7 +14,7 @@
 
 > A curated, source-checked guide to building and evaluating **LLM-powered trading systems**: repositories, papers, articles and posts, organized by the five layers of the stack: **Data → Agent → Execution → Harness → Application**.
 
-<!-- gen:headline -->77 repositories (64 open source · 5 mixed or restricted license · 8 license unclear) · 76 papers · 45 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
+<!-- gen:headline -->80 repositories (66 open source · 6 mixed or restricted license · 8 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
 
 **What "checked" means.** Each repository was read at a named commit: its README, its license file and the lines that decide whether it can place orders. That is a *source check*: it says what a repository contains, not that its strategy works or that any return is real. Installing a project and running it end to end are stronger claims, made only where a page says so ([component matrix](docs/components.md)). A program re-checks every link weekly ([latest report](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)); the check date on an entry is the day a person last read it, and no program moves it.
 
@@ -67,11 +67,11 @@ Data, Agent and Execution are the pipeline: see, think, act. The Harness wraps a
 <!-- gen:stack -->
 | Layer | The question it answers | Repos | Papers | Articles |
 |---|---|---|---|---|
-| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 16 | 6 | 6 |
+| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 17 | 6 | 7 |
 | [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 8 | 22 | 3 |
 | [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 15 | 3 | 10 |
-| [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 20 | 30 | 16 |
-| [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 18 | 8 | 10 |
+| [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 21 | 30 | 16 |
+| [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 19 | 8 | 10 |
 <!-- /gen:stack -->
 
 ## What the evidence shows
@@ -103,7 +103,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > What did the agent know, and when did it know it?
 
-**16 repos · 6 papers · 6 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
+**17 repos · 6 papers · 7 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
 
 #### Market and fundamental data
 
@@ -127,17 +127,18 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — MCP server giving LLM clients Yahoo Finance prices, statements, options and news. ⚠️ Wraps yfinance current data, not point-in-time; unsuitable for backtesting.
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server) — EODHD's MCP server: 88 tools for global EOD, intraday and tick prices, fundamentals, news and macro. ⚠️ Needs an EODHD key; many tools require a specific paid plan; three tools trigger emailed reports.
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp) — Alpha Vantage's official MCP server: its market, fundamental, macro and indicator APIs as agent tools. ⚠️ API key required; free keys are tightly rate limited and some functions are premium; not point-in-time.
-- [TradingView MCP (Desktop)](https://github.com/tradesdontlie/tradingview-mcp) — MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts. ⚠️ Drives the desktop app through undocumented APIs (ToS risk); start read-only; maintained fork: iliaal/tradingview-mcp.
+- [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp) — MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts. ⚠️ Drives the desktop app through undocumented APIs (ToS risk); no read-only mode; the original repository is gone.
 
 #### Data validation and evidence records
 
+- [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) 🧩 `MIT code; bundled ALFRED data under FRED terms` — Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day. ⚠️ Four macro series, day-level timing only; bundled ALFRED data vs FRED terms on caching unresolved.
 - [pandera](https://github.com/unionai-oss/pandera) 🧰 — Schema and statistical checks for dataframes: fail fast on missing bars, bad types or out-of-range prices. ⚠️ Checks structure and values only; it cannot detect look-ahead, survivorship or stale data by itself.
 
 #### Essential reading
 
 - [Can ChatGPT Forecast Stock Price Movements? Return Predictability and Large Language Models](https://arxiv.org/abs/2304.07619) — Alejandro Lopez-Lira et al., 2023 · 🗂️ method card. Scores news headlines with ChatGPT/GPT-4 and tests the scores against next-day returns, using post-cutoff headlines; reports predictability that fades as LLM adoption rises.
 - [FNSPID: A Comprehensive Financial News Dataset in Time Series](https://arxiv.org/abs/2402.06698) — Zihan Dong et al., 2024 · 🗂️ method card. FNSPID: financial news dataset aligned in time with stock prices, for text-plus-numbers prediction.
-- 📘 [TradingView MCP Server FAQ](https://www.tradingview.com/support/solutions/43000795700-mcp-server-faq/) — TradingView, undated (checked 2026-10-26). Read before wiring it into an agent: data is delayed even with a real-time subscription, Pine and indicator alerts are not in the beta, and unattended or server-hosted use is out of scope. It suits interactive research, not an unattended data feed.
+- 📘 [TradingView MCP Server FAQ](https://www.tradingview.com/support/solutions/43000795700-mcp-server-faq/) — TradingView, undated (checked 2026-12-06). Read before wiring it into an agent: unattended or scheduled use without a person is not supported, trial plans get no access, and it is for personal use, not a team or a bot. Some answers lag the docs (it still says Pine is not in the beta, which the 2026-11-16 update changed). It suits interactive research, not an unattended data feed.
 
 ### 2. Agent layer: how it thinks
 
@@ -153,7 +154,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 #### Multi-agent decision architectures
 
-- [TradingAgents](https://github.com/TauricResearch/TradingAgents) [🔬](docs/teardowns/tradingagents.md) — LangGraph multi-agent trading firm whose analyst and risk debates yield five-tier ratings. ⚠️ Evaluates decision quality only; no portfolio simulator, Sharpe code or paper harness.
+- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md) — The paper's LangGraph trading firm: analyst and risk debates that end in five-tier ratings (0.7.x branch) ⚠️ Evaluates decision quality only; no portfolio simulator or paper harness; upstream main is now a different product.
 - [QuantAgent / QuantHarness](https://github.com/Y-Research-SBU/QuantHarness) — LangGraph multi-agent technical-analysis system for short-horizon trading with web UI. ⚠️ Paper backtest not rerun; short-horizon results need long records.
 - [ContestTrade](https://github.com/FinStep-AI/ContestTrade) 🟡 [🔬](docs/teardowns/contesttrade.md) — Multi-agent framework where competing teams build text factors and trades, weighted by predicted Sharpe. ⚠️ Repo lacks backtest code, so the paper's Table 1 cannot be regenerated.
 
@@ -211,7 +212,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > Is the result real, and would we notice if it stopped being real?
 
-**20 repos · 30 papers · 16 articles** · [Layer page: evidence links, check dates, every paper →](layers/harness.md)
+**21 repos · 30 papers · 16 articles** · [Layer page: evidence links, check dates, every paper →](layers/harness.md)
 
 #### Research and backtest environments
 
@@ -233,6 +234,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [StockBench](https://github.com/ChenYXxxx/stockbench) ⚪ — Backtest benchmark: an LLM agent runs a 20-stock Dow portfolio for months on post-2024 data. ⚠️ 20 stocks and a four-month default window; backtest only; newer models may have seen the test period.
 - [Vals Finance Agent benchmark harness](https://github.com/vals-ai/finance-agent) — Harness for Vals AI's Finance Agent benchmark: tool-using LLMs answer SEC filing research questions. ⚠️ Full suites need approved access to the gated Vals platform; only 50 public questions; paid search keys.
 - [Live Trade Bench](https://github.com/ulab-uiuc/live-trade-bench) [📝](https://github.com/ulab-uiuc/live-trade-bench/blob/05fbfec8df76c2c309201e6b4b7c26aff7e6d0f9/README.md?plain=1#L64-L71) 🟡 🔒 `PolyForm-Noncommercial-1.0.0` — FastAPI platform that runs and monitors LLM trading agents on live stock and Polymarket data, with simulated portfolios. ⚠️ Simulated portfolios on live data, not real capital; noncommercial license.
+- [FAB: Finance Agents Benchmark](https://github.com/SecondState-ai/finance-agents-benchmark) — Due-diligence benchmark: 50 rubric-graded tasks in a synthetic company data room, with 600 published runs. ⚠️ One fictional company, due diligence rather than trading; an LLM judge grades every criterion.
 
 #### Robustness and bias control
 
@@ -262,7 +264,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > What end-to-end job does it do for a user?
 
-**18 repos · 8 papers · 10 articles** · [Layer page: evidence links, check dates, every paper →](layers/application.md)
+**19 repos · 8 papers · 10 articles** · [Layer page: evidence links, check dates, every paper →](layers/application.md)
 
 #### Research desks and reports
 
@@ -274,6 +276,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills) — Claude Skills for market-regime checks, screening, position sizing, journaling and backtest review. ⚠️ Decision support, no orders; many screeners need an FMP key or paid FINVIZ Elite; no performance record.
 - [Trading-R1](https://github.com/TauricResearch/Trading-R1) — Terminal research agent with market-data, web and valuation tools, PDF reports and scheduled briefs. ⚠️ Data tools need a Tauric key and sessions sync to Tauric by default; no weights, training code or backtest for the paper's model.
 - [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) [📝](https://github.com/Hitheshkaranth/OpenTerminalUI/blob/6800518578528e28a1849773d079f7ae5406662a/README.md?plain=1#L209) — Self-hosted research terminal with an AI analyst that cites filings and labels where each number came from. ⚠️ Small single-maintainer project; free data may be delayed or synthetic (labelled); paper actions only.
+- [TradingAgents v1 (research terminal)](https://github.com/TauricResearch/TradingAgents) — TradingAgents v1: a terminal research agent with specialist agents, data tools and skills. ⚠️ Most data needs a Tauric key; places no trades; not the paper's framework.
 
 #### AI funds and portfolio managers
 
