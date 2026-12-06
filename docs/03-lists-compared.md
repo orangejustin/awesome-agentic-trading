@@ -6,7 +6,7 @@ The starting point for this project was four public lists that each claim to map
 |---|---|---|---|---|
 | [LLMQuant/awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents) | 905 | 2026-07-14 | CC0-1.0 | Link list: agents, MCP servers, skills, a few papers |
 | [Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers](https://github.com/Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers) | 257 | 2026-07-24 | CC-BY-4.0 | Paper list by topic, with a written curation policy |
-| [bettyguo/awesome-llm-trading-agents](https://github.com/bettyguo/awesome-llm-trading-agents) | 5 | 2026-06-11 | CC0-1.0 (list), MIT (code) | Mixed list with per-entry files and a methodology guide |
+| [bettyguo/trading-agents](https://github.com/bettyguo/trading-agents) (renamed from awesome-llm-trading-agents; noticed 2026-11-30) | 5 | 2026-06-11 | CC0-1.0 (list), MIT (code) | Mixed list with per-entry files and a methodology guide |
 | [WallStreetPete/awesome-open-source-trading](https://github.com/WallStreetPete/awesome-open-source-trading) | 6 | 2026-09-21 | CC0-1.0 | Largest list; broad open-source trading, generated from JSON |
 
 ## 1. They barely overlap
@@ -17,7 +17,7 @@ We extracted every GitHub and arXiv link from each list's files with [`tools/lis
 |---|---|---|---|---|
 | LLMQuant/awesome-trading-agents | 116 | 3 | 91 | 1 |
 | Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers | 12 | 37 | 5 | 31 |
-| bettyguo/awesome-llm-trading-agents | 37 | 33 | 14 | 24 |
+| bettyguo/trading-agents | 37 | 33 | 14 | 24 |
 | WallStreetPete/awesome-open-source-trading | 470 | 94 | 429 | 82 |
 
 - **Repositories:** 584 distinct across the four. 539 appear in exactly one list; 45 in two or more; 6 in three or more; **none in all four**. The six that appear in three: FinRobot, DeepFund, TradingAgents, AI-Trader, and two general lists (awesome-quant and awesome-ai-in-finance).

@@ -298,6 +298,10 @@ def check(papers: list[dict], projects: list[dict], layers: list[dict] | None = 
             errs.append(f"project {i}: duplicate id")
         pids.add(i)
         r = p.get("repo", "").lower()
+        if p.get("branch"):  # one repository, two products: an older line kept on a branch
+            if not re.fullmatch(r"[\w./-]+", p["branch"]):
+                errs.append(f"project {i}: branch {p['branch']!r} is not a branch name")
+            r += "@" + p["branch"]
         if r in repos:
             errs.append(f"project {i}: repository {r} is already catalogued")
         repos.add(r)
@@ -470,6 +474,8 @@ def listed(projects: list[dict]) -> list[dict]:
 
 
 def gh(p: dict) -> str:
+    if p.get("branch"):
+        return f"https://github.com/{p['repo']}/tree/{p['branch']}"
     return f"https://github.com/{p['repo']}"
 
 
