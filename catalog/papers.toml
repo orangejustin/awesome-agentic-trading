@@ -85,7 +85,7 @@ essential = true
 kind = "system"
 read = "card"
 summary = "Manager-analyst hierarchy plus a risk-control component whose episodic self-critique is fed back as 'conceptual verbal reinforcement'."
-summary_zh = "经理—分析师层级结构，加一个风控组件，把每轮自我批评作为“概念化语言强化”反馈回去。"
+summary_zh = "经理带分析师的层级结构，外加一个风控组件，由它把每轮的自我批评作为“概念化语言强化”反馈回去。"
 
 [[paper]]
 arxiv = "2412.20138"
@@ -461,7 +461,7 @@ essential = true
 kind = "infrastructure"
 read = "full"
 summary = "FinRL-X: weight-centric pipeline (selection, allocation, timing, risk overlay) shared by backtest and broker execution; 2018-2025 backtest plus 4.5-month paper trading."
-summary_zh = "FinRL-X：以目标权重为核心的流水线（选股、配置、择时、风控叠加），回测与券商执行共用一套代码；含 2018–2025 回测和 4.5 个月模拟盘。"
+summary_zh = "FinRL-X：围绕目标权重的流水线（选股、配置、择时、风控叠加），回测和券商执行共用一套代码；含 2018–2025 年的回测和 4.5 个月模拟盘。"
 
 [[paper]]
 arxiv = "2311.11944"
@@ -636,7 +636,7 @@ essential = true
 kind = "method"
 read = "card"
 summary = "Lookahead Propensity (LAP): date-only recall query that estimates how much an LLM has memorized an outcome; used to test forecast contamination."
-summary_zh = "前视倾向（LAP）：只给日期的回忆式提问，估计 LLM 对结果的记忆程度，用于检测预测是否被污染。"
+summary_zh = "前视倾向（LAP）：只给出日期，让 LLM 回忆当时的结果，以此估计它记住了多少，用来检测预测有没有被污染。"
 
 [[paper]]
 arxiv = "2601.13082"
@@ -730,7 +730,7 @@ category = "survey"
 kind = "survey"
 read = "abstract"
 summary = "Survey of AI in quantitative investment from hand-crafted features through deep learning to LLM agents, using alpha strategies as the running example."
-summary_zh = "量化投资中的 AI 综述：从手工特征、深度学习到 LLM 智能体，以 alpha 策略贯穿。"
+summary_zh = "量化投资中的 AI 综述：从手工特征、深度学习到 LLM 智能体，以 alpha 策略为主线。"
 
 [[paper]]
 arxiv = "2510.05533"
@@ -1007,6 +1007,7 @@ category = "survey"
 kind = "survey"
 read = "abstract"
 summary = "Survey of agentic quantitative trading across five stages (factor mining, signal discovery, portfolio construction, order execution, risk management), covering system architecture, coordination and adaptation, and comparing benchmarks for strategy construction, offline trading, live evaluation and reliability. Limit: Finds that systems remain concentrated on signal discovery, and that strong model or forecasting capability does not reliably translate into trading performance under live conditions and reliability controls."
+summary_zh = "智能体量化交易综述，覆盖五个环节（因子挖掘、信号发现、组合构建、订单执行、风险管理），讨论系统架构、协作与适应，并比较策略构建、离线交易、实盘评测和可靠性四类基准。局限：现有系统大多集中在信号发现；模型或预测能力强，在实盘条件和可靠性约束下并不一定能转化成交易表现。"
 
 [[paper]]
 arxiv = "2609.04917"
@@ -1020,3 +1021,4 @@ category = "survey"
 kind = "survey"
 read = "abstract"
 summary = "Critical review of public research through 31 August 2026 on AI in listed equities, ETFs and crypto markets, organized as an alpha-translation chain from point-in-time information to risk-adjusted returns after costs. Limit: Concludes that within the public evidence examined, no general AI architecture is shown to deliver persistent, cross-regime, capacity-aware net alpha, and that audited live-capital records are few."
+summary_zh = "批判性综述，梳理截至 2026 年 8 月 31 日关于 AI 用于上市股票、ETF 和加密市场的公开研究，按一条 alpha 转化链组织：从时点信息一直到扣除成本后的风险调整收益。局限：在所查的公开证据里，没有哪种通用 AI 架构被证明能持续获得跨市场周期、考虑容量的净 alpha；经过审计的实盘资金记录也很少。"

@@ -5,25 +5,25 @@
 tagline = "The paper's LangGraph trading firm: analyst and risk debates that end in five-tier ratings (0.7.x branch)"
 audience = "Developers building multi-agent LLM trading decision pipelines"
 limit = "Evaluates decision quality only; no portfolio simulator or paper harness; upstream main is now a different product"
-tagline_zh = "论文中的 LangGraph 多智能体交易公司，经分析与风控辩论输出五级评级（0.7.x 分支）"
+tagline_zh = "论文里那套 LangGraph 多智能体“交易公司”，经过分析和风控辩论给出五级评级（0.7.x 分支）"
 audience_zh = "构建多智能体 LLM 交易决策流程的开发者"
-limit_zh = "仅评估决策质量，无组合模拟与论文评测框架；上游主分支已换成另一个产品"
+limit_zh = "只评估决策质量，没有组合模拟，也没有论文用的评测框架；上游主分支已经换成另一个产品"
 
 [finrobot]
 tagline = "Equity-research agent platform where code computes figures and LLMs write narrative"
 audience = "Developers building LLM research tools with auditable numbers"
 limit = "Research workstation, not a trading system; no trading-performance claim to test"
-tagline_zh = "代码算数、LLM 写叙述的股票研究智能体平台"
+tagline_zh = "股票研究智能体平台：数字由代码算，文字由 LLM 写"
 audience_zh = "构建数字可审计的 LLM 研究工具的开发者"
-limit_zh = "属于股票研究工作站而非交易系统，无可检验的交易业绩声明"
+limit_zh = "是股票研究工作站，不是交易系统；没有可供检验的交易业绩说法"
 
 [finmem]
 tagline = "Single LLM trading agent with risk persona and three-layer decaying memory"
 audience = "Researchers studying memory design for LLM trading agents"
 limit = "Repo ships no market data, only placeholders and a fake sample zip"
-tagline_zh = "带风险画像与三层衰减记忆的单一交易智能体"
+tagline_zh = "单个 LLM 交易智能体，带风险画像和三层衰减记忆"
 audience_zh = "研究 LLM 交易智能体记忆设计的研究者"
-limit_zh = "仓库不含市场数据，仅有占位文件和伪造样例压缩包"
+limit_zh = "仓库没有市场数据，只有占位文件和一个假数据样例压缩包"
 
 [contesttrade]
 tagline = "Multi-agent framework where competing teams build text factors and trades, weighted by predicted Sharpe"
@@ -31,15 +31,15 @@ audience = "Researchers studying competitive multi-agent trading decision system
 limit = "Repo lacks backtest code, so the paper's Table 1 cannot be regenerated"
 tagline_zh = "多智能体竞赛框架，按预测 Sharpe 分配权重"
 audience_zh = "研究竞争式多智能体交易决策的研究者"
-limit_zh = "仓库无回测代码，无法复现论文 Table 1 结果"
+limit_zh = "仓库没有回测代码，论文 Table 1 的结果无法复现"
 
 [finrl-x]
 tagline = "Weight-centric pipeline that backtests target weights and sends them to a broker"
 audience = "Developers building trading systems needing shared backtest-to-broker interfaces"
 limit = "RL allocator barely beats equal-weight; both trail QQQ without timing overlay"
-tagline_zh = "以目标权重为核心的回测与券商下单管线"
+tagline_zh = "围绕目标权重的流水线：既能回测目标权重，也能把它们发给券商下单"
 audience_zh = "需要回测与下单统一接口的开发者"
-limit_zh = "RL 配置仅略胜等权，无择时时均不及 QQQ"
+limit_zh = "RL 仓位配置只比等权略好；不加择时，两者都跑不赢 QQQ"
 
 [finrl]
 tagline = "Deep reinforcement learning library and tutorials for stock trading environments"
@@ -47,7 +47,7 @@ audience = "Researchers applying deep RL to portfolio trading simulations"
 limit = "Teaching-oriented RL environments with basic Alpaca live trading; FinRL-X is the production successor"
 tagline_zh = "面向股票交易环境的深度强化学习库与教程"
 audience_zh = "将深度强化学习用于组合交易模拟的研究者"
-limit_zh = "偏教学的强化学习环境，带基础的 Alpaca 实盘支持；生产用途请用 FinRL-X"
+limit_zh = "偏教学的强化学习环境，Alpaca 实盘只有基础支持；生产环境请用 FinRL-X"
 
 [fingpt]
 tagline = "Open financial LLM project with data pipelines and LoRA fine-tuning recipes"
@@ -61,7 +61,7 @@ limit_zh = "模型与数据项目，未核对交易表现"
 tagline = "LLM investor agents run paper funds on real market days, with historical backtest replay"
 audience = "Learners exploring multi-agent LLM investment decision workflows"
 limit = "Educational per its own disclaimer; paper funds only, no real orders; results not rerun"
-tagline_zh = "LLM 投资者智能体在真实交易日上运行模拟基金，并支持历史回测回放"
+tagline_zh = "LLM 投资者智能体按真实交易日运行模拟基金，也能回放历史做回测"
 audience_zh = "探索多智能体 LLM 投资决策的学习者"
 limit_zh = "作者声明仅供教学；只有模拟基金，不下真实订单；结果未经复现"
 
@@ -71,7 +71,7 @@ audience = "Researchers building ML alpha models and backtest workflows"
 limit = "General quant platform; the LLM agent layer is up to you"
 tagline_zh = "含数据层、ML 模型库与回测工具的量化研究平台"
 audience_zh = "构建 ML 因子模型与回测流程的研究者"
-limit_zh = "通用量化平台，LLM 智能体部分需自建"
+limit_zh = "通用量化平台，LLM 智能体部分要自己搭"
 
 [rd-agent]
 tagline = "Agent loop that proposes, implements and evaluates quant factor and model ideas"
@@ -79,15 +79,15 @@ audience = "Researchers who automate alpha factor and model research"
 limit = "No headline result checked; factor gains need held-out testing"
 tagline_zh = "提出、实现并评估量化因子与模型的智能体循环"
 audience_zh = "希望自动化因子与模型研究的研究者"
-limit_zh = "未核对头条结果，因子收益需留出样本检验"
+limit_zh = "论文主打的结果未核对；因子收益要用留出样本检验"
 
 [ai-trader]
 tagline = "Agent-native trading platform and live leaderboard where outside AI agents trade"
 audience = "Researchers who benchmark AI trading agents on live market data"
 limit = "No LICENSE file at repo root; MIT stated only in README badge"
-tagline_zh = "外部 AI 智能体注册交易的平台与实时排行榜"
+tagline_zh = "供外部 AI 智能体注册和交易的平台，带实时排行榜"
 audience_zh = "想在实时行情下评测 AI 交易智能体的研究者"
-limit_zh = "仓库根目录无 LICENSE 文件，仅 README 徽章标注 MIT"
+limit_zh = "仓库根目录没有 LICENSE 文件，只有 README 徽章写着 MIT"
 
 [vibe-trading]
 tagline = "Personal trading-agent stack (CLI, MCP, web): research, backtests with run cards and validation, paper accounts and a reconciling live runner"
@@ -95,7 +95,7 @@ audience = "Developers who want an end-to-end reference for agentic trading, fro
 limit = "Live broker connectors carry real execution risk; no performance claim checked; beware impostor community servers and wallet-signing scams"
 tagline_zh = "个人交易智能体全栈（CLI、MCP、Web）：投研、带运行卡与验证的回测、模拟账户，以及会对账的实盘执行器"
 audience_zh = "需要从投研到下单的端到端智能体交易参考实现的开发者"
-limit_zh = "实盘券商连接有真实执行风险；未核对表现声明；注意冒名社群与诱导钱包签名的骗局"
+limit_zh = "接上实盘券商就有真实成交风险；业绩说法未核对；当心冒名社群和诱导钱包签名的骗局"
 
 [quantagent]
 tagline = "LangGraph multi-agent technical-analysis system for short-horizon trading with web UI"
@@ -103,29 +103,29 @@ audience = "Developers building multi-agent technical-analysis trading systems"
 limit = "Paper backtest not rerun; short-horizon results need long records"
 tagline_zh = "LangGraph 多智能体短线技术分析系统"
 audience_zh = "构建多智能体技术分析交易系统的开发者"
-limit_zh = "论文回测未重跑，短周期结果需长记录验证"
+limit_zh = "论文回测没有重跑；短周期的结果要靠更长的记录验证"
 
 [fincon]
 tagline = "Manager-analyst agent hierarchy with risk-control agent triggering self-critique"
 audience = "Researchers studying hierarchical multi-agent trading decision frameworks"
 limit = "Code not released; repo holds only a license and README"
-tagline_zh = "带风控自我批评的经理-分析师智能体层级框架"
+tagline_zh = "经理带分析师的分层智能体框架，风控智能体会触发自我批评"
 audience_zh = "研究层级多智能体交易决策的研究者"
-limit_zh = "代码未发布，仓库仅含许可证和 README"
+limit_zh = "代码没发布，仓库里只有许可证和 README"
 
 [deepfund]
 tagline = "Live arena benchmarking LLM fund managers on post-cutoff market data"
 audience = "Researchers who evaluate LLM trading agents"
 limit = "Does not trade (decisions are scored on live data); results depend on a short live window"
-tagline_zh = "在截止日后数据上评测 LLM 基金经理的实时竞技场"
+tagline_zh = "实时竞技场：用模型截止日之后的行情评测 LLM 基金经理"
 audience_zh = "评估 LLM 交易智能体的研究者"
-limit_zh = "不进行交易（在实时数据上为决策打分）；结果依赖较短的实时窗口"
+limit_zh = "不交易，只在实时数据上给决策打分；结果依赖较短的实时窗口"
 
 [live-trade-bench]
 tagline = "FastAPI platform that runs and monitors LLM trading agents on live stock and Polymarket data, with simulated portfolios"
 audience = "Researchers who evaluate LLM trading agents under live conditions"
 limit = "Simulated portfolios on live data, not real capital; noncommercial license"
-tagline_zh = "用美股与 Polymarket 的实时行情运行并监控 LLM 交易智能体（模拟组合）"
+tagline_zh = "用美股和 Polymarket 的实时行情运行并监控 LLM 交易智能体（模拟组合）"
 audience_zh = "想在实时行情下评测 LLM 交易智能体的研究者"
 limit_zh = "只是实时行情上的模拟组合，不动用真实资金；非商业许可"
 
@@ -135,7 +135,7 @@ audience = "Researchers studying how external factors shape LLM trading behavior
 limit = "No LICENSE file in the repo, so reuse terms are unclear"
 tagline_zh = "LLM 投资者在模拟股票交易所中交易"
 audience_zh = "研究外部因素如何影响交易行为的研究者"
-limit_zh = "仓库中没有 LICENSE 文件，使用条款不明确"
+limit_zh = "仓库里没有 LICENSE 文件，使用条款不明确"
 
 [trading-r1]
 tagline = "Terminal research agent with market-data, web and valuation tools, PDF reports and scheduled briefs"
@@ -159,15 +159,15 @@ audience = "Developers building strategies to backtest and trade live via broker
 limit = "General engine, not LLM-specific; agent integration is up to you"
 tagline_zh = "用于研究、回测与实盘交易的事件驱动交易引擎"
 audience_zh = "需回测并经券商实盘交易的策略开发者"
-limit_zh = "通用引擎，非 LLM 专用，智能体接入需自建"
+limit_zh = "通用引擎，不是 LLM 专用的，接入智能体要自己做"
 
 [nautilus-trader]
 tagline = "Event-driven engine running the same strategy code in backtest and live"
 audience = "Developers building strategies for both backtesting and live execution"
 limit = "General engine, not LLM-specific; agent integration is up to you"
-tagline_zh = "同一策略代码可用于回测与实盘的事件驱动引擎"
+tagline_zh = "事件驱动引擎，同一份策略代码既能回测也能实盘"
 audience_zh = "需同时回测与实盘执行策略的开发者"
-limit_zh = "通用引擎，非 LLM 专用，智能体接入需自建"
+limit_zh = "通用引擎，不是 LLM 专用的，接入智能体要自己做"
 
 [openbb]
 tagline = "Open data-integration platform serving market and economic data to Python and agents"
@@ -183,7 +183,7 @@ audience = "Developers connecting LLM agents to Alpaca brokerage accounts"
 limit = "Paper by default, but one flag switches to live orders; all toolsets on unless restricted"
 tagline_zh = "让 LLM 客户端查询行情并通过 Alpaca 下单的 MCP 服务器"
 audience_zh = "将 LLM 智能体接入 Alpaca 账户的开发者"
-limit_zh = "默认模拟盘，但一个开关即切到实盘；未限制时所有工具集均开启"
+limit_zh = "默认模拟盘，但改一个开关就是实盘；不加限制时所有工具集都开着"
 
 [tradingagents-cn]
 tagline = "Chinese A-share derivative of TradingAgents with web app, screening and paper trading"
@@ -191,7 +191,7 @@ audience = "Developers building multi-agent trading tools for Chinese A-shares"
 limit = "Hybrid license: application layer is source-available, not open source"
 tagline_zh = "面向 A 股的 TradingAgents 社区衍生框架"
 audience_zh = "构建 A 股多智能体交易工具的开发者"
-limit_zh = "混合许可：应用层仅源码可见，并非开源"
+limit_zh = "混合许可：应用层只公开源码，不算开源"
 
 [llm-trading-lab]
 tagline = "Logged six-month live experiment of ChatGPT managing a real-money micro-cap portfolio"
@@ -199,7 +199,7 @@ audience = "Researchers who study live LLM portfolio management behavior"
 limit = "One six-month run, author-evaluated; no broker integration in the code; no license file"
 tagline_zh = "ChatGPT 管理真实资金微盘股组合的六个月实盘记录"
 audience_zh = "研究 LLM 实盘组合管理行为的研究者"
-limit_zh = "仅一次六个月运行且由作者自评；代码无券商接口；无许可证文件"
+limit_zh = "只跑过一次，为期六个月，结果由作者自评；代码没有券商接口；没有许可证文件"
 
 [polymarket-paper-trader]
 tagline = "Paper-trading gym for agents on live Polymarket order books with MCP server"
@@ -207,7 +207,7 @@ audience = "Developers building and benchmarking prediction-market trading agent
 limit = "Prediction markets only, not equities; fill-fidelity claim is the author's own"
 tagline_zh = "基于 Polymarket 实时订单簿的智能体模拟交易环境"
 audience_zh = "构建和评测预测市场交易智能体的开发者"
-limit_zh = "仅限预测市场而非股票，成交逼真度为作者自述"
+limit_zh = "只做预测市场，不做股票；成交是否逼真只有作者自己的说法"
 
 [yahoo-finance-mcp]
 tagline = "MCP server giving LLM clients Yahoo Finance prices, statements, options and news"
@@ -223,7 +223,7 @@ audience = "Researchers evaluating or building LLMs for financial tasks"
 limit = "A research hub, not a trading system; sub-projects have separate READMEs and licenses"
 tagline_zh = "阿里云金融推理模型、数据与基准合集"
 audience_zh = "评测或构建金融大模型的研究者"
-limit_zh = "属研究合集而非交易系统，各子项目文档与许可证独立"
+limit_zh = "研究合集，不是交易系统；各子项目的文档和许可证相互独立"
 
 [polymarket-mcp-server]
 tagline = "MCP server exposing 45 tools for Polymarket discovery, trading and monitoring"
@@ -237,7 +237,7 @@ limit_zh = "完整模式用钱包真实资金交易；DEMO 模式只读；Polyma
 tagline = "MCP server exposing Financial Datasets API financials, prices and company news"
 audience = "Developers connecting LLM agents to financial statement and price data"
 limit = "Requires a Financial Datasets API key; last commit 2025-06-05"
-tagline_zh = "提供 Financial Datasets API 财务、价格与新闻的 MCP 服务器"
+tagline_zh = "MCP 服务器，提供 Financial Datasets API 的财务、价格和新闻数据"
 audience_zh = "为 LLM 智能体接入金融数据的开发者"
 limit_zh = "需要 Financial Datasets API 密钥；最后提交于 2025-06-05"
 
@@ -261,9 +261,9 @@ limit_zh = "会在 Kalshi 下真实订单；先用自带模拟账本或 Kalshi �
 tagline = "Research platform to build, backtest and paper-trade LLM trading agents"
 audience = "Researchers who build and inspect LLM trading agents"
 limit = "Real-money Robinhood path ships switched off; uncommon OpenMDW-1.0 license"
-tagline_zh = "构建、回测与模拟交易 LLM 交易智能体的研究平台"
+tagline_zh = "研究平台：搭建 LLM 交易智能体，回测，再做模拟交易"
 audience_zh = "构建并分析 LLM 交易智能体的研究者"
-limit_zh = "自带的 Robinhood 实盘通道默认关闭；采用不常见的 OpenMDW-1.0 许可证"
+limit_zh = "自带的 Robinhood 实盘通道默认关闭；用的是少见的 OpenMDW-1.0 许可证"
 
 [quantaalpha]
 tagline = "LLM-driven evolutionary factor mining from research direction to backtested factors"
@@ -271,7 +271,7 @@ audience = "Researchers exploring automated alpha factor discovery with LLMs"
 limit = "No LICENSE file; MIT appears only on a README badge and a pyproject classifier"
 tagline_zh = "LLM 驱动的进化式因子挖掘框架"
 audience_zh = "研究 LLM 自动挖掘 alpha 因子的研究者"
-limit_zh = "无 LICENSE 文件；MIT 仅见于 README 徽章与 pyproject 分类器"
+limit_zh = "没有 LICENSE 文件；MIT 只出现在 README 徽章和 pyproject 分类器里"
 
 [alphagen]
 tagline = "RL agent generating formulaic alpha factor sets on Qlib, with LLM module"
@@ -279,23 +279,23 @@ audience = "Quant researchers who mine formulaic alpha factors"
 limit = "No LICENSE file in the repository; reinforcement learning core, LLM module added later"
 tagline_zh = "基于 Qlib 的强化学习公式化因子生成框架"
 audience_zh = "挖掘公式化 Alpha 因子的量化研究者"
-limit_zh = "仓库无 LICENSE 文件；核心为强化学习，LLM 模块为后加"
+limit_zh = "仓库没有 LICENSE 文件；核心是强化学习，LLM 模块是后来加的"
 
 [kalshi-ai-trading-bot]
 tagline = "Kalshi trading toolkit with an edge audit, MCP server and agent tools"
 audience = "Developers building or auditing agents for Kalshi prediction markets"
 limit = "Own forward verdict over 55 trades reports no measured edge"
-tagline_zh = "带边际审计、MCP server 与代理工具的 Kalshi 交易工具包"
+tagline_zh = "Kalshi 交易工具包，带优势审计、MCP 服务和智能体工具"
 audience_zh = "为 Kalshi 预测市场构建或审计代理的开发者"
-limit_zh = "其自身 55 笔前向交易的结论为无可测边际，账户含人工交易"
+limit_zh = "项目自己用 55 笔前向交易得出的结论是测不出优势，而且账户里混有人工交易"
 
 [fintool]
 tagline = "Rust CLI suite giving agents per-venue trading binaries plus market data"
 audience = "Developers building agents that trade on crypto and prediction venues"
 limit = "Holds order authority on live venues; start with small size or testnet"
-tagline_zh = "为智能体提供分交易所交易与行情的 Rust CLI 套件"
+tagline_zh = "给智能体用的 Rust CLI 套件，每个交易所一个交易程序，另有行情数据"
 audience_zh = "构建加密与预测市场交易智能体的开发者"
-limit_zh = "可在真实交易所下单，建议先用小仓位或测试网"
+limit_zh = "能在真实交易所下单，先用小仓位或测试网"
 
 [pixiu]
 tagline = "Open financial LLM FinMA with instruction data and FinBen evaluation suite"
@@ -303,15 +303,15 @@ audience = "Researchers evaluating LLMs on financial language and reasoning task
 limit = "High scores on these tasks say little about trading performance"
 tagline_zh = "开源金融 LLM FinMA 及 FinBen 评测套件"
 audience_zh = "评估 LLM 金融语言与推理能力的研究者"
-limit_zh = "任务高分难以反映实际交易表现"
+limit_zh = "任务得分高，不代表实际交易表现好"
 
 [oracle3]
 tagline = "Prediction-market agent toolkit for Kalshi and Polymarket with paper and live execution"
 audience = "Developers building agents that trade Kalshi and Polymarket contracts"
 limit = "Claims only; no backtest or record disclosed"
-tagline_zh = "Kalshi 与 Polymarket 预测市场代理工具包"
+tagline_zh = "Kalshi 和 Polymarket 预测市场的智能体工具包，支持模拟和实盘执行"
 audience_zh = "构建预测市场交易代理的开发者"
-limit_zh = "只有声明，没有公开回测或记录"
+limit_zh = "只有自述，没有公开的回测或交易记录"
 
 [tickwire]
 tagline = "TypeScript market toolkit for coding agents on official exchange and broker APIs: candles, watchers, backtests and guarded paper or live orders"
@@ -335,7 +335,7 @@ audience = "Researchers adding social and Chinese-platform sentiment to an agent
 limit = "Reuses browser login cookies (use a secondary account); platform-terms risk; health check is not proof of correct data"
 tagline_zh = "让编程智能体读取 X、Reddit、小红书、雪球、视频字幕等平台的命令行工具"
 audience_zh = "需要为智能体补充社交与中文平台情绪数据的研究者"
-limit_zh = "复用浏览器登录 Cookie（建议用小号）；有平台条款风险；健康检查通过不等于取数正确"
+limit_zh = "复用浏览器登录 Cookie（建议用备用账号）；有平台条款风险；健康检查通过不等于取数正确"
 
 [opencli]
 tagline = "Browser-automation CLI that turns websites into JSON commands for agents, through your logged-in Chrome"
@@ -375,15 +375,15 @@ audience = "Teams regression-testing an agent's research and decision prompts, i
 limit = "Generic LLM evals: trading graders, market fixtures and P&L-aware metrics are yours to write"
 tagline_zh = "声明式的提示词与智能体评测和红队测试，可在 CI 中运行"
 audience_zh = "需要对智能体研究与决策提示词做回归测试（含防提示注入）的团队"
-limit_zh = "通用 LLM 评测：交易专用评分器、行情样例与盈亏指标需自行编写"
+limit_zh = "通用 LLM 评测：交易专用的评分器、行情样例和盈亏指标都要自己写"
 
 [langfuse]
 tagline = "Self-hostable tracing, prompt management and evals for LLM apps and agents"
 audience = "Teams who need an audit trail of every research and trade-decision run, with cost"
 limit = "ee/ directories are under a separate license; self-hosting needs several services"
-tagline_zh = "可自托管的 LLM 应用与智能体追踪、提示词管理与评测平台"
+tagline_zh = "可自托管的平台，为 LLM 应用和智能体提供追踪、提示词管理和评测"
 audience_zh = "需要为每次研究与交易决策留下可审计记录及成本的团队"
-limit_zh = "ee/ 目录采用单独许可证；自托管需部署多个服务"
+limit_zh = "ee/ 目录用单独的许可证；自托管要部署好几个服务"
 
 [harbor]
 tagline = "Containerized agent evaluation: tasks, independent verifiers that write rewards, benchmarks and RL rollouts"
@@ -391,7 +391,7 @@ audience = "Builders who want to grade trading-agent tasks with a verifier the a
 limit = "Market data and simulators must be packaged as container tasks; cloud sandboxes cost money"
 tagline_zh = "容器化的智能体评测框架：任务、写入奖励的独立验证器、基准与 RL 轨迹"
 audience_zh = "希望用智能体看不到的验证器给交易智能体任务打分的开发者"
-limit_zh = "行情数据与模拟器需打包成容器任务；云沙箱需付费"
+limit_zh = "行情数据和模拟器要打包成容器任务；云沙箱收费"
 
 [harness2]
 tagline = "Research framework that tunes an agent's harness (prompts, tools, memory, skills) per task with weights fixed"
@@ -399,7 +399,7 @@ audience = "Researchers exploring automatic harness improvement for research age
 limit = "Research code evaluated on non-trading benchmarks; keep a held-out set the loop never sees"
 tagline_zh = "在不改模型权重的前提下按任务调优智能体 Harness（提示词、工具、记忆、技能）的研究框架"
 audience_zh = "研究如何自动改进研究型智能体 Harness 的研究者"
-limit_zh = "研究代码，评测基准与交易无关；须保留改进循环看不到的留出集"
+limit_zh = "研究代码，评测基准与交易无关；要留一份改进循环看不到的留出集"
 
 [pi]
 tagline = "Minimal, hackable TypeScript agent harness; Pi Durable checkpoints each step so runs resume after a crash"
@@ -407,13 +407,13 @@ audience = "Developers building a custom trading-agent harness with resumable lo
 limit = "Durable package is experimental; resuming a step is not reconciliation of real side effects"
 tagline_zh = "极简、可改造的 TypeScript 智能体 Harness；Pi Durable 为每一步做检查点，崩溃后可续跑"
 audience_zh = "需要构建可续跑长任务的自定义交易智能体 Harness 的开发者"
-limit_zh = "Durable 包仍属实验性；续跑某一步不等于对账真实副作用（如订单）"
+limit_zh = "Durable 包还是实验性的；续跑某一步，不等于核对过它的真实副作用（比如订单）"
 
 [single-agent-loop-kit]
 tagline = "Reference kit for measuring a multi-agent system and folding subagents into one loop under evals"
 audience = "Teams simplifying analyst/risk/trader agent teams where evals show it holds"
 limit = "Unmaintained reference implementation; the example is customer support, not trading"
-tagline_zh = "度量多智能体系统、并在评测下把子智能体合并进单循环的参考工具包"
+tagline_zh = "参考工具包：度量多智能体系统，并在评测把关下把子智能体并进单个循环"
 audience_zh = "希望在评测支持下简化分析师/风控/交易员式智能体团队的团队"
 limit_zh = "参考实现，不再维护；示例是客服场景而非交易"
 
@@ -423,7 +423,7 @@ audience = "Builders learning loop, tool and context basics before writing a tra
 limit = "Teaching code, not production; not affiliated with Anthropic"
 tagline_zh = "用 Python 从零逐步搭建小型编程智能体 Harness 的教程"
 audience_zh = "在编写交易智能体 Harness 前学习循环、工具与上下文基础的开发者"
-limit_zh = "教学代码，非生产级；与 Anthropic 无关"
+limit_zh = "教学代码，不适合生产；与 Anthropic 无关"
 
 [openterminalui]
 tagline = "Self-hosted research terminal with an AI analyst that cites filings and labels where each number came from"
@@ -431,7 +431,7 @@ audience = "Individual investors and builders who want an evidence-citing resear
 limit = "Small single-maintainer project; free data may be delayed or synthetic (labelled); paper actions only"
 tagline_zh = "可自托管的投研终端，AI 分析师会引用公告并标注每个数字的来源"
 audience_zh = "需要“引用证据”式投研工作台的个人投资者与开发者"
-limit_zh = "单人维护的小项目；免费数据可能延迟或为合成数据（有标注）；仅支持模拟操作"
+limit_zh = "一个人维护的小项目；免费数据可能延迟，也可能是合成数据（有标注）；只支持模拟操作"
 
 [edgartools]
 tagline = "SEC EDGAR filings as typed Python objects and DataFrames, with an MCP server for agents"
@@ -447,7 +447,7 @@ audience = "Builders of A-share and Hong Kong agent projects who need free data"
 limit = "Scraped endpoints break when sites change; current data, not point-in-time; MCP and HTTP access come from the separate AKTools project"
 tagline_zh = "把中国及全球公开行情、宏观与新闻数据取成 pandas，附面向 LLM 的 llms.txt"
 audience_zh = "需要免费数据的 A 股、港股智能体项目开发者"
-limit_zh = "抓取型接口会随网站改版失效；为当前数据而非时点数据；MCP 与 HTTP 接口由独立的 AKTools 项目提供"
+limit_zh = "抓取型接口会随网站改版失效；给的是当前数据，不是时点数据；MCP 和 HTTP 接口由独立的 AKTools 项目提供"
 
 [fnspid]
 tagline = "Time-aligned financial news and prices for 4,775 S&P 500 companies, 1999-2023"
@@ -461,9 +461,9 @@ limit_zh = "数据止于 2023 年；许可证文件（CC BY-NC）与 README 说�
 tagline = "Unified API for 100+ crypto exchanges, now with an official MCP server built around guardrails"
 audience = "Builders giving an agent crypto market data and gated order access"
 limit = "MCP server is early; trading tiers live in a local config that also holds API keys"
-tagline_zh = "统一接入 100 多家加密货币交易所的 API，现附以安全护栏为设计核心的官方 MCP 服务"
+tagline_zh = "统一接入 100 多家加密货币交易所的 API，现在还带一个围绕安全护栏设计的官方 MCP 服务"
 audience_zh = "需要为智能体提供加密行情与受控下单权限的开发者"
-limit_zh = "MCP 服务尚早期；交易权限等级写在同时保存密钥的本地配置中"
+limit_zh = "MCP 服务还处于早期；交易权限等级写在本地配置里，这份配置也存着 API 密钥"
 
 [coinbase-agentkit]
 tagline = "Gives an AI agent a crypto wallet and onchain actions: transfers, swaps, payments"
@@ -487,7 +487,7 @@ audience = "Schwab clients who want an agent with a human approval step before e
 limit = "Unofficial; real-account orders once approved; needs a Schwab developer app"
 tagline_zh = "嘉信理财（Schwab）社区版 MCP 服务：行情、期权链、持仓与下单，下单前需人工审批"
 audience_zh = "希望智能体每次下单前都经人工审批的嘉信用户"
-limit_zh = "非官方；审批后即对真实账户下单；需申请 Schwab 开发者应用"
+limit_zh = "非官方；审批通过就向真实账户下单；要先申请 Schwab 开发者应用"
 
 [finrl-meta]
 tagline = "Gym-style market environments and benchmarks for financial reinforcement learning"
@@ -495,7 +495,7 @@ audience = "Researchers who want standard market environments to train or test p
 limit = "Built for RL, not LLM agents; paper-trading envs hit Alpaca's paper endpoint by default"
 tagline_zh = "面向金融强化学习的 Gym 式市场环境与基准"
 audience_zh = "需要标准市场环境来训练或测试策略的研究者"
-limit_zh = "为强化学习而建，非 LLM 智能体；模拟盘环境默认连接 Alpaca 模拟接口"
+limit_zh = "为强化学习而做，不是 LLM 智能体；模拟盘环境默认连 Alpaca 的模拟接口"
 
 [dexter]
 tagline = "Autonomous research agent that plans, calls financial-data tools, checks its own work and iterates"
@@ -503,7 +503,7 @@ audience = "Builders who want a compact reference for a self-checking research l
 limit = "Research only; needs a paid data API; no LICENSE file although the README says MIT"
 tagline_zh = "自主投研智能体：拆解问题、调用金融数据工具、自查并迭代"
 audience_zh = "需要“会自查的研究循环”精简参考实现的开发者"
-limit_zh = "仅限研究；依赖付费数据 API；README 称 MIT 但无 LICENSE 文件"
+limit_zh = "只做研究；依赖付费数据 API；README 说是 MIT，但没有 LICENSE 文件"
 
 [polymarket-agents]
 tagline = "Polymarket's official framework for LLM agents that trade prediction markets"
@@ -551,13 +551,13 @@ audience = "Builders who want a full self-hosted stack an agent can drive throug
 limit = "Can send real orders; agents are paper-only by default. Web and mobile clients are source-available, not Apache-2.0"
 tagline_zh = "自托管的 AI 研究、回测与实盘交易后端，带智能体网关和 MCP 服务"
 audience_zh = "想要一套可由智能体通过限权令牌驱动的完整自托管系统的开发者"
-limit_zh = "可下真实订单；智能体默认仅限模拟。网页和移动端为源码可见许可，并非 Apache-2.0"
+limit_zh = "能下真实订单，智能体默认只能模拟；网页端和移动端用的是源码可见许可，不是 Apache-2.0"
 
 [okx-agent-trade-kit]
 tagline = "OKX's MCP server and CLI: market data, orders, transfers, earn and bots as agent tools"
 audience = "Builders giving an agent order authority on an OKX account, starting on a demo profile"
 limit = "Write tools hit the real account unless the profile is demo or --read-only is set; no built-in confirmation"
-tagline_zh = "OKX 官方 MCP 服务与命令行：行情、下单、划转、理财和机器人都成为智能体工具"
+tagline_zh = "OKX 官方 MCP 服务和命令行：行情、下单、划转、理财和机器人都做成了智能体工具"
 audience_zh = "想让智能体在 OKX 账户上拥有下单权限、并先从模拟盘配置起步的开发者"
 limit_zh = "除非使用模拟盘配置或加 --read-only，写入工具直接作用于真实账户；没有内置确认步骤"
 
@@ -647,7 +647,7 @@ audience = "Analysts who want a finance research agent in the terminal"
 limit = "Most data needs a Tauric key; places no trades; not the paper's framework"
 tagline_zh = "TradingAgents v1：终端里的研究智能体，带专项子智能体、数据工具与技能"
 audience_zh = "想在终端里使用金融研究智能体的分析人员"
-limit_zh = "多数数据需要 Tauric 密钥；不下单；并非论文中的框架"
+limit_zh = "多数数据要 Tauric 密钥；不下单；不是论文里的那个框架"
 
 [macro-time-machine]
 tagline = "Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day"
@@ -655,7 +655,7 @@ audience = "Builders backtesting macro-driven agents who need first-release, not
 limit = "Four macro series, day-level timing only; bundled ALFRED data vs FRED terms on caching unresolved"
 tagline_zh = "FRED/ALFRED 时点数据库：按某一天实际发布的版本查询宏观序列"
 audience_zh = "需要首发值而非修订值来回测宏观驱动智能体的开发者"
-limit_zh = "仅 4 个宏观序列，精度到日；仓库自带 ALFRED 数据与 FRED 禁止缓存的条款未厘清"
+limit_zh = "只有 4 个宏观序列，时间精度到日；仓库自带 ALFRED 数据，与 FRED 关于缓存的条款是否相符，还没厘清"
 
 [fab]
 tagline = "Due-diligence benchmark: 50 rubric-graded tasks in a synthetic company data room, with 600 published runs"
@@ -671,7 +671,7 @@ audience = "Researchers checking whether an LLM strategy's edge survives a long,
 limit = "Backtester only; vendored FinRL Alpaca code defaults to paper but can trade live; replication needs the reproduce branch"
 tagline_zh = "针对偏差设计的回测框架，在数十年、多标的上检验 LLM 投资策略"
 audience_zh = "想确认 LLM 策略优势在长周期、宽样本回测下是否还在的研究者"
-limit_zh = "只是回测器；附带的 FinRL Alpaca 代码默认模拟盘，改地址可实盘；复现论文需用 reproduce 分支"
+limit_zh = "只是回测器；附带的 FinRL Alpaca 代码默认走模拟盘，但也能实盘；复现论文要用 reproduce 分支"
 
 [mars]
 tagline = "Order-level market simulator driven by a generative order model, from Microsoft"
@@ -685,17 +685,17 @@ limit_zh = "只放出 2M 到 10M 的订单模型；需要 GPU 和特权 Docker �
 tagline = "LLM multi-agent stock market simulation with behavioral biases, a forum and social graph"
 audience = "Researchers studying how LLM investors and social interaction shape market behavior"
 limit = "By default every investor calls the LLM every simulated day, so cost scales with population; idle since March 2026"
-tagline_zh = "LLM 多智能体股市模拟，含行为偏差、论坛和社交网络"
+tagline_zh = "LLM 多智能体股市模拟，带行为偏差、论坛和社交网络"
 audience_zh = "研究 LLM 投资者与社交互动如何影响市场行为的研究者"
-limit_zh = "默认每个模拟投资者每个模拟日都调用 LLM，成本随规模增长；2026 年 3 月后未更新"
+limit_zh = "默认每个模拟投资者在每个模拟日都要调用 LLM，人数越多成本越高；2026 年 3 月之后没有更新"
 
 [langalpha]
 tagline = "Self-hostable agent workspace that researches markets and trades your brokerage account through one governed order path"
 audience = "Developers who want agent research and live orders under per-order approval"
 limit = "Places live orders; per-order approval is a default you can switch off; hosted beta has paid plans"
-tagline_zh = "可自托管的智能体工作台：研究市场，并经统一受控的下单路径交易你的券商账户"
+tagline_zh = "可自托管的智能体工作台：研究市场，并通过一条统一管控的下单通道交易你的券商账户"
 audience_zh = "想让智能体做研究、并在逐单审批下实盘下单的开发者"
-limit_zh = "会下实盘单；逐单审批是默认设置，可以关闭；托管 beta 版有付费方案"
+limit_zh = "会下实盘单；默认逐单审批，但可以关掉；托管的 beta 版有付费方案"
 
 [maverick-mcp]
 tagline = "Local stock-analysis MCP server: quotes, indicators, screens, portfolio journal, optional backtests"
@@ -711,7 +711,7 @@ audience = "Developers connecting an LLM agent to an Interactive Brokers account
 limit = "Unofficial alpha; order tools on unless read-only mode is set; bundles IB's proprietary gateway"
 tagline_zh = "社区版盈透证券 MCP 服务器：持仓、行情、Flex 报表和下单"
 audience_zh = "把 LLM 智能体接到盈透证券账户的开发者"
-limit_zh = "非官方 alpha 版；不设只读模式即可下单，实盘还是模拟取决于登录的账户；打包了 IB 的专有网关"
+limit_zh = "非官方 alpha 版；不开只读模式就能下单，实盘还是模拟取决于登录的账户；打包了 IB 的专有网关"
 
 [kite-mcp-server]
 tagline = "Zerodha's official MCP server for Kite: holdings, quotes, orders and GTT orders in India"

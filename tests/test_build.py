@@ -208,3 +208,10 @@ class Wording(unittest.TestCase):
         self.assertEqual(build.zh_style("见[组件矩阵](docs/components.md)和 `pip install x`"), "见[组件矩阵](docs/components.md)和 `pip install x`")
         ok = "个人交易智能体全栈（CLI、MCP、Web）：投研与回测"
         self.assertEqual(build.zh_style(ok), ok)
+
+    def test_chinese_entries_end_a_sentence_before_the_warning(self):
+        self.assertEqual(build.end_zh("抽取正文（标题、日期）"), "抽取正文（标题、日期）。")
+        for name in ("README.zh-CN.md", "README.zh-TW.md"):
+            for line in (ROOT / name).read_text().splitlines():
+                if line.startswith("- [") and "⚠️" in line:
+                    self.assertRegex(line, r"[。！？.] ?⚠️", f"{name}: {line[:60]}")
