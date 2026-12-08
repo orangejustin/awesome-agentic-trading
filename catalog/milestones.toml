@@ -23,7 +23,7 @@ date = "2023-04-15"
 title = "\"Can ChatGPT Forecast Stock Price Movements?\""
 title_zh = "《ChatGPT 能预测股价走势吗？》"
 why = "First widely cited evidence that LLM-read headlines predict next-day returns on news after the model's cutoff, which put look-ahead bias at the centre of how later work is judged."
-why_zh = "首个被广泛引用的证据：在模型截止日之后的新闻上，LLM 读标题能预测次日收益；此后评判相关研究都绕不开“前视偏差”这一问题。"
+why_zh = "第一个被广泛引用的证据：在模型截止日之后的新闻上，LLM 读标题能预测次日收益。此后评价这类研究，都绕不开前视偏差。"
 link = "https://arxiv.org/abs/2304.07619"
 
 [[milestone]]
@@ -31,7 +31,7 @@ date = "2023-11-23"
 title = "FinMem: a trading agent with layered memory"
 title_zh = "FinMem：带分层记忆的交易智能体"
 why = "Moved from \"LLM as a sentiment scorer\" to \"LLM as an agent\" with memory, reflection and a risk persona, the design vocabulary later systems reuse."
-why_zh = "从“LLM 当情绪打分器”走向“LLM 当智能体”：记忆、反思与风险画像，成为后续系统沿用的设计语汇。"
+why_zh = "从“LLM 当情绪打分器”走到“LLM 当智能体”，带上记忆、反思和风险画像；这些成了后来系统沿用的设计语汇。"
 link = "https://arxiv.org/abs/2311.13743"
 
 [[milestone]]
@@ -55,7 +55,7 @@ date = "2024-12-28"
 title = "TradingAgents: a multi-agent trading firm"
 title_zh = "TradingAgents：多智能体“交易公司”"
 why = "The role-based firm (analysts, bull/bear debate, trader, risk team) became a common reference architecture; the only paper linked by all four popular lists we compared."
-why_zh = "按角色分工的“交易公司”（分析师、多空辩论、交易员、风控团队）成为常见的参考架构；也是我们对比的四个热门清单唯一共同收录的论文。"
+why_zh = "按角色分工的“交易公司”（分析师、多空辩论、交易员、风控团队）成了常见的参考架构；它也是我们对比的四个热门清单唯一都收录的论文。"
 link = "https://arxiv.org/abs/2412.20138"
 
 [[milestone]]
@@ -71,7 +71,7 @@ date = "2025-05-21"
 title = "R&D-Agent-Quant: agents that run the factor research loop"
 title_zh = "R&D-Agent-Quant：让智能体跑完因子研究闭环"
 why = "Showed agents proposing, coding and evaluating factors and models end to end, shifting attention from agents that trade to agents that research."
-why_zh = "展示了智能体端到端地提出、编码并评估因子与模型，把关注点从“会交易的智能体”转向“会做研究的智能体”。"
+why_zh = "展示了智能体从头到尾提出、写代码并评估因子和模型；关注点从“会交易的智能体”转到了“会做研究的智能体”。"
 link = "https://arxiv.org/abs/2505.15155"
 
 [[milestone]]
@@ -79,7 +79,7 @@ date = "2025-07-15"
 title = "Claude for Financial Services"
 title_zh = "Claude for Financial Services 发布"
 why = "A frontier lab packaged finance workflows on MCP connectors to major data vendors, making licensed data a tool call away for research agents."
-why_zh = "前沿实验室以连接主流数据商的 MCP 连接器打包金融工作流，让投研智能体一次工具调用就能拿到授权数据。"
+why_zh = "一家前沿模型公司把金融工作流和接主流数据商的 MCP 连接器打包在一起，投研智能体调一次工具就能拿到有授权的数据。"
 link = "https://www.anthropic.com/news/claude-for-financial-services"
 
 [[milestone]]
@@ -87,13 +87,13 @@ date = "2025-10-17"
 title = "Alpha Arena: LLMs trade real money in public"
 title_zh = "Alpha Arena：大模型公开用真金白银交易"
 why = "Six models with $10K each traded crypto perpetuals autonomously in public; Qwen 3 MAX finished first on 2025-11-03. It made live records mainstream, and showed how short one run is."
-why_zh = "六个模型各持 1 万美元，公开自主交易加密永续合约；Qwen 3 MAX 于 2025-11-03 位列第一。它让实盘记录进入主流视野，也暴露了单次运行之短。"
+why_zh = "六个模型各持 1 万美元，公开自主交易加密永续合约；Qwen 3 MAX 于 2025-11-03 位列第一。实盘记录由此进入大众视野，也让人看到单次运行有多短。"
 link = "https://x.com/jay_azhang/status/1979312946154033227"
 
 [[milestone]]
 date = "2025-12-09"
 title = "FINRA addresses AI agents in its oversight report"
-title_zh = "FINRA 监管报告首次专门讨论 AI 智能体"
+title_zh = "FINRA 监管报告专门讨论 AI 智能体"
 why = "A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability), turning harness design into a compliance question."
 why_zh = "美国监管机构定义了 AI 智能体并列出机构必须监督的风险（自主性、权限、可审计性），让 Harness 设计变成合规问题。"
 link = "https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai"

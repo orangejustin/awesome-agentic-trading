@@ -78,7 +78,7 @@ source = "blog"
 date = "2025-11-26"
 layer = "harness"
 why = "An initializer agent sets up the scaffolding; a worker agent does one unit per session, tests end to end, and leaves git history and progress notes for the next session. The same pattern fits multi-day research and strategy builds."
-why_zh = "先由初始化智能体搭好脚手架，再由工作智能体每次只完成一个单元、端到端测试，并为下一次会话留下 git 历史和进度记录。同样适用于持续多天的投研与策略开发。"
+why_zh = "先由初始化智能体搭好脚手架，再由工作智能体每次只完成一个单元、端到端测试，并为下一次会话留下 git 历史和进度记录。持续多天的投研和策略开发同样适用。"
 featured = true
 checked = "2026-10-26"
 
@@ -100,7 +100,7 @@ source = "blog"
 date = "2026-10-22"
 layer = "harness"
 why = "Many agents do better as one loop with skills loaded on demand than as a coordinator with many subagents. Keep subagents for context isolation, parallel independent work or conflicting instructions, and migrate under evals. Directly relevant to analyst/risk/trader agent teams."
-why_zh = "许多智能体用“单循环 + 按需加载技能”比“协调者 + 多个子智能体”效果更好；只在需要隔离上下文、并行独立任务或指令冲突时保留子智能体，并在评测下逐步迁移。直接适用于分析师/风控/交易员式的多智能体团队。"
+why_zh = "许多智能体用“单循环 + 按需加载技能”比“协调者 + 多个子智能体”效果更好；只在需要隔离上下文、并行独立任务或指令冲突时保留子智能体，并在评测下逐步迁移。分析师、风控、交易员这类多智能体团队可以直接参考。"
 featured = true
 checked = "2026-10-26"
 
@@ -286,7 +286,7 @@ source = "blog"
 date = "2026-05-27"
 layer = "execution"
 why = "A large US retail broker gives third-party agents live trading through official MCP servers, using a ring-fenced agentic account, trade previews and kill switches: a reference design for order authority."
-why_zh = "美国大型零售券商通过官方 MCP 服务向第三方智能体开放实盘交易，采用隔离的智能体专用账户、交易预览与紧急停止开关，是下单权限设计的参考范例。"
+why_zh = "美国大型零售券商通过官方 MCP 服务向第三方智能体开放实盘交易，配了隔离的智能体专用账户、交易预览和紧急停止开关，是下单权限设计的参考范例。"
 featured = true
 checked = "2026-10-26"
 
@@ -340,7 +340,7 @@ source = "blog"
 date = "2026-04-21"
 layer = "harness"
 why = "Practitioner essay: LLM backtest edges often vanish after the training cutoff, so point-in-time integrity has to cover the model as well as the data."
-why_zh = "从业者文章：LLM 的回测优势常在训练截止日之后消失，因此“时点一致性”不仅要覆盖数据，也要覆盖模型本身。"
+why_zh = "从业者文章：LLM 在回测里的优势，常常过了训练截止日就消失。所以时点一致性既要覆盖数据，也要覆盖模型本身。"
 featured = true
 checked = "2026-10-26"
 
@@ -382,7 +382,7 @@ source = "x"
 date = "2026-07-10"
 layer = "application"
 why = "The redesign of a popular repository: investor agents do the research, quant models make the trades, and every call is explained. A practitioner moving away from letting the LLM size or execute trades."
-why_zh = "热门仓库的重新设计：投资者智能体负责研究，量化模型负责交易，每次决策都给出解释。从业者主动不再让 LLM 决定仓位或直接执行交易。"
+why_zh = "热门仓库的重新设计：投资者智能体负责研究，量化模型负责交易，每次决策都给出解释。从业者主动不再让 LLM 决定仓位，也不让它直接下单。"
 featured = true
 checked = "2026-10-26"
 
