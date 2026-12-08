@@ -16,14 +16,14 @@
 
 <!-- gen:headline -->87 个仓库（73 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline -->。每个仓库条目写明它做什么、能不能下单、用什么许可证，以及最要紧的一条限制；每篇论文注明我们实际读了多少。
 
-<!-- gen:updated -->**更新于 2026-12-08**，此前 30 天新增 24 个仓库、17 篇论文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
+<!-- gen:updated -->**更新于 2026-12-08**，截至当日 30 天内新增 24 个仓库、17 篇论文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
 
 每个仓库我们都对照一个固定的提交读过。这只是来源核查，不能证明策略有效（[什么叫“核验”](#收录原则)）。
 
 <table>
   <tr>
     <td width="33%" valign="top"><b>🔎 找工具</b><br>想按要做的事挑，看<a href="#从这里开始">从这里开始</a>；到<a href="#项目目录">项目目录</a>看每个仓库和它的限制，或者用<a href="docs/components.md">组件矩阵</a>（英文）挑能配合的组件。</td>
-    <td width="33%" valign="top"><b>🧭 了解这个领域</b><br><a href="#五层结构">五层结构</a>讲每一层回答什么问题，<a href="#时间线">时间线</a>讲这个方向怎么走到今天。想再深入，读<a href="docs/00-first-principles.md">第一性原理</a>（英文）和<a href="#指南与深度拆解">深度拆解</a>。</td>
+    <td width="33%" valign="top"><b>🧭 了解这个领域</b><br><a href="#五层结构">五层结构</a>讲每一层做什么，<a href="#时间线">时间线</a>讲这个方向怎么走到今天。想再深入，读<a href="docs/00-first-principles.md">第一性原理</a>（英文）和<a href="#指南与深度拆解">深度拆解</a>。</td>
     <td width="33%" valign="top"><b>🧪 核对一个说法</b><br><a href="#证据说明了什么">四条发现</a>都附了出处；想自己验一个数字，用<a href="docs/06-reading-a-backtest.md">如何读回测</a>（英文）和<a href="#实验工具">评测工具</a>；论文和代码对不上的地方，记在<a href="docs/05-claim-audit.md">论文与代码核对</a>（英文）。</td>
   </tr>
 </table>
@@ -66,7 +66,7 @@
 ## 最近更新
 
 <!-- gen:whatsnew -->
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和最近一次检查更新的日期。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和最近一次检查更新的日期，并新增一条时间线条目。
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写中文页面，英文没有改动。
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另记下 6 个未收录的候选及原因。
 <!-- /gen:whatsnew -->
@@ -366,9 +366,9 @@ python tools/verify.py all                                  # 重新核对每个
 这里记的是改变了大家怎么搭建、怎么评判交易智能体的事件，论文、协议、评测、监管、券商开放都算，不只看下单。下面是最近三条。
 
 <!-- gen:recent -->
-- **2026-10** · [CFTC 把智能体交易列入论坛议程](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14)：美国衍生品监管机构 CFTC 的主席在该机构首个设有智能体交易专题的论坛上作开幕致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。
 - **2026-10** · [Alpaca 在 ChatGPT 里开放模拟交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/)：券商在通用聊天应用里开放模拟下单和只读的实盘账户。下单权限按模式分开，实盘插件不能提交、修改或撤销订单。
-- **2026-09** · [Public 联手 Kalshi，把 AI 交易智能体带进预测市场](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/)：零售券商让模型把用户的意图写成固定规则，用户批准后才生效，智能体不能越出规则交易。来源为新闻报道。
+- **2026-07** · [盈透证券向任意客户端开放 MCP 服务](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/)：全球性券商向任意兼容智能体开放远程 MCP 服务，支持 OAuth 授权与撤销。来源为行业媒体报道。
+- **2026-05** · [Robinhood 向智能体开放实盘交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/)：大型零售券商通过 MCP 向第三方智能体开放官方下单通道，配有隔离账户、交易预览和紧急停止。下单权限成了产品功能。
 
 最近一次检查更新：2026-12-08。
 <!-- /gen:recent -->

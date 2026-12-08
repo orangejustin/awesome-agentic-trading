@@ -120,25 +120,9 @@ why_zh = "全球性券商向任意兼容智能体开放远程 MCP 服务，支�
 link = "https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/"
 
 [[milestone]]
-date = "2026-09-24"
-title = "Public brings AI trading agents to prediction markets with Kalshi"
-title_zh = "Public 联手 Kalshi，把 AI 交易智能体带进预测市场"
-why = "A retail broker had a model turn a user's intent into fixed rules that the user approves. The agent cannot trade outside them. News report."
-why_zh = "零售券商让模型把用户的意图写成固定规则，用户批准后才生效，智能体不能越出规则交易。来源为新闻报道。"
-link = "https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/"
-
-[[milestone]]
 date = "2026-10-12"
 title = "Alpaca brings paper trading to ChatGPT"
 title_zh = "Alpaca 在 ChatGPT 里开放模拟交易"
 why = "A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders."
 why_zh = "券商在通用聊天应用里开放模拟下单和只读的实盘账户。下单权限按模式分开，实盘插件不能提交、修改或撤销订单。"
 link = "https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/"
-
-[[milestone]]
-date = "2026-10-28"
-title = "CFTC puts agentic trading on a forum agenda"
-title_zh = "CFTC 把智能体交易列入论坛议程"
-why = "The CFTC chairman gave the opening remarks at the agency's first forum with a panel on agentic trading, and named the questions future rules will face: developer registration, liability when an agent goes rogue, and who an agent trades for. No rule yet."
-why_zh = "美国衍生品监管机构 CFTC 的主席在该机构首个设有智能体交易专题的论坛上作开幕致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。"
-link = "https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14"

@@ -53,7 +53,6 @@ RECIPE_STATUS = {"design", "upstream", "run"}
 COMPONENT_MUST_CITE = {"language", "runtime", "install", "interface", "io", "keys", "orders"}
 VERIFY_PROOF = ("verify_cmd", "verify_date", "verify_env", "verify_result")
 RUN_PROOF = ("date", "env", "commits", "cmd", "result", "log")
-DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
 ARXIV = re.compile(r"^\d{4}\.\d{4,5}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DATE_OR_MONTH = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
@@ -184,19 +183,29 @@ def check_all(c: dict) -> list[str]:
 CHANGE_COUNTS = ("repos", "papers", "articles")
 
 
+def _real_date(value) -> bool:
+    if not DATE.match(str(value)):
+        return False
+    try:
+        date.fromisoformat(str(value))
+    except ValueError:
+        return False
+    return True
+
+
 def check_changelog(changes: list[dict]) -> list[str]:
-    errs: list[str] = []
+    errs: list[str] = [] if changes else ["changelog.toml: needs at least one change"]
     for ch in changes:
         where = f"change #{ch.get('pr', '?')}"
         for k in ("date", "pr", "summary", "summary_zh"):
             if not ch.get(k):
                 errs.append(f"{where}: missing {k}")
-        if ch.get("date") and not DATE.match(str(ch["date"])):
+        if ch.get("date") and not _real_date(ch["date"]):
             errs.append(f"{where}: bad date {ch['date']!r}")
         if not isinstance(ch.get("pr"), int):
             errs.append(f"{where}: pr must be a pull request number")
         for k in CHANGE_COUNTS:
-            if k in ch and (not isinstance(ch[k], int) or ch[k] < 1):
+            if k in ch and (isinstance(ch[k], bool) or not isinstance(ch[k], int) or ch[k] < 1):
                 errs.append(f"{where}: {k} must be a positive whole number")
     keys = [(str(ch.get("date", "")), ch["pr"] if isinstance(ch.get("pr"), int) else 0) for ch in changes]
     if keys != sorted(keys):
@@ -735,7 +744,7 @@ def render_updated(c: dict, zh: bool = False) -> str:
         parts = [f"{t['repos']} 个仓库" if t["repos"] else "", f"{t['papers']} 篇论文" if t["papers"] else "",
                  f"{t['articles']} 篇文章" if t["articles"] else ""]
         added = "、".join(x for x in parts if x)
-        return f"**更新于 {newest}**" + (f"，此前 30 天新增 {added}" if added else "") + "。[看最近更新 →](#最近更新)"
+        return f"**更新于 {newest}**" + (f"，截至当日 30 天内新增 {added}" if added else "") + "。[看最近更新 →](#最近更新)"
     parts = [num(t["repos"], "repository", "repositories") if t["repos"] else "",
              num(t["papers"], "paper") if t["papers"] else "",
              num(t["articles"], "article") if t["articles"] else ""]

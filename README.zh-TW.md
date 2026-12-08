@@ -17,14 +17,14 @@
 
 <!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline -->。每個倉庫條目寫明它做什麼、能不能下單、用什麼授權條款，以及最要緊的一條限制；每篇論文註明我們實際讀了多少。
 
-<!-- gen:updated -->**更新於 2026-12-08**，此前 30 天新增 24 個倉庫、17 篇論文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
+<!-- gen:updated -->**更新於 2026-12-08**，截至當日 30 天內新增 24 個倉庫、17 篇論文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
 
 每個倉庫我們都對照一個固定的提交讀過。這只是來源核查，不能證明策略有效（[什麼叫“核驗”](#收錄原則)）。
 
 <table>
   <tr>
     <td width="33%" valign="top"><b>🔎 找工具</b><br>想按要做的事挑，看<a href="#從這裡開始">從這裡開始</a>；到<a href="#專案目錄">專案目錄</a>看每個倉庫和它的限制，或者用<a href="docs/components.md">元件矩陣</a>（英文）挑能配合的元件。</td>
-    <td width="33%" valign="top"><b>🧭 瞭解這個領域</b><br><a href="#五層結構">五層結構</a>講每一層回答什麼問題，<a href="#時間線">時間線</a>講這個方向怎麼走到今天。想再深入，讀<a href="docs/00-first-principles.md">第一性原理</a>（英文）和<a href="#指南與深度拆解">深度拆解</a>。</td>
+    <td width="33%" valign="top"><b>🧭 瞭解這個領域</b><br><a href="#五層結構">五層結構</a>講每一層做什麼，<a href="#時間線">時間線</a>講這個方向怎麼走到今天。想再深入，讀<a href="docs/00-first-principles.md">第一性原理</a>（英文）和<a href="#指南與深度拆解">深度拆解</a>。</td>
     <td width="33%" valign="top"><b>🧪 核對一個說法</b><br><a href="#證據說明了什麼">四條發現</a>都附了出處；想自己驗一個數字，用<a href="docs/06-reading-a-backtest.md">如何讀回測</a>（英文）和<a href="#實驗工具">評測工具</a>；論文和程式碼對不上的地方，記在<a href="docs/05-claim-audit.md">論文與程式碼核對</a>（英文）。</td>
   </tr>
 </table>
@@ -67,7 +67,7 @@
 ## 最近更新
 
 <!-- gen:whatsnew -->
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成“時間線”，並寫明收錄範圍和最近一次檢查更新的日期。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成“時間線”，並寫明收錄範圍和最近一次檢查更新的日期，並新增一條時間線條目。
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平實的中文重寫中文頁面，英文沒有改動。
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另記下 6 個未收錄的候選及原因。
 <!-- /gen:whatsnew -->
@@ -92,7 +92,7 @@
 
 ## 證據說明了什麼
 
-- **論文主打的交易結果，我們一個也沒能復現。** 我們讀過三個公佈了交易結果表的智慧體系統（TradingAgents、FinMem、ContestTrade），在我們檢查的提交裡，三個倉庫都沒附上覆現這張表所需的完整程式碼和資料。這隻反映它們在那幾個提交時的狀態，不等於沒人試過。我們知道的獨立重跑只有一次，是 FINSABER 重跑 FinMem，得到的收益低得多（[論文與程式碼核對](docs/05-claim-audit.md)）。
+- **論文主打的交易結果，我們一個也沒能復現。** 我們讀過三個公佈了交易結果表的智慧體系統（TradingAgents、FinMem、ContestTrade），在我們檢查的提交裡，三個倉庫都沒附上復現這張表所需的完整程式碼和資料。這只反映它們在那幾個提交時的狀態，不等於沒人試過。我們知道的獨立重跑只有一次，是 FINSABER 重跑 FinMem，得到的收益低得多（[論文與程式碼核對](docs/05-claim-audit.md)）。
 - **論文主打的 Sharpe 只靠幾個月的資料。** 只有三個月資料時，Sharpe 的標準誤約為 2，95% 區間約為 ±4。若觀測到的 Sharpe 為 1，要積累約 2.7 年記錄，才能在 95% 置信水平上與零區分開；想以 80% 的把握檢出真實 Sharpe 為 1，大約要六年（[如何讀回測](docs/06-reading-a-backtest.md)）。
 - **比較架構時，很少有人把成本拉平。** TradingAgents 每做一個決策要呼叫模型 11 次以上，對照組卻是規則基線，而不是同一個模型呼叫一次（[公平評測](docs/04-fair-evaluation.md)）。
 - **幾個熱門清單幾乎不重合。** 四個清單一共連結了 584 個倉庫，沒有一個倉庫是四個清單都收了的（[清單對比](docs/03-lists-compared.md)）。
@@ -132,7 +132,7 @@
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server)：EODHD 的 MCP 服務：88 個工具，覆蓋全球日線、分鐘線與逐筆行情、基本面、新聞和宏觀。⚠️ 需要 EODHD 金鑰；許多工具要求特定付費套餐；有三個工具會觸發郵件報告。
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp)：Alpha Vantage 官方 MCP 服務：把行情、基本面、宏觀和技術指標介面變成智慧體工具。⚠️ 需要 API 金鑰；免費金鑰限速嚴格，部分功能需付費；不保證時點資料。
 - [MaverickMCP](https://github.com/wshobson/maverick-mcp)：本地股票分析 MCP 伺服器：行情、指標、選股、組合記錄，可選回測。⚠️ 資料來自 yfinance，可能延遲或出錯；不能下單。
-- [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp)：讓智慧體讀取並操作本地 TradingView 桌面版的 MCP 服務：圖表、指標、Pine 指令碼、告警。⚠️ 經未公開介面操控桌面應用（有條款風險）；沒有隻讀模式；原倉庫已不可訪問。
+- [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp)：讓智慧體讀取並操作本地 TradingView 桌面版的 MCP 服務：圖表、指標、Pine 指令碼、告警。⚠️ 經未公開介面操控桌面應用（有條款風險）；沒有唯讀模式；原倉庫已不可訪問。
 
 #### 資料校驗與證據記錄
 
@@ -195,7 +195,7 @@
 - [fintool](https://github.com/second-state/fintool) [⚡](https://github.com/second-state/fintool/blob/177a9b8e3a09e507cdb2c8458f2be4b9574abaaf/README.md?plain=1#L86-L97) 🟡 ❓ `MIT`：給智慧體用的 Rust CLI 套件，每個交易所一個交易程式，另有行情資料。⚠️ 能在真實交易所下單，先用小倉位或測試網。
 - [Condor](https://github.com/hummingbot/condor) [⚡](https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L29-L31)：透過 Hummingbot API 監控和交易的 Telegram 機器人與面板，內建 LLM 智慧體。⚠️ 會下真實加密訂單並儲存交易所金鑰；需部署 Hummingbot API；使用統計預設開啟。
 - [Schwab MCP](https://github.com/jkoelker/schwab-mcp) [⚡](https://github.com/jkoelker/schwab-mcp/blob/95ab0d45907a12b93ba0008a2072ec282a0644c2/README.md?plain=1#L144-L162)：嘉信理財（Schwab）社群版 MCP 服務：行情、期權鏈、持倉與下單，下單前需人工審批。⚠️ 非官方；審批透過就向真實帳戶下單；要先申請 Schwab 開發者應用。
-- [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp) [⚡](https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/tools/trade/createOrder.ts#L46-L51)：Bybit 官方 MCP 服務：約 400 個 V5 介面工具，覆蓋行情、下單、借貸和理財。⚠️ 不設 BYBIT_TESTNET=true 即為主網；高風險工具要求客戶端能彈出確認表單；沒有隻讀開關。
+- [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp) [⚡](https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/tools/trade/createOrder.ts#L46-L51)：Bybit 官方 MCP 服務：約 400 個 V5 介面工具，覆蓋行情、下單、借貸和理財。⚠️ 不設 BYBIT_TESTNET=true 即為主網；高風險工具要求客戶端能彈出確認表單；沒有唯讀開關。
 - [tastytrade MCP](https://github.com/tastytrade/tastytrade-mcp) [⚡](https://github.com/tastytrade/tastytrade-mcp/blob/140dcb046127c45faa4f250ce8a049aa11d7248a/README.md?plain=1#L10-L19)：tastytrade 官方 MCP 服務：行情、期權鏈、持倉與下單。⚠️ 預設連線生產環境（真實資金）；應先用唯讀或沙箱模式。
 - [Longbridge MCP Server](https://github.com/longbridge/longbridge-mcp) [⚡](https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/README.md?plain=1#L140)：長橋官方 MCP 服務：203 個工具，覆蓋美股港股行情、研究、下單、基金、定投與網格。⚠️ 預設作用於真實帳戶；寫操作須經確認表單或引用預演返回的確認碼；模擬盤需手動開啟。
 - [Interactive Brokers MCP](https://github.com/code-rabi/interactive-brokers-mcp) [⚡](https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/README.md?plain=1#L225) 🟡 🧩 `MIT`：社群版盈透證券 MCP 伺服器：持倉、行情、Flex 報表和下單。⚠️ 非官方 alpha 版；不開唯讀模式就能下單，實盤還是模擬取決於登入的帳戶；打包了 IB 的專有閘道器。
@@ -367,9 +367,9 @@ python tools/verify.py all                                  # 重新核對每個
 這裡記的是改變了大家怎麼搭建、怎麼評判交易智慧體的事件，論文、協議、評測、監管、券商開放都算，不只看下單。下面是最近三條。
 
 <!-- gen:recent -->
-- **2026-10** · [CFTC 把智慧體交易列入論壇議程](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14)：美國衍生品監管機構 CFTC 的主席在該機構首個設有智慧體交易專題的論壇上作開幕致辭，列出今後規則要回答的問題：開發者要不要註冊，智慧體失控誰擔責，智慧體替誰交易。目前還沒有出規則。
 - **2026-10** · [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/)：券商在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。下單權限按模式分開，實盤外掛不能提交、修改或撤銷訂單。
-- **2026-09** · [Public 聯手 Kalshi，把 AI 交易智慧體帶進預測市場](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/)：零售券商讓模型把使用者的意圖寫成固定規則，使用者批准後才生效，智慧體不能越出規則交易。來源為新聞報道。
+- **2026-07** · [盈透證券向任意客戶端開放 MCP 服務](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/)：全球性券商向任意相容智慧體開放遠端 MCP 服務，支援 OAuth 授權與撤銷。來源為行業媒體報道。
+- **2026-05** · [Robinhood 向智慧體開放實盤交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/)：大型零售券商透過 MCP 向第三方智慧體開放官方下單通道，配有隔離帳戶、交易預覽和緊急停止。下單權限成了產品功能。
 
 最近一次檢查更新：2026-12-08。
 <!-- /gen:recent -->
@@ -389,7 +389,7 @@ python tools/verify.py all                                  # 重新核對每個
 
 ## 收錄原則
 
-- **來源核查，不是收益驗證。** 每個倉庫我們都對照一個固定的提交讀過，包括 README、授權條款檔案，還有決定它能不能下單的那幾行。這隻能說明倉庫裡有什麼，不能說明策略有效，也不能證明哪個收益是真的。裝過、端到端跑透過，是更進一步的結論；只有頁面上明確寫了的才算（見[元件矩陣](docs/components.md)，英文）。
+- **來源核查，不是收益驗證。** 每個倉庫我們都對照一個固定的提交讀過，包括 README、授權條款檔案，還有決定它能不能下單的那幾行。這只能說明倉庫裡有什麼，不能說明策略有效，也不能證明哪個收益是真的。裝過、端到端跑通過，是更進一步的結論；只有頁面上明確寫了的才算（見[元件矩陣](docs/components.md)，英文）。
 - **收什麼，不收什麼。** 收錄讓 LLM 或智慧體做研究、決策或交易的公開倉庫和已發表的論文、文章、貼文，也收這類系統依賴的資料、執行和 Harness 基礎設施。不收沒有智慧體介面的通用量化庫（見 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)）、閉源產品和賣訊號的服務。
 - **准入門檻。** 倉庫要有已釋出的程式碼、讀得懂的 README，還要有自己獨特的用途。只發了公告、還沒有程式碼的，放進分層頁的觀察名單；已歸檔或已棄用的，移到歸檔區。
 - **授權條款逐個看原文。** 每個倉庫都讀過授權條款檔案原文，標為開源、混合（🧩）、受限（🔒）或待確認（❓），首頁分開計數。本清單從不把收錄的專案統稱為開源；這裡說“倉庫”，只表示程式碼公開。

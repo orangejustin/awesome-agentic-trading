@@ -5,7 +5,7 @@
 
 One line per merged pull request, newest first.
 
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked.
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry.
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12): Rewrote the Chinese pages in plain Chinese; the English text did not change.
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11): Added FINSABER, MarS, TwinMarket, LangAlpha, MaverickMCP, Interactive Brokers MCP and Kite MCP Server, and recorded 6 declined candidates with reasons.
 - **2026-12-06** · [#7](https://github.com/orangejustin/awesome-agentic-trading/pull/7): Added 9 repositories, 16 papers and 5 articles, re-checked 44 repositories that had moved, and split TradingAgents into the v0.7 framework and the v1 research terminal.

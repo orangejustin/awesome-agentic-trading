@@ -21,6 +21,4 @@
 | 2025-12 | [FINRA 監管報告專門討論 AI 智慧體](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai) | 美國監管機構定義了 AI 智慧體並列出機構必須監督的風險（自主性、權限、可審計性），讓 Harness 設計變成合規問題。 |
 | 2026-05 | [Robinhood 向智慧體開放實盤交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 大型零售券商透過 MCP 向第三方智慧體開放官方下單通道，配有隔離帳戶、交易預覽和緊急停止。下單權限成了產品功能。 |
 | 2026-07 | [盈透證券向任意客戶端開放 MCP 服務](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/) | 全球性券商向任意相容智慧體開放遠端 MCP 服務，支援 OAuth 授權與撤銷。來源為行業媒體報道。 |
-| 2026-09 | [Public 聯手 Kalshi，把 AI 交易智慧體帶進預測市場](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/) | 零售券商讓模型把使用者的意圖寫成固定規則，使用者批准後才生效，智慧體不能越出規則交易。來源為新聞報道。 |
 | 2026-10 | [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | 券商在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。下單權限按模式分開，實盤外掛不能提交、修改或撤銷訂單。 |
-| 2026-10 | [CFTC 把智慧體交易列入論壇議程](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14) | 美國衍生品監管機構 CFTC 的主席在該機構首個設有智慧體交易專題的論壇上作開幕致辭，列出今後規則要回答的問題：開發者要不要註冊，智慧體失控誰擔責，智慧體替誰交易。目前還沒有出規則。 |

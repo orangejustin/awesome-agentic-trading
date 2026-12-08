@@ -42,6 +42,9 @@ class Catalog(unittest.TestCase):
         self.assertTrue(any("date order" in e for e in errs))
         self.assertTrue(any("positive whole number" in e for e in errs))
         self.assertTrue(any("one entry per pull request" in e for e in build.check_changelog([ok, ok])))
+        self.assertTrue(any("bad date" in e for e in build.check_changelog([dict(ok, date="2026-02-30")])))
+        self.assertTrue(any("positive whole number" in e for e in build.check_changelog([dict(ok, repos=True)])))
+        self.assertTrue(build.check_changelog([]))
 
     def test_recent_totals_count_back_from_the_newest_change_not_today(self):
         c = {"changelog": [
@@ -61,7 +64,7 @@ class Catalog(unittest.TestCase):
         self.assertIn(": 1 repository added", line(dict(base, repos=1)))
         self.assertIn(": 2 repositories and 1 paper added", line(dict(base, repos=2, papers=1)))
         self.assertIn(": 2 repositories, 1 paper and 3 articles added", line(dict(base, repos=2, papers=1, articles=3)))
-        self.assertIn("此前 30 天新增 2 个仓库、1 篇论文", line(dict(base, repos=2, papers=1), zh=True))
+        self.assertIn("截至当日 30 天内新增 2 个仓库、1 篇论文", line(dict(base, repos=2, papers=1), zh=True))
 
     def test_timeline_needs_a_review_date(self):
         self.assertTrue(any("reviewed" in e for e in build.check_all(dict(self.c, timeline_reviewed=""))))

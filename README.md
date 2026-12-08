@@ -23,7 +23,7 @@ Each repository was read at a named commit. That is a source check, not proof th
 <table>
   <tr>
     <td width="33%" valign="top"><b>🔎 Find a tool</b><br>Pick by the job you have in <a href="#start-here">Start here</a>, browse every repository and its limit in the <a href="#directory">directory</a>, or pick parts that fit together in the <a href="docs/components.md">component matrix</a>.</td>
-    <td width="33%" valign="top"><b>🧭 Understand the field</b><br><a href="#the-stack">The stack</a> explains the five layers and the <a href="#timeline">timeline</a> shows how the field got here. <a href="docs/00-first-principles.md">First principles</a> and the <a href="#guides-and-deep-dives">deep dives</a> go further.</td>
+    <td width="33%" valign="top"><b>🧭 Understand the field</b><br><a href="#the-stack">The stack</a> explains what each of the five layers does, and the <a href="#timeline">timeline</a> shows how the field got here. <a href="docs/00-first-principles.md">First principles</a> and the <a href="#guides-and-deep-dives">deep dives</a> go further.</td>
     <td width="33%" valign="top"><b>🧪 Check a claim</b><br>Read <a href="#what-the-evidence-shows">four findings</a> with sources, test a number with <a href="docs/06-reading-a-backtest.md">reading a backtest</a> and the <a href="#lab">evaluation kit</a>, or check where papers and code disagree in the <a href="docs/05-claim-audit.md">claim audit</a>.</td>
   </tr>
 </table>
@@ -66,7 +66,7 @@ Each repository was read at a named commit. That is a source check, not proof th
 ## What's new
 
 <!-- gen:whatsnew -->
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked.
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry.
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12): Rewrote the Chinese pages in plain Chinese; the English text did not change.
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11): Added FINSABER, MarS, TwinMarket, LangAlpha, MaverickMCP, Interactive Brokers MCP and Kite MCP Server, and recorded 6 declined candidates with reasons.
 <!-- /gen:whatsnew -->
@@ -364,9 +364,9 @@ python tools/verify.py all                                  # re-resolve every a
 The timeline records events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. The newest three are below.
 
 <!-- gen:recent -->
-- **2026-10** · [CFTC puts agentic trading on a forum agenda](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14): The CFTC chairman gave the opening remarks at the agency's first forum with a panel on agentic trading, and named the questions future rules will face: developer registration, liability when an agent goes rogue, and who an agent trades for. No rule yet.
 - **2026-10** · [Alpaca brings paper trading to ChatGPT](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/): A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders.
-- **2026-09** · [Public brings AI trading agents to prediction markets with Kalshi](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/): A retail broker had a model turn a user's intent into fixed rules that the user approves. The agent cannot trade outside them. News report.
+- **2026-07** · [Interactive Brokers opens its MCP server to any client](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/): A global broker made its remote MCP server available to any compatible agent, with OAuth consent and revocation. Trade-press source.
+- **2026-05** · [Robinhood opens live trading to agents](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/): A large retail broker gave third-party agents official order access through MCP, with a ring-fenced account, order previews and kill switches. Order authority became a product feature.
 
 Last checked for new events 2026-12-08.
 <!-- /gen:recent -->
