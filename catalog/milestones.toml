@@ -2,7 +2,7 @@
 # benchmarks, regulation, broker access), in date order. Kept short on purpose: an entry needs a primary or clearly
 # labelled source (`link`) and must say why it matters (what changed after it), in English and Chinese.
 # Proposing one: say in the pull request what it changed, not only that it happened.
-# `reviewed` is the day someone last looked for events to add; update it after each scouting round, even when
+# `reviewed` is the day someone last checked for events to add; update it after each scouting round, even when
 # nothing qualified, so the home page says how fresh the timeline is.
 
 reviewed = "2026-12-08"
@@ -83,7 +83,7 @@ link = "https://arxiv.org/abs/2505.15155"
 date = "2025-07-15"
 title = "Claude for Financial Services"
 title_zh = "Claude for Financial Services 发布"
-why = "A frontier lab packaged finance workflows with MCP connectors to major data vendors. For a research agent, licensed data is now one tool call away."
+why = "A frontier lab packaged finance workflows with MCP connectors to major data vendors. For a research agent, licensed data became one tool call away."
 why_zh = "一家前沿模型公司把金融工作流和接主流数据商的 MCP 连接器打包在一起，投研智能体调一次工具就能拿到有授权的数据。"
 link = "https://www.anthropic.com/news/claude-for-financial-services"
 
@@ -123,7 +123,7 @@ link = "https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enab
 date = "2026-09-24"
 title = "Public brings AI trading agents to prediction markets with Kalshi"
 title_zh = "Public 联手 Kalshi，把 AI 交易智能体带进预测市场"
-why = "A retail broker let a model turn a user's intent into fixed rules the user approves, and the agent cannot trade outside them. News report."
+why = "A retail broker had a model turn a user's intent into fixed rules that the user approves. The agent cannot trade outside them. News report."
 why_zh = "零售券商让模型把用户的意图写成固定规则，用户批准后才生效，智能体不能越出规则交易。来源为新闻报道。"
 link = "https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/"
 
@@ -131,14 +131,14 @@ link = "https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-marke
 date = "2026-10-12"
 title = "Alpaca brings paper trading to ChatGPT"
 title_zh = "Alpaca 在 ChatGPT 里开放模拟交易"
-why = "Paper orders and read-only live accounts inside a general chat app. The live plugin cannot submit, modify or cancel orders, so order authority is split by mode."
-why_zh = "在通用聊天应用里开放模拟下单和只读的实盘账户。实盘插件不能提交、修改或撤销订单，下单权限按模式分开。"
+why = "A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders."
+why_zh = "券商在通用聊天应用里开放模拟下单和只读的实盘账户。下单权限按模式分开，实盘插件不能提交、修改或撤销订单。"
 link = "https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/"
 
 [[milestone]]
 date = "2026-10-28"
 title = "CFTC puts agentic trading on a forum agenda"
-title_zh = "CFTC 在论坛上专门讨论智能体交易"
-why = "The US derivatives regulator's chairman opened its first forum with an agentic-trading panel and named the questions future rules will face: developer registration, liability when an agent goes rogue, and who an agent trades for. No rule yet."
-why_zh = "美国衍生品监管机构主席在其首个设有智能体交易专题的论坛上致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。"
+title_zh = "CFTC 把智能体交易列入论坛议程"
+why = "The CFTC chairman gave the opening remarks at the agency's first forum with a panel on agentic trading, and named the questions future rules will face: developer registration, liability when an agent goes rogue, and who an agent trades for. No rule yet."
+why_zh = "美国衍生品监管机构 CFTC 的主席在该机构首个设有智能体交易专题的论坛上作开幕致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。"
 link = "https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14"

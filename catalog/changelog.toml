@@ -13,7 +13,7 @@ repos = 72
 papers = 59
 articles = 40
 summary = "Published the catalog in five layers (Data, Agent, Execution, Harness, Application) with 72 repository entries, 59 papers, 40 articles and a 14-entry timeline."
-summary_zh = "按五层（数据、Agent、执行、Harness、应用）发布目录：72 条仓库、59 篇论文、40 篇文章，外加 14 条时间线。"
+summary_zh = "按五层（数据、Agent、执行、Harness、应用）发布目录：72 个仓库条目、59 篇论文、40 篇文章，外加 14 条时间线。"
 
 [[change]]
 date = "2026-10-26"
@@ -32,14 +32,14 @@ date = "2026-11-10"
 pr = 4
 repos = 8
 papers = 1
-summary = "Added 8 repositories and 1 paper, and followed 4 renamed repositories."
-summary_zh = "新增 8 个仓库和 1 篇论文，并跟进 4 个改名的仓库。"
+summary = "Added 8 repositories and 1 paper, and updated the links of 4 renamed repositories."
+summary_zh = "新增 8 个仓库和 1 篇论文，并更新 4 个改名仓库的链接。"
 
 [[change]]
 date = "2026-11-10"
 pr = 5
 summary = "Fixed the language switch on both home pages."
-summary_zh = "修好两个首页上的语言切换。"
+summary_zh = "修复两个首页上的语言切换。"
 
 [[change]]
 date = "2026-11-10"
@@ -67,10 +67,10 @@ summary_zh = "新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、In
 date = "2026-12-08"
 pr = 12
 summary = "Rewrote the Chinese pages in plain Chinese; the English text did not change."
-summary_zh = "用平实的中文重写了中文页面，英文没有改动。"
+summary_zh = "用平实的中文重写中文页面，英文没有改动。"
 
 [[change]]
 date = "2026-12-08"
 pr = 13
-summary = "Reorganized the home page: added What's new and this change log, shortened the intro, and turned the milestones into a timeline with its scope and review date."
-summary_zh = "重排首页：新增“最近更新”和这份更新记录，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和复核日期。"
+summary = "Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked."
+summary_zh = "重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和最近一次检查更新的日期。"

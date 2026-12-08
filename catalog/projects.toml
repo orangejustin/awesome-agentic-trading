@@ -1189,7 +1189,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Link list of trading-agent repos and tooling (116 distinct GitHub repos besides itself and 3 arXiv links, by our link count)."
-summary_zh = "智能体交易仓库与工具的链接清单（据我们统计，除自身外有 116 个 GitHub 仓库、3 个 arXiv 链接）。"
+summary_zh = "智能体交易仓库与工具的链接清单（据我们统计，除自身外有 116 个不重复的 GitHub 仓库、3 个 arXiv 链接）。"
 
 [[project]]
 id = "list-tomroujiang"
@@ -1246,7 +1246,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Largest list: 470 distinct GitHub repos and 94 arXiv links by our link count, including its JSON data files."
-summary_zh = "规模最大的清单：据我们统计有 470 个 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。"
+summary_zh = "规模最大的清单：据我们统计有 470 个不重复的 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。"
 
 [[project]]
 id = "ref-generative-recsys"

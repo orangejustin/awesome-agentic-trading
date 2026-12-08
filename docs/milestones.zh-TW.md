@@ -3,7 +3,7 @@
 
 [← 首頁](../README.zh-TW.md) · [English](milestones.md)
 
-改變了大家搭建或評判交易智慧體方式的事件：論文、協議、評測、監管和券商開放都算，不只是下單。每條寫明它為什麼重要。連結指向一手來源；只有媒體報道的，會在條目裡註明。最近一次複核：2026-12-08。
+改變了大家搭建或評判交易智慧體方式的事件：論文、協議、評測、監管和券商開放都算，不只是下單。每條寫明它為什麼重要。連結指向一手來源；只有媒體報道的，會在條目裡註明。最近一次檢查更新：2026-12-08。
 
 | 時間 | 事件 | 為什麼重要 |
 |---|---|---|
@@ -18,9 +18,9 @@
 | 2025-05 | [R&D-Agent-Quant：讓智慧體跑完因子研究閉環](https://arxiv.org/abs/2505.15155) | 展示了智慧體從頭到尾提出、寫程式碼並評估因子和模型；關注點從“會交易的智慧體”轉到了“會做研究的智慧體”。 |
 | 2025-07 | [Claude for Financial Services 釋出](https://www.anthropic.com/news/claude-for-financial-services) | 一家前沿模型公司把金融工作流和接主流資料商的 MCP 聯結器打包在一起，投研智慧體調一次工具就能拿到有授權的資料。 |
 | 2025-10 | [Alpha Arena：大模型公開用真金白銀交易](https://x.com/jay_azhang/status/1979312946154033227) | 六個模型各持 1 萬美元，公開自主交易加密永續合約；Qwen 3 MAX 於 2025-11-03 位列第一。實盤記錄由此進入大眾視野，也讓人看到單次執行有多短。 |
-| 2025-12 | [FINRA 監管報告專門討論 AI 智慧體](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai) | 美國監管機構定義了 AI 智慧體並列出機構必須監督的風險（自主性、授權權、可審計性），讓 Harness 設計變成合規問題。 |
-| 2026-05 | [Robinhood 向智慧體開放實盤交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 大型零售券商透過 MCP 向第三方智慧體開放官方下單通道，配有隔離帳戶、交易預覽和緊急停止。下單授權權成了產品功能。 |
+| 2025-12 | [FINRA 監管報告專門討論 AI 智慧體](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai) | 美國監管機構定義了 AI 智慧體並列出機構必須監督的風險（自主性、權限、可審計性），讓 Harness 設計變成合規問題。 |
+| 2026-05 | [Robinhood 向智慧體開放實盤交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 大型零售券商透過 MCP 向第三方智慧體開放官方下單通道，配有隔離帳戶、交易預覽和緊急停止。下單權限成了產品功能。 |
 | 2026-07 | [盈透證券向任意客戶端開放 MCP 服務](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/) | 全球性券商向任意相容智慧體開放遠端 MCP 服務，支援 OAuth 授權與撤銷。來源為行業媒體報道。 |
 | 2026-09 | [Public 聯手 Kalshi，把 AI 交易智慧體帶進預測市場](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/) | 零售券商讓模型把使用者的意圖寫成固定規則，使用者批准後才生效，智慧體不能越出規則交易。來源為新聞報道。 |
-| 2026-10 | [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | 在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。實盤外掛不能提交、修改或撤銷訂單，下單授權權按模式分開。 |
-| 2026-10 | [CFTC 在論壇上專門討論智慧體交易](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14) | 美國衍生品監管機構主席在其首個設有智慧體交易專題的論壇上致辭，列出今後規則要回答的問題：開發者要不要註冊，智慧體失控誰擔責，智慧體替誰交易。目前還沒有出規則。 |
+| 2026-10 | [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | 券商在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。下單權限按模式分開，實盤外掛不能提交、修改或撤銷訂單。 |
+| 2026-10 | [CFTC 把智慧體交易列入論壇議程](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14) | 美國衍生品監管機構 CFTC 的主席在該機構首個設有智慧體交易專題的論壇上作開幕致辭，列出今後規則要回答的問題：開發者要不要註冊，智慧體失控誰擔責，智慧體替誰交易。目前還沒有出規則。 |

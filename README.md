@@ -16,15 +16,15 @@
 
 <!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
 
-<!-- gen:updated -->**Updated 2026-12-08**: 24 repositories, 17 papers and 5 articles added in the last 30 days. [What's new →](#whats-new)<!-- /gen:updated -->
+<!-- gen:updated -->**Updated 2026-12-08**: 24 repositories, 17 papers and 5 articles added in the 30 days to that date. [What's new →](#whats-new)<!-- /gen:updated -->
 
 Each repository was read at a named commit. That is a source check, not proof that a strategy works ([what "checked" means](#how-this-list-is-curated)).
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>🔎 Find a tool</b><br>Pick by the job you have in <a href="#start-here">Start here</a>, browse every repository and its limit in the <a href="#directory">directory</a>, or match parts in the <a href="docs/components.md">component matrix</a>.</td>
+    <td width="33%" valign="top"><b>🔎 Find a tool</b><br>Pick by the job you have in <a href="#start-here">Start here</a>, browse every repository and its limit in the <a href="#directory">directory</a>, or pick parts that fit together in the <a href="docs/components.md">component matrix</a>.</td>
     <td width="33%" valign="top"><b>🧭 Understand the field</b><br><a href="#the-stack">The stack</a> explains the five layers and the <a href="#timeline">timeline</a> shows how the field got here. <a href="docs/00-first-principles.md">First principles</a> and the <a href="#guides-and-deep-dives">deep dives</a> go further.</td>
-    <td width="33%" valign="top"><b>🧪 Check a claim</b><br>See <a href="#what-the-evidence-shows">four findings</a> with sources, test a number with <a href="docs/06-reading-a-backtest.md">reading a backtest</a> and the <a href="#lab">evaluation kit</a>, or see where papers and code disagree in the <a href="docs/05-claim-audit.md">claim audit</a>.</td>
+    <td width="33%" valign="top"><b>🧪 Check a claim</b><br>Read <a href="#what-the-evidence-shows">four findings</a> with sources, test a number with <a href="docs/06-reading-a-backtest.md">reading a backtest</a> and the <a href="#lab">evaluation kit</a>, or check where papers and code disagree in the <a href="docs/05-claim-audit.md">claim audit</a>.</td>
   </tr>
 </table>
 
@@ -66,7 +66,7 @@ Each repository was read at a named commit. That is a source check, not proof th
 ## What's new
 
 <!-- gen:whatsnew -->
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and this change log, shortened the intro, and turned the milestones into a timeline with its scope and review date.
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked.
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12): Rewrote the Chinese pages in plain Chinese; the English text did not change.
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11): Added FINSABER, MarS, TwinMarket, LangAlpha, MaverickMCP, Interactive Brokers MCP and Kite MCP Server, and recorded 6 declined candidates with reasons.
 <!-- /gen:whatsnew -->
@@ -361,14 +361,14 @@ python tools/verify.py all                                  # re-resolve every a
 
 ## Timeline
 
-Events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. The newest three:
+The timeline records events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. The newest three are below.
 
 <!-- gen:recent -->
-- **2026-10** · [CFTC puts agentic trading on a forum agenda](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14): The US derivatives regulator's chairman opened its first forum with an agentic-trading panel and named the questions future rules will face: developer registration, liability when an agent goes rogue, and who an agent trades for. No rule yet.
-- **2026-10** · [Alpaca brings paper trading to ChatGPT](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/): Paper orders and read-only live accounts inside a general chat app. The live plugin cannot submit, modify or cancel orders, so order authority is split by mode.
-- **2026-09** · [Public brings AI trading agents to prediction markets with Kalshi](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/): A retail broker let a model turn a user's intent into fixed rules the user approves, and the agent cannot trade outside them. News report.
+- **2026-10** · [CFTC puts agentic trading on a forum agenda](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14): The CFTC chairman gave the opening remarks at the agency's first forum with a panel on agentic trading, and named the questions future rules will face: developer registration, liability when an agent goes rogue, and who an agent trades for. No rule yet.
+- **2026-10** · [Alpaca brings paper trading to ChatGPT](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/): A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders.
+- **2026-09** · [Public brings AI trading agents to prediction markets with Kalshi](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/): A retail broker had a model turn a user's intent into fixed rules that the user approves. The agent cannot trade outside them. News report.
 
-Last reviewed 2026-12-08.
+Last checked for new events 2026-12-08.
 <!-- /gen:recent -->
 
 [Full timeline, from FinRL (2020) to today →](docs/milestones.md)

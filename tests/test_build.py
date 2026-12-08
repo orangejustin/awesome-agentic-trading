@@ -53,6 +53,16 @@ class Catalog(unittest.TestCase):
         self.assertEqual(newest, "2026-03-01")
         self.assertEqual(t, {"repos": 2, "papers": 1, "articles": 4})
 
+    def test_updated_line_joins_counts_and_plurals(self):
+        def line(*changes, zh=False):
+            return build.render_updated({"changelog": list(changes)}, zh=zh)
+        base = {"date": "2026-03-01", "pr": 1}
+        self.assertEqual(line(base), "**Updated 2026-03-01**. [What's new →](#whats-new)")
+        self.assertIn(": 1 repository added", line(dict(base, repos=1)))
+        self.assertIn(": 2 repositories and 1 paper added", line(dict(base, repos=2, papers=1)))
+        self.assertIn(": 2 repositories, 1 paper and 3 articles added", line(dict(base, repos=2, papers=1, articles=3)))
+        self.assertIn("此前 30 天新增 2 个仓库、1 篇论文", line(dict(base, repos=2, papers=1), zh=True))
+
     def test_timeline_needs_a_review_date(self):
         self.assertTrue(any("reviewed" in e for e in build.check_all(dict(self.c, timeline_reviewed=""))))
 

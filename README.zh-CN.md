@@ -16,13 +16,13 @@
 
 <!-- gen:headline -->87 个仓库（73 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline -->。每个仓库条目写明它做什么、能不能下单、用什么许可证，以及最要紧的一条限制；每篇论文注明我们实际读了多少。
 
-<!-- gen:updated -->**更新于 2026-12-08**，近 30 天新增 24 个仓库、17 篇论文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
+<!-- gen:updated -->**更新于 2026-12-08**，此前 30 天新增 24 个仓库、17 篇论文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
 
 每个仓库我们都对照一个固定的提交读过。这只是来源核查，不能证明策略有效（[什么叫“核验”](#收录原则)）。
 
 <table>
   <tr>
-    <td width="33%" valign="top"><b>🔎 找工具</b><br>按要做的事在<a href="#从这里开始">从这里开始</a>里挑，到<a href="#项目目录">项目目录</a>看每个仓库和它的限制，或者用<a href="docs/components.md">组件矩阵</a>（英文）挑能配合的组件。</td>
+    <td width="33%" valign="top"><b>🔎 找工具</b><br>想按要做的事挑，看<a href="#从这里开始">从这里开始</a>；到<a href="#项目目录">项目目录</a>看每个仓库和它的限制，或者用<a href="docs/components.md">组件矩阵</a>（英文）挑能配合的组件。</td>
     <td width="33%" valign="top"><b>🧭 了解这个领域</b><br><a href="#五层结构">五层结构</a>讲每一层回答什么问题，<a href="#时间线">时间线</a>讲这个方向怎么走到今天。想再深入，读<a href="docs/00-first-principles.md">第一性原理</a>（英文）和<a href="#指南与深度拆解">深度拆解</a>。</td>
     <td width="33%" valign="top"><b>🧪 核对一个说法</b><br><a href="#证据说明了什么">四条发现</a>都附了出处；想自己验一个数字，用<a href="docs/06-reading-a-backtest.md">如何读回测</a>（英文）和<a href="#实验工具">评测工具</a>；论文和代码对不上的地方，记在<a href="docs/05-claim-audit.md">论文与代码核对</a>（英文）。</td>
   </tr>
@@ -66,8 +66,8 @@
 ## 最近更新
 
 <!-- gen:whatsnew -->
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和这份更新记录，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和复核日期。
-- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写了中文页面，英文没有改动。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和最近一次检查更新的日期。
+- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写中文页面，英文没有改动。
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另记下 6 个未收录的候选及原因。
 <!-- /gen:whatsnew -->
 
@@ -100,7 +100,7 @@
 
 收录的全部仓库，按层排列，每个一行：先说它是什么，⚠️ 后面是最可能影响你取舍的那条限制。核验用的提交、核验日期和许可证依据，都在各自的分层页上。
 
-**图例：** ⚡ 能下真实订单 · 📝 只能模拟交易（这两个标记都链接到仓库里写明这一点的那几行）· 🟡 放缓（最近一次提交距核验日超过 90 天）· ⚪ 停更（超过一年）· 💤 作者声明不再维护 · 🧩 开源核心带专有部分 · 🔒 源码公开但使用受限 · ❓ 许可待确认 · 🧰 通用工具（非金融专用），在这一环节上用 · 🔬 我们做过深度拆解。没有标记，表示项目活跃、采用开源许可证。同一类别里，金融专用项目排前面，通用工具（🧰）排后面；两组各按我们记录的 GitHub Star 数排序。Star 只反映热度，不代表质量。
+**图例：** ⚡ 能下真实订单 · 📝 只能模拟交易（这两个标记都链接到仓库里写明这一点的那几行）· 🟡 放缓（最近一次提交距核验日超过 90 天）· ⚪ 停更（超过一年）· 💤 作者声明不再维护 · 🧩 开源核心带专有部分 · 🔒 源码公开但使用受限 · ❓ 许可待确认 · 🧰 拿来用在这一环节的通用工具 · 🔬 我们做过深度拆解。没有标记，表示项目活跃、采用开源许可证。同一类别里，金融专用项目排前面，通用工具（🧰）排后面；两组各按我们记录的 GitHub Star 数排序。Star 只反映热度，不代表质量。
 
 <!-- gen:directory -->
 ### 1. 数据层：智能体看到什么
@@ -363,14 +363,14 @@ python tools/verify.py all                                  # 重新核对每个
 
 ## 时间线
 
-改变了大家搭建或评判交易智能体方式的事件：论文、协议、评测、监管和券商开放都算，不只是下单。下面是最近三条：
+这里记的是改变了大家怎么搭建、怎么评判交易智能体的事件，论文、协议、评测、监管、券商开放都算，不只看下单。下面是最近三条。
 
 <!-- gen:recent -->
-- **2026-10** · [CFTC 在论坛上专门讨论智能体交易](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14)：美国衍生品监管机构主席在其首个设有智能体交易专题的论坛上致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。
-- **2026-10** · [Alpaca 在 ChatGPT 里开放模拟交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/)：在通用聊天应用里开放模拟下单和只读的实盘账户。实盘插件不能提交、修改或撤销订单，下单权限按模式分开。
+- **2026-10** · [CFTC 把智能体交易列入论坛议程](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14)：美国衍生品监管机构 CFTC 的主席在该机构首个设有智能体交易专题的论坛上作开幕致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。
+- **2026-10** · [Alpaca 在 ChatGPT 里开放模拟交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/)：券商在通用聊天应用里开放模拟下单和只读的实盘账户。下单权限按模式分开，实盘插件不能提交、修改或撤销订单。
 - **2026-09** · [Public 联手 Kalshi，把 AI 交易智能体带进预测市场](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/)：零售券商让模型把用户的意图写成固定规则，用户批准后才生效，智能体不能越出规则交易。来源为新闻报道。
 
-最近一次复核：2026-12-08。
+最近一次检查更新：2026-12-08。
 <!-- /gen:recent -->
 
 [完整时间线：从 FinRL（2020）到今天 →](docs/milestones.zh-CN.md)
@@ -380,16 +380,16 @@ python tools/verify.py all                                  # 重新核对每个
 我们参考过、也做过对比的几个清单（[对比](docs/03-lists-compared.md)）。要找不带智能体组件的通用量化工具，看 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)。
 
 <!-- gen:related -->
-- [LLMQuant awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents)：智能体交易仓库与工具的链接清单（据我们统计，除自身外有 116 个 GitHub 仓库、3 个 arXiv 链接）。
+- [LLMQuant awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents)：智能体交易仓库与工具的链接清单（据我们统计，除自身外有 116 个不重复的 GitHub 仓库、3 个 arXiv 链接）。
 - [Awesome-LLM-Quantitative-Trading-Papers](https://github.com/Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers)：LLM 量化交易论文清单（据我们统计，有 37 个 arXiv 链接、12 个 GitHub 仓库）。
-- [awesome-open-source-trading](https://github.com/WallStreetPete/awesome-open-source-trading)：规模最大的清单：据我们统计有 470 个 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。
+- [awesome-open-source-trading](https://github.com/WallStreetPete/awesome-open-source-trading)：规模最大的清单：据我们统计有 470 个不重复的 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。
 - [trading-agents (formerly awesome-llm-trading-agents)](https://github.com/bettyguo/trading-agents)：仓库与论文混合清单，每个条目一个文件（据我们统计，有 37 个 GitHub 仓库、33 个 arXiv 链接）。
 <!-- /gen:related -->
 
 ## 收录原则
 
 - **来源核查，不是收益验证。** 每个仓库我们都对照一个固定的提交读过，包括 README、许可证文件，还有决定它能不能下单的那几行。这只能说明仓库里有什么，不能说明策略有效，也不能证明哪个收益是真的。装过、端到端跑通过，是更进一步的结论；只有页面上明确写了的才算（见[组件矩阵](docs/components.md)，英文）。
-- **收什么，不收什么。** 收录让 LLM 或智能体做研究、决策或交易的公开仓库，以及已发表的论文、文章和帖子，以及这类系统依赖的数据、执行和 Harness 基础设施。不收没有智能体接口的通用量化库（见 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)）、闭源产品和卖信号的服务。
+- **收什么，不收什么。** 收录让 LLM 或智能体做研究、决策或交易的公开仓库和已发表的论文、文章、帖子，也收这类系统依赖的数据、执行和 Harness 基础设施。不收没有智能体接口的通用量化库（见 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)）、闭源产品和卖信号的服务。
 - **准入门槛。** 仓库要有已发布的代码、读得懂的 README，还要有自己独特的用途。只发了公告、还没有代码的，放进分层页的观察名单；已归档或已弃用的，移到归档区。
 - **许可证逐个看原文。** 每个仓库都读过许可证文件原文，标为开源、混合（🧩）、受限（🔒）或待确认（❓），首页分开计数。本清单从不把收录的项目统称为开源；这里说“仓库”，只表示代码公开。
 - **每个条目都写限制。** 只写最可能改变你取舍的那一条，比如环境要求、只能模拟、下单权限、缺数据、少见的许可证。

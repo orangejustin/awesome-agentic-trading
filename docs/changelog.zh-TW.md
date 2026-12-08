@@ -5,13 +5,13 @@
 
 每個合併的 pull request 一行，最新的在最上面。
 
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和這份更新記錄，縮短開頭，把“里程碑”改成“時間線”，並寫明收錄範圍和複核日期。
-- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平實的中文重寫了中文頁面，英文沒有改動。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成“時間線”，並寫明收錄範圍和最近一次檢查更新的日期。
+- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平實的中文重寫中文頁面，英文沒有改動。
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另記下 6 個未收錄的候選及原因。
 - **2026-12-06** · [#7](https://github.com/orangejustin/awesome-agentic-trading/pull/7)：新增 9 個倉庫、16 篇論文和 5 篇文章，重新核驗 44 個有變動的倉庫，並把 TradingAgents 拆成 v0.7 框架和 v1 研究終端兩條。
 - **2026-11-10** · [#6](https://github.com/orangejustin/awesome-agentic-trading/pull/6)：新增繁體中文首頁。
-- **2026-11-10** · [#5](https://github.com/orangejustin/awesome-agentic-trading/pull/5)：修好兩個首頁上的語言切換。
-- **2026-11-10** · [#4](https://github.com/orangejustin/awesome-agentic-trading/pull/4)：新增 8 個倉庫和 1 篇論文，並跟進 4 個改名的倉庫。
+- **2026-11-10** · [#5](https://github.com/orangejustin/awesome-agentic-trading/pull/5)：修復兩個首頁上的語言切換。
+- **2026-11-10** · [#4](https://github.com/orangejustin/awesome-agentic-trading/pull/4)：新增 8 個倉庫和 1 篇論文，並更新 4 個改名倉庫的連結。
 - **2026-11-10** · [#3](https://github.com/orangejustin/awesome-agentic-trading/pull/3)：重新核驗 26 個上次核驗後有變動的倉庫。
 - **2026-10-26** · [#2](https://github.com/orangejustin/awesome-agentic-trading/pull/2)：重新核驗全部 72 個倉庫，每個下單標記都連結到寫明它的那幾行，給授權條款分類，並新增元件矩陣。
-- **2026-10-26** · [#1](https://github.com/orangejustin/awesome-agentic-trading/pull/1)：按五層（資料、Agent、執行、Harness、應用）釋出目錄：72 條倉庫、59 篇論文、40 篇文章，外加 14 條時間線。
+- **2026-10-26** · [#1](https://github.com/orangejustin/awesome-agentic-trading/pull/1)：按五層（資料、Agent、執行、Harness、應用）釋出目錄：72 個倉庫條目、59 篇論文、40 篇文章，外加 14 條時間線。

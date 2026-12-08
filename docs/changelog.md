@@ -5,13 +5,13 @@
 
 One line per merged pull request, newest first.
 
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and this change log, shortened the intro, and turned the milestones into a timeline with its scope and review date.
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked.
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12): Rewrote the Chinese pages in plain Chinese; the English text did not change.
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11): Added FINSABER, MarS, TwinMarket, LangAlpha, MaverickMCP, Interactive Brokers MCP and Kite MCP Server, and recorded 6 declined candidates with reasons.
 - **2026-12-06** · [#7](https://github.com/orangejustin/awesome-agentic-trading/pull/7): Added 9 repositories, 16 papers and 5 articles, re-checked 44 repositories that had moved, and split TradingAgents into the v0.7 framework and the v1 research terminal.
 - **2026-11-10** · [#6](https://github.com/orangejustin/awesome-agentic-trading/pull/6): Added a Traditional Chinese home page.
 - **2026-11-10** · [#5](https://github.com/orangejustin/awesome-agentic-trading/pull/5): Fixed the language switch on both home pages.
-- **2026-11-10** · [#4](https://github.com/orangejustin/awesome-agentic-trading/pull/4): Added 8 repositories and 1 paper, and followed 4 renamed repositories.
+- **2026-11-10** · [#4](https://github.com/orangejustin/awesome-agentic-trading/pull/4): Added 8 repositories and 1 paper, and updated the links of 4 renamed repositories.
 - **2026-11-10** · [#3](https://github.com/orangejustin/awesome-agentic-trading/pull/3): Re-checked 26 repositories that had moved since their last check.
 - **2026-10-26** · [#2](https://github.com/orangejustin/awesome-agentic-trading/pull/2): Re-checked all 72 repositories, linked every order mark to the lines that support it, classified licenses and added the component matrix.
 - **2026-10-26** · [#1](https://github.com/orangejustin/awesome-agentic-trading/pull/1): Published the catalog in five layers (Data, Agent, Execution, Harness, Application) with 72 repository entries, 59 papers, 40 articles and a 14-entry timeline.

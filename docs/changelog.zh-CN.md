@@ -5,13 +5,13 @@
 
 每个合并的 pull request 一行，最新的在最上面。
 
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和这份更新记录，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和复核日期。
-- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写了中文页面，英文没有改动。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和最近一次检查更新的日期。
+- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写中文页面，英文没有改动。
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另记下 6 个未收录的候选及原因。
 - **2026-12-06** · [#7](https://github.com/orangejustin/awesome-agentic-trading/pull/7)：新增 9 个仓库、16 篇论文和 5 篇文章，重新核验 44 个有变动的仓库，并把 TradingAgents 拆成 v0.7 框架和 v1 研究终端两条。
 - **2026-11-10** · [#6](https://github.com/orangejustin/awesome-agentic-trading/pull/6)：新增繁体中文首页。
-- **2026-11-10** · [#5](https://github.com/orangejustin/awesome-agentic-trading/pull/5)：修好两个首页上的语言切换。
-- **2026-11-10** · [#4](https://github.com/orangejustin/awesome-agentic-trading/pull/4)：新增 8 个仓库和 1 篇论文，并跟进 4 个改名的仓库。
+- **2026-11-10** · [#5](https://github.com/orangejustin/awesome-agentic-trading/pull/5)：修复两个首页上的语言切换。
+- **2026-11-10** · [#4](https://github.com/orangejustin/awesome-agentic-trading/pull/4)：新增 8 个仓库和 1 篇论文，并更新 4 个改名仓库的链接。
 - **2026-11-10** · [#3](https://github.com/orangejustin/awesome-agentic-trading/pull/3)：重新核验 26 个上次核验后有变动的仓库。
 - **2026-10-26** · [#2](https://github.com/orangejustin/awesome-agentic-trading/pull/2)：重新核验全部 72 个仓库，每个下单标记都链接到写明它的那几行，给许可证分类，并新增组件矩阵。
-- **2026-10-26** · [#1](https://github.com/orangejustin/awesome-agentic-trading/pull/1)：按五层（数据、Agent、执行、Harness、应用）发布目录：72 条仓库、59 篇论文、40 篇文章，外加 14 条时间线。
+- **2026-10-26** · [#1](https://github.com/orangejustin/awesome-agentic-trading/pull/1)：按五层（数据、Agent、执行、Harness、应用）发布目录：72 个仓库条目、59 篇论文、40 篇文章，外加 14 条时间线。

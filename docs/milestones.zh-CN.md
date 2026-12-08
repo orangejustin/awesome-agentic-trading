@@ -3,7 +3,7 @@
 
 [← 首页](../README.zh-CN.md) · [English](milestones.md)
 
-改变了大家搭建或评判交易智能体方式的事件：论文、协议、评测、监管和券商开放都算，不只是下单。每条写明它为什么重要。链接指向一手来源；只有媒体报道的，会在条目里注明。最近一次复核：2026-12-08。
+改变了大家搭建或评判交易智能体方式的事件：论文、协议、评测、监管和券商开放都算，不只是下单。每条写明它为什么重要。链接指向一手来源；只有媒体报道的，会在条目里注明。最近一次检查更新：2026-12-08。
 
 | 时间 | 事件 | 为什么重要 |
 |---|---|---|
@@ -22,5 +22,5 @@
 | 2026-05 | [Robinhood 向智能体开放实盘交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 大型零售券商通过 MCP 向第三方智能体开放官方下单通道，配有隔离账户、交易预览和紧急停止。下单权限成了产品功能。 |
 | 2026-07 | [盈透证券向任意客户端开放 MCP 服务](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/) | 全球性券商向任意兼容智能体开放远程 MCP 服务，支持 OAuth 授权与撤销。来源为行业媒体报道。 |
 | 2026-09 | [Public 联手 Kalshi，把 AI 交易智能体带进预测市场](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/) | 零售券商让模型把用户的意图写成固定规则，用户批准后才生效，智能体不能越出规则交易。来源为新闻报道。 |
-| 2026-10 | [Alpaca 在 ChatGPT 里开放模拟交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | 在通用聊天应用里开放模拟下单和只读的实盘账户。实盘插件不能提交、修改或撤销订单，下单权限按模式分开。 |
-| 2026-10 | [CFTC 在论坛上专门讨论智能体交易](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14) | 美国衍生品监管机构主席在其首个设有智能体交易专题的论坛上致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。 |
+| 2026-10 | [Alpaca 在 ChatGPT 里开放模拟交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | 券商在通用聊天应用里开放模拟下单和只读的实盘账户。下单权限按模式分开，实盘插件不能提交、修改或撤销订单。 |
+| 2026-10 | [CFTC 把智能体交易列入论坛议程](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14) | 美国衍生品监管机构 CFTC 的主席在该机构首个设有智能体交易专题的论坛上作开幕致辞，列出今后规则要回答的问题：开发者要不要注册，智能体失控谁担责，智能体替谁交易。目前还没有出规则。 |

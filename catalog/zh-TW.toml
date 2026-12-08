@@ -2,6 +2,7 @@
 # (characters plus Taiwan phrasing), then the replacements below, applied in order. Add a pair here when the
 # converter picks a word a Taiwan reader would not use; never edit README.zh-TW.md by hand.
 replace = [
+  ["許可權", "權限"],
   ["許可證", "授權條款"],
   ["許可", "授權"],
   ["賬戶", "帳戶"],
