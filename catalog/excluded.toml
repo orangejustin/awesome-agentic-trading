@@ -57,6 +57,7 @@ reason = "quant-library"
 #          referral = exchange referral or partner links, or a hard-coded broker id, in the default path;
 #          duplicate = the job is already covered by a listed entry; no-code = snippets or prose only, no license;
 #          upsell = a thin demo whose README sells a paid product.
+#          stale = no commits for over a year when read, with no working successor to list instead.
 
 [[excluded]]
 repo = "Fincept-Corporation/FinceptTerminal"
@@ -82,3 +83,33 @@ note = "Checked 2026-11-10 at 91ee44a: nine Markdown files with code snippets, n
 repo = "Quantum-Karate/seduma-trade-agent-demo"
 reason = "upsell"
 note = "Proposed in pull request 8 by its maintainer. Checked 2026-12-06 at 1c7560e: a practice CLI of about 1,600 lines that turns decision files into simulated fills against 15 illustrative price rows; its README says it is not a backtester, links a paid companion product, and a test fails if that link is removed. Not a distinct use."
+
+[[excluded]]
+repo = "zwldarren/akshare-one-mcp"
+reason = "duplicate"
+note = "Checked 2026-12-08 at c6300f4: MCP server over akshare-one for China market data. The data job is covered by the listed AKShare, and AKShare's own AKTools (checked at 226a387) ships an MCP server registered in the MCP registry."
+
+[[excluded]]
+repo = "narumiruna/yfinance-mcp"
+reason = "duplicate"
+note = "Checked 2026-12-08 at 5ccedbc: MCP server over yfinance; the same job is covered by the listed yahoo-finance-mcp."
+
+[[excluded]]
+repo = "stefanoamorelli/sec-edgar-mcp"
+reason = "duplicate"
+note = "Checked 2026-12-08 at 86646eb: AGPL-3.0 MCP server for SEC EDGAR filings; the listed edgartools covers the same filings and ships its own MCP server."
+
+[[excluded]]
+repo = "HammerGPT/Hyper-Alpha-Arena"
+reason = "referral"
+note = "Checked 2026-12-08 at 2b5c064: Hyperliquid and Binance trading platform whose default config attaches a 0.03% builder fee to a hard-coded address on mainnet Hyperliquid orders, and whose Binance screen asks users to register through the project's referral links."
+
+[[excluded]]
+repo = "TradeMaster-NTU/TradeMaster"
+reason = "stale"
+note = "Checked 2026-12-08 at 1747cc1: reinforcement-learning trading platform (Apache-2.0) with no commits since 2025-06-03."
+
+[[excluded]]
+repo = "Xtra-Computing/CryptoTrade"
+reason = "stale"
+note = "Checked 2026-12-08 at 210da73: code for an LLM crypto trading agent paper, no commits since 2024-11-30; also CC BY-NC-SA 4.0, a noncommercial license."

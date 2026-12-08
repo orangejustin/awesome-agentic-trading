@@ -664,3 +664,59 @@ limit = "One fictional company, due diligence rather than trading; an LLM judge 
 tagline_zh = "尽职调查基准：在虚构公司数据室中完成 50 道按评分细则打分的任务，公开 600 次运行"
 audience_zh = "评估 LLM 研究型智能体处理大量财务文档能力的团队"
 limit_zh = "仅一家虚构公司，考的是尽调而非交易；每条标准由 LLM 裁判评分"
+
+[finsaber]
+tagline = "Bias-aware backtester for testing LLM investing strategies over decades and many symbols"
+audience = "Researchers checking whether an LLM strategy's edge survives a long, broad backtest"
+limit = "Backtester only; vendored FinRL Alpaca code defaults to paper but can trade live; replication needs the reproduce branch"
+tagline_zh = "针对偏差设计的回测框架，在数十年、多标的上检验 LLM 投资策略"
+audience_zh = "想确认 LLM 策略优势在长周期、宽样本回测下是否还在的研究者"
+limit_zh = "只是回测器；附带的 FinRL Alpaca 代码默认模拟盘，改地址可实盘；复现论文需用 reproduce 分支"
+
+[mars]
+tagline = "Order-level market simulator driven by a generative order model, from Microsoft"
+audience = "Researchers who need a realistic, interactive market to test strategies or market impact"
+limit = "Only 2M to 10M order models released; needs GPUs and a privileged Docker container"
+tagline_zh = "微软的订单级市场模拟器，由生成式订单模型驱动"
+audience_zh = "需要逼真、可交互市场来测试策略或市场冲击的研究者"
+limit_zh = "只放出 2M 到 10M 的订单模型；需要 GPU 和特权 Docker 容器"
+
+[twinmarket]
+tagline = "LLM multi-agent stock market simulation with behavioral biases, a forum and social graph"
+audience = "Researchers studying how LLM investors and social interaction shape market behavior"
+limit = "By default every investor calls the LLM every simulated day, so cost scales with population; idle since March 2026"
+tagline_zh = "LLM 多智能体股市模拟，含行为偏差、论坛和社交网络"
+audience_zh = "研究 LLM 投资者与社交互动如何影响市场行为的研究者"
+limit_zh = "默认每个模拟投资者每个模拟日都调用 LLM，成本随规模增长；2026 年 3 月后未更新"
+
+[langalpha]
+tagline = "Self-hostable agent workspace that researches markets and trades your brokerage account through one governed order path"
+audience = "Developers who want agent research and live orders under per-order approval"
+limit = "Places live orders; per-order approval is a default you can switch off; hosted beta has paid plans"
+tagline_zh = "可自托管的智能体工作台：研究市场，并经统一受控的下单路径交易你的券商账户"
+audience_zh = "想让智能体做研究、并在逐单审批下实盘下单的开发者"
+limit_zh = "会下实盘单；逐单审批是默认设置，可以关闭；托管 beta 版有付费方案"
+
+[maverick-mcp]
+tagline = "Local stock-analysis MCP server: quotes, indicators, screens, portfolio journal, optional backtests"
+audience = "Individual developers who want stock analysis tools in an MCP client; core tools need no API key"
+limit = "yfinance data, possibly delayed or wrong; no orders"
+tagline_zh = "本地股票分析 MCP 服务器：行情、指标、选股、组合记录，可选回测"
+audience_zh = "想在 MCP 客户端里做股票分析的个人开发者；核心工具无需 API key"
+limit_zh = "数据来自 yfinance，可能延迟或出错；不能下单"
+
+[interactive-brokers-mcp]
+tagline = "Community MCP server for Interactive Brokers: positions, market data, Flex Queries and orders"
+audience = "Developers connecting an LLM agent to an Interactive Brokers account"
+limit = "Unofficial alpha; order tools on unless read-only mode is set; bundles IB's proprietary gateway"
+tagline_zh = "社区版盈透证券 MCP 服务器：持仓、行情、Flex 报表和下单"
+audience_zh = "把 LLM 智能体接到盈透证券账户的开发者"
+limit_zh = "非官方 alpha 版；不设只读模式即可下单，实盘还是模拟取决于登录的账户；打包了 IB 的专有网关"
+
+[kite-mcp-server]
+tagline = "Zerodha's official MCP server for Kite: holdings, quotes, orders and GTT orders in India"
+audience = "Zerodha customers connecting an LLM agent to their Kite account"
+limit = "Real orders only when self-hosted with your own Kite Connect keys; the hosted server excludes trading tools"
+tagline_zh = "Zerodha 官方 Kite MCP 服务器：持仓、行情、下单和 GTT 单，面向印度市场"
+audience_zh = "想把 LLM 智能体接到 Kite 账户的 Zerodha 用户"
+limit_zh = "自建部署才会实盘下单，需自备 Kite Connect 密钥；官方托管服务不含下单工具"

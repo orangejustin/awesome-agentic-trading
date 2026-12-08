@@ -14,7 +14,7 @@
 
 > A curated, source-checked guide to building and evaluating **LLM-powered trading systems**: repositories, papers, articles and posts, organized by the five layers of the stack: **Data → Agent → Execution → Harness → Application**.
 
-<!-- gen:headline -->80 repositories (67 open source · 6 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
+<!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
 
 **What "checked" means.** Each repository was read at a named commit: its README, its license file and the lines that decide whether it can place orders. That is a *source check*: it says what a repository contains, not that its strategy works or that any return is real. Installing a project and running it end to end are stronger claims, made only where a page says so ([component matrix](docs/components.md)). A program re-checks every link weekly ([latest report](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)); the check date on an entry is the day a person last read it, and no program moves it.
 
@@ -67,11 +67,11 @@ Data, Agent and Execution are the pipeline: see, think, act. The Harness wraps a
 <!-- gen:stack -->
 | Layer | The question it answers | Repos | Papers | Articles |
 |---|---|---|---|---|
-| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 16 | 6 | 7 |
+| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 17 | 6 | 7 |
 | [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 8 | 22 | 3 |
-| [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 16 | 3 | 10 |
-| [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 21 | 30 | 16 |
-| [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 19 | 8 | 10 |
+| [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 18 | 3 | 10 |
+| [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 24 | 30 | 16 |
+| [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 20 | 8 | 10 |
 <!-- /gen:stack -->
 
 ## What the evidence shows
@@ -103,7 +103,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > What did the agent know, and when did it know it?
 
-**16 repos · 6 papers · 7 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
+**17 repos · 6 papers · 7 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
 
 #### Market and fundamental data
 
@@ -126,6 +126,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — MCP server giving LLM clients Yahoo Finance prices, statements, options and news. ⚠️ Wraps yfinance current data, not point-in-time; unsuitable for backtesting.
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server) — EODHD's MCP server: 88 tools for global EOD, intraday and tick prices, fundamentals, news and macro. ⚠️ Needs an EODHD key; many tools require a specific paid plan; three tools trigger emailed reports.
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp) — Alpha Vantage's official MCP server: its market, fundamental, macro and indicator APIs as agent tools. ⚠️ API key required; free keys are tightly rate limited and some functions are premium; not point-in-time.
+- [MaverickMCP](https://github.com/wshobson/maverick-mcp) — Local stock-analysis MCP server: quotes, indicators, screens, portfolio journal, optional backtests. ⚠️ yfinance data, possibly delayed or wrong; no orders.
 - [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp) — MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts. ⚠️ Drives the desktop app through undocumented APIs (ToS risk); no read-only mode; the original repository is gone.
 
 #### Data validation and evidence records
@@ -176,7 +177,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > How does a decision become a fill, safely?
 
-**16 repos · 3 papers · 10 articles** · [Layer page: evidence links, check dates, every paper →](layers/execution.md)
+**18 repos · 3 papers · 10 articles** · [Layer page: evidence links, check dates, every paper →](layers/execution.md)
 
 #### Broker and venue tools for agents
 
@@ -192,6 +193,8 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp) [⚡](https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/tools/trade/createOrder.ts#L46-L51) — Bybit's own MCP server: about 400 V5 API tools from market data to orders, loans and earn. ⚠️ Mainnet unless BYBIT_TESTNET=true; high-risk tools need a client that can show an approval form; no read-only flag.
 - [tastytrade MCP](https://github.com/tastytrade/tastytrade-mcp) [⚡](https://github.com/tastytrade/tastytrade-mcp/blob/140dcb046127c45faa4f250ce8a049aa11d7248a/README.md?plain=1#L10-L19) — tastytrade's official MCP server: quotes, option chains, positions and order entry. ⚠️ Defaults to production (real money); start in read-only or sandbox mode.
 - [Longbridge MCP Server](https://github.com/longbridge/longbridge-mcp) [⚡](https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/README.md?plain=1#L140) — Longbridge's official MCP server: 203 tools for US and HK quotes, research, orders, funds, DCA and grid trading. ⚠️ Real account by default; writes need a confirmation form or a code from a dry run; paper mode is opt-in.
+- [Interactive Brokers MCP](https://github.com/code-rabi/interactive-brokers-mcp) [⚡](https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/README.md?plain=1#L225) 🟡 🧩 `MIT` — Community MCP server for Interactive Brokers: positions, market data, Flex Queries and orders. ⚠️ Unofficial alpha; order tools on unless read-only mode is set; bundles IB's proprietary gateway.
+- [Kite MCP Server](https://github.com/zerodha/kite-mcp-server) [⚡](https://github.com/zerodha/kite-mcp-server/blob/5e044dc11c0846794af1a3f1e74bf50701cf44e3/README.md?plain=1#L203-L218) 🟡 — Zerodha's official MCP server for Kite: holdings, quotes, orders and GTT orders in India. ⚠️ Real orders only when self-hosted with your own Kite Connect keys; the hosted server excludes trading tools.
 - [TickWire](https://github.com/Mathieu2301/tickwire) [⚡](https://github.com/Mathieu2301/tickwire/blob/1e3019970e563934db46ee1c1a34785de4eff78f/docs/agents.md?plain=1#L307-L311) — TypeScript market toolkit for coding agents on official exchange and broker APIs: candles, watchers, backtests and guarded paper or live orders. ⚠️ Live orders reach real accounts once the trader opts in with limits; no per-order confirmation by default.
 
 #### Trading engines (same code in backtest and live)
@@ -212,7 +215,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > Is the result real, and would we notice if it stopped being real?
 
-**21 repos · 30 papers · 16 articles** · [Layer page: evidence links, check dates, every paper →](layers/harness.md)
+**24 repos · 30 papers · 16 articles** · [Layer page: evidence links, check dates, every paper →](layers/harness.md)
 
 #### Research and backtest environments
 
@@ -224,6 +227,8 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [FinRL-Meta](https://github.com/AI4Finance-Foundation/FinRL-Meta) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Meta/blob/fabd0077c1b6cb07d52d6de04315859705884696/README.md?plain=1#L132) — Gym-style market environments and benchmarks for financial reinforcement learning. ⚠️ Built for RL, not LLM agents; paper-trading envs hit Alpaca's paper endpoint by default.
 - [StockAgent](https://github.com/MingyuJ666/Stockagent) 🟡 ❓ no license — Simulated stock exchange where LLM investors trade under external factors. ⚠️ No LICENSE file in the repo, so reuse terms are unclear.
 - [polymarket-paper-trader](https://github.com/agent-next/polymarket-paper-trader) [📝](https://github.com/agent-next/polymarket-paper-trader/blob/55bb35b7956815c71f5fb58292b2d1e859abff05/README.md?plain=1#L13) — Paper-trading gym for agents on live Polymarket order books with MCP server. ⚠️ Prediction markets only, not equities; fill-fidelity claim is the author's own.
+- [MarS](https://github.com/microsoft/MarS) — Order-level market simulator driven by a generative order model, from Microsoft. ⚠️ Only 2M to 10M order models released; needs GPUs and a privileged Docker container.
+- [TwinMarket](https://github.com/FreedomIntelligence/TwinMarket) 🟡 — LLM multi-agent stock market simulation with behavioral biases, a forum and social graph. ⚠️ By default every investor calls the LLM every simulated day, so cost scales with population; idle since March 2026.
 
 #### Benchmarks, arenas and forward records
 
@@ -239,6 +244,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 #### Robustness and bias control
 
 - [TradeTrap](https://github.com/Yanlewen/TradeTrap) 🟡 — Fault-injection toolkit testing LLM trading agents against attacks and data manipulation. ⚠️ Measures robustness, not profitability.
+- [FINSABER](https://github.com/waylonli/FINSABER) [⚡](https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/config.py#L75) — Bias-aware backtester for testing LLM investing strategies over decades and many symbols. ⚠️ Backtester only; vendored FinRL Alpaca code defaults to paper but can trade live; replication needs the reproduce branch.
 
 #### Agent harness: loops, evals, traces and state
 
@@ -264,7 +270,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > What end-to-end job does it do for a user?
 
-**19 repos · 8 papers · 10 articles** · [Layer page: evidence links, check dates, every paper →](layers/application.md)
+**20 repos · 8 papers · 10 articles** · [Layer page: evidence links, check dates, every paper →](layers/application.md)
 
 #### Research desks and reports
 
@@ -275,6 +281,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101) — Local workspace that gives Claude Code, Codex and other agents market tools and an approved order path. ⚠️ Trading execution is beta and can reach real accounts once enabled; AGPL-3.0; needs your own agent and model access.
 - [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills) — Claude Skills for market-regime checks, screening, position sizing, journaling and backtest review. ⚠️ Decision support, no orders; many screeners need an FMP key or paid FINVIZ Elite; no performance record.
 - [Trading-R1](https://github.com/TauricResearch/Trading-R1) — Terminal research agent with market-data, web and valuation tools, PDF reports and scheduled briefs. ⚠️ Data tools need a Tauric key and sessions sync to Tauric by default; no weights, training code or backtest for the paper's model.
+- [LangAlpha](https://github.com/ginlix-ai/langalpha) [⚡](https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L7-L10) — Self-hostable agent workspace that researches markets and trades your brokerage account through one governed order path. ⚠️ Places live orders; per-order approval is a default you can switch off; hosted beta has paid plans.
 - [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) [📝](https://github.com/Hitheshkaranth/OpenTerminalUI/blob/6800518578528e28a1849773d079f7ae5406662a/README.md?plain=1#L209) — Self-hosted research terminal with an AI analyst that cites filings and labels where each number came from. ⚠️ Small single-maintainer project; free data may be delayed or synthetic (labelled); paper actions only.
 - [TradingAgents v1 (research terminal)](https://github.com/TauricResearch/TradingAgents) — TradingAgents v1: a terminal research agent with specialist agents, data tools and skills. ⚠️ Most data needs a Tauric key; places no trades; not the paper's framework.
 

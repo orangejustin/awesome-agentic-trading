@@ -14,7 +14,7 @@
 
 > 一份逐条核对过来源的指南，帮助你构建和评测**由 LLM 驱动的交易系统**：公开仓库、论文、文章与帖子，按系统的五层组织：**数据层 → Agent 层 → 执行层 → Harness 层 → 应用层**。
 
-<!-- gen:headline -->80 个仓库（67 个开源 · 6 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline -->。每个仓库条目都写明做什么、能否下单、采用什么许可证，以及最关键的限制；每篇论文都标明我们实际读到了什么程度。
+<!-- gen:headline -->87 个仓库（73 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline -->。每个仓库条目都写明做什么、能否下单、采用什么许可证，以及最关键的限制；每篇论文都标明我们实际读到了什么程度。
 
 **“核验”指什么。** 每个仓库都在一个确定的提交上读过：README、许可证文件，以及决定它能否下单的那几行。这是*来源核查*：它说明仓库里有什么，不说明策略有效，也不说明任何收益属实。安装项目、端到端跑通是更强的结论，只有页面明确写出时才成立（见[组件矩阵](docs/components.md)，英文）。程序每周重新检查全部链接（[最新报告](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)）；条目上的核验日期是人最后一次读它的日期，程序不会改动。
 
@@ -67,11 +67,11 @@
 <!-- gen:stack -->
 | 层 | 回答的问题 | 仓库 | 论文 | 文章 |
 |---|---|---|---|---|
-| [1. 数据层](layers/data.md) | 智能体知道什么？什么时候知道的？ | 16 | 6 | 7 |
+| [1. 数据层](layers/data.md) | 智能体知道什么？什么时候知道的？ | 17 | 6 | 7 |
 | [2. Agent 层](layers/agent.md) | 拿到信号之后，结论是什么？理由如何论证？ | 8 | 22 | 3 |
-| [3. 执行层](layers/execution.md) | 决策如何安全地变成成交？ | 16 | 3 | 10 |
-| [4. Harness 层](layers/harness.md) | 结果是真的吗？如果它不再成立，我们能及时发现吗？ | 21 | 30 | 16 |
-| [5. 应用层](layers/application.md) | 它为用户端到端完成什么工作？ | 19 | 8 | 10 |
+| [3. 执行层](layers/execution.md) | 决策如何安全地变成成交？ | 18 | 3 | 10 |
+| [4. Harness 层](layers/harness.md) | 结果是真的吗？如果它不再成立，我们能及时发现吗？ | 24 | 30 | 16 |
+| [5. 应用层](layers/application.md) | 它为用户端到端完成什么工作？ | 20 | 8 | 10 |
 <!-- /gen:stack -->
 
 ## 证据告诉我们什么
@@ -103,7 +103,7 @@
 
 > 智能体知道什么？什么时候知道的？
 
-**16 个仓库 · 6 篇论文 · 7 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/data.md)
+**17 个仓库 · 6 篇论文 · 7 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/data.md)
 
 #### 行情与基本面数据
 
@@ -126,6 +126,7 @@
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — 为 LLM 客户端提供 Yahoo Finance 数据的 MCP 服务器。 ⚠️ 基于 yfinance 当前数据而非时点存档，不适合回测。
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server) — EODHD 的 MCP 服务：88 个工具，覆盖全球日线、分钟线与逐笔行情、基本面、新闻和宏观。 ⚠️ 需要 EODHD 密钥；许多工具要求特定付费套餐；有三个工具会触发邮件报告。
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp) — Alpha Vantage 官方 MCP 服务：把行情、基本面、宏观和技术指标接口变成智能体工具。 ⚠️ 需要 API 密钥；免费密钥限速严格，部分功能需付费；不保证时点数据。
+- [MaverickMCP](https://github.com/wshobson/maverick-mcp) — 本地股票分析 MCP 服务器：行情、指标、选股、组合记录，可选回测。 ⚠️ 数据来自 yfinance，可能延迟或出错；不能下单。
 - [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp) — 让智能体读取并操作本地 TradingView 桌面版的 MCP 服务：图表、指标、Pine 脚本、告警。 ⚠️ 经未公开接口操控桌面应用（有条款风险）；没有只读模式；原仓库已不可访问。
 
 #### 数据校验与证据记录
@@ -176,7 +177,7 @@
 
 > 决策如何安全地变成成交？
 
-**16 个仓库 · 3 篇论文 · 10 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/execution.md)
+**18 个仓库 · 3 篇论文 · 10 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/execution.md)
 
 #### 券商与交易场所工具
 
@@ -192,6 +193,8 @@
 - [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp) [⚡](https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/tools/trade/createOrder.ts#L46-L51) — Bybit 官方 MCP 服务：约 400 个 V5 接口工具，覆盖行情、下单、借贷和理财。 ⚠️ 不设 BYBIT_TESTNET=true 即为主网；高风险工具要求客户端能弹出确认表单；没有只读开关。
 - [tastytrade MCP](https://github.com/tastytrade/tastytrade-mcp) [⚡](https://github.com/tastytrade/tastytrade-mcp/blob/140dcb046127c45faa4f250ce8a049aa11d7248a/README.md?plain=1#L10-L19) — tastytrade 官方 MCP 服务：行情、期权链、持仓与下单。 ⚠️ 默认连接生产环境（真实资金）；应先用只读或沙箱模式。
 - [Longbridge MCP Server](https://github.com/longbridge/longbridge-mcp) [⚡](https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/README.md?plain=1#L140) — 长桥官方 MCP 服务：203 个工具，覆盖美股港股行情、研究、下单、基金、定投与网格。 ⚠️ 默认作用于真实账户；写操作须经确认表单或引用预演返回的确认码；模拟盘需手动开启。
+- [Interactive Brokers MCP](https://github.com/code-rabi/interactive-brokers-mcp) [⚡](https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/README.md?plain=1#L225) 🟡 🧩 `MIT` — 社区版盈透证券 MCP 服务器：持仓、行情、Flex 报表和下单。 ⚠️ 非官方 alpha 版；不设只读模式即可下单，实盘还是模拟取决于登录的账户；打包了 IB 的专有网关。
+- [Kite MCP Server](https://github.com/zerodha/kite-mcp-server) [⚡](https://github.com/zerodha/kite-mcp-server/blob/5e044dc11c0846794af1a3f1e74bf50701cf44e3/README.md?plain=1#L203-L218) 🟡 — Zerodha 官方 Kite MCP 服务器：持仓、行情、下单和 GTT 单，面向印度市场。 ⚠️ 自建部署才会实盘下单，需自备 Kite Connect 密钥；官方托管服务不含下单工具。
 - [TickWire](https://github.com/Mathieu2301/tickwire) [⚡](https://github.com/Mathieu2301/tickwire/blob/1e3019970e563934db46ee1c1a34785de4eff78f/docs/agents.md?plain=1#L307-L311) — 面向编程智能体的 TypeScript 行情工具包，走交易所与券商官方接口：K 线、盯盘、回测，以及带防护的模拟或实盘下单。 ⚠️ 交易者设置限额并开启后即可向真实账户下单；默认不逐单确认。
 
 #### 交易引擎（回测与实盘同一套代码）
@@ -212,7 +215,7 @@
 
 > 结果是真的吗？如果它不再成立，我们能及时发现吗？
 
-**21 个仓库 · 30 篇论文 · 16 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/harness.md)
+**24 个仓库 · 30 篇论文 · 16 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/harness.md)
 
 #### 研究与回测环境
 
@@ -224,6 +227,8 @@
 - [FinRL-Meta](https://github.com/AI4Finance-Foundation/FinRL-Meta) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Meta/blob/fabd0077c1b6cb07d52d6de04315859705884696/README.md?plain=1#L132) — 面向金融强化学习的 Gym 式市场环境与基准。 ⚠️ 为强化学习而建，非 LLM 智能体；模拟盘环境默认连接 Alpaca 模拟接口。
 - [StockAgent](https://github.com/MingyuJ666/Stockagent) 🟡 ❓ 无许可证 — LLM 投资者在模拟股票交易所中交易。 ⚠️ 仓库中没有 LICENSE 文件，使用条款不明确。
 - [polymarket-paper-trader](https://github.com/agent-next/polymarket-paper-trader) [📝](https://github.com/agent-next/polymarket-paper-trader/blob/55bb35b7956815c71f5fb58292b2d1e859abff05/README.md?plain=1#L13) — 基于 Polymarket 实时订单簿的智能体模拟交易环境。 ⚠️ 仅限预测市场而非股票，成交逼真度为作者自述。
+- [MarS](https://github.com/microsoft/MarS) — 微软的订单级市场模拟器，由生成式订单模型驱动。 ⚠️ 只放出 2M 到 10M 的订单模型；需要 GPU 和特权 Docker 容器。
+- [TwinMarket](https://github.com/FreedomIntelligence/TwinMarket) 🟡 — LLM 多智能体股市模拟，含行为偏差、论坛和社交网络。 ⚠️ 默认每个模拟投资者每个模拟日都调用 LLM，成本随规模增长；2026 年 3 月后未更新。
 
 #### 基准、竞技场与前向记录
 
@@ -239,6 +244,7 @@
 #### 稳健性与偏差控制
 
 - [TradeTrap](https://github.com/Yanlewen/TradeTrap) 🟡 — 面向 LLM 交易智能体的故障注入测试工具。 ⚠️ 测的是鲁棒性，不是盈利能力。
+- [FINSABER](https://github.com/waylonli/FINSABER) [⚡](https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/config.py#L75) — 针对偏差设计的回测框架，在数十年、多标的上检验 LLM 投资策略。 ⚠️ 只是回测器；附带的 FinRL Alpaca 代码默认模拟盘，改地址可实盘；复现论文需用 reproduce 分支。
 
 #### Agent Harness：循环、评测、追踪与状态
 
@@ -264,7 +270,7 @@
 
 > 它为用户端到端完成什么工作？
 
-**19 个仓库 · 8 篇论文 · 10 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/application.md)
+**20 个仓库 · 8 篇论文 · 10 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/application.md)
 
 #### 投研与报告
 
@@ -275,6 +281,7 @@
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101) — 本地工作台：让 Claude Code、Codex 等智能体用上行情工具和需人工批准的下单流程。 ⚠️ 交易执行仍是测试版，启用后可触达真实账户；AGPL-3.0；需自备智能体和模型额度。
 - [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills) — 一组 Claude Skills：市场环境检查、选股、仓位计算、交易日志与回测评审。 ⚠️ 仅辅助决策、不下单；多数选股需 FMP 密钥或付费 FINVIZ Elite；无业绩记录。
 - [Trading-R1](https://github.com/TauricResearch/Trading-R1) — 终端里的投研智能体：行情数据、网页检索与估值工具，可导出 PDF 报告并定时推送。 ⚠️ 数据工具需要 Tauric 密钥，会话默认同步到 Tauric；论文模型的权重、训练代码与回测均未发布。
+- [LangAlpha](https://github.com/ginlix-ai/langalpha) [⚡](https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L7-L10) — 可自托管的智能体工作台：研究市场，并经统一受控的下单路径交易你的券商账户。 ⚠️ 会下实盘单；逐单审批是默认设置，可以关闭；托管 beta 版有付费方案。
 - [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) [📝](https://github.com/Hitheshkaranth/OpenTerminalUI/blob/6800518578528e28a1849773d079f7ae5406662a/README.md?plain=1#L209) — 可自托管的投研终端，AI 分析师会引用公告并标注每个数字的来源。 ⚠️ 单人维护的小项目；免费数据可能延迟或为合成数据（有标注）；仅支持模拟操作。
 - [TradingAgents v1 (research terminal)](https://github.com/TauricResearch/TradingAgents) — TradingAgents v1：终端里的研究智能体，带专项子智能体、数据工具与技能。 ⚠️ 多数数据需要 Tauric 密钥；不下单；并非论文中的框架。
 
