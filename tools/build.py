@@ -107,6 +107,8 @@ def load_all() -> dict:
         "projects": projects,
         "articles": _toml("articles.toml").get("article", []),
         "milestones": _toml("milestones.toml").get("milestone", []),
+        "timeline_reviewed": _toml("milestones.toml").get("reviewed", ""),
+        "changelog": _toml("changelog.toml").get("change", []),
         "components": comp.get("component", []),
         "recipes": comp.get("recipe", []),
     }
@@ -169,10 +171,38 @@ def check_all(c: dict) -> list[str]:
     dates = [m["date"] for m in c["milestones"]]
     if dates != sorted(dates):
         errs.append("milestones.toml: entries must be in date order")
+    if not DATE.match(str(c.get("timeline_reviewed", ""))):
+        errs.append("milestones.toml: `reviewed` must be the date someone last reviewed the timeline (YYYY-MM-DD)")
+    errs += check_changelog(c.get("changelog", []))
     errs += check_components(c)
     for where, text in zh_fields(c):
         if zh_style(text) != text:
             errs.append(f"{where}: Chinese style (spacing or punctuation); expected {zh_style(text)!r}")
+    return errs
+
+
+CHANGE_COUNTS = ("repos", "papers", "articles")
+
+
+def check_changelog(changes: list[dict]) -> list[str]:
+    errs: list[str] = []
+    for ch in changes:
+        where = f"change #{ch.get('pr', '?')}"
+        for k in ("date", "pr", "summary", "summary_zh"):
+            if not ch.get(k):
+                errs.append(f"{where}: missing {k}")
+        if ch.get("date") and not DATE.match(ch["date"]):
+            errs.append(f"{where}: bad date {ch['date']!r}")
+        if not isinstance(ch.get("pr"), int):
+            errs.append(f"{where}: pr must be a pull request number")
+        for k in CHANGE_COUNTS:
+            if k in ch and (not isinstance(ch[k], int) or ch[k] < 1):
+                errs.append(f"{where}: {k} must be a positive whole number")
+    keys = [(ch.get("date", ""), ch.get("pr", 0)) for ch in changes]
+    if keys != sorted(keys):
+        errs.append("changelog.toml: entries must be in date order, then pull request order")
+    if len({ch.get("pr") for ch in changes}) != len(changes):
+        errs.append("changelog.toml: one entry per pull request")
     return errs
 
 
@@ -425,6 +455,8 @@ def zh_fields(c: dict):
     for m in c["milestones"]:
         for k in ("title_zh", "why_zh"):
             yield f"milestone {m['date']}.{k}", m[k]
+    for ch in c.get("changelog", []):
+        yield f"change #{ch['pr']}.summary_zh", ch["summary_zh"]
     for lay in c["layers"]:
         for k, v in lay.items():
             if k.endswith("_zh") and isinstance(v, str):
@@ -643,7 +675,7 @@ def render_related(c: dict, zh: bool = False) -> str:
 
 
 def render_milestones(c: dict, zh: bool = False) -> str:
-    head = "| 时间 | 里程碑 | 为什么重要 |" if zh else "| When | Milestone | Why it matters |"
+    head = "| 时间 | 事件 | 为什么重要 |" if zh else "| When | Event | Why it matters |"
     out = [head, "|---|---|---|"]
     for m in c["milestones"]:
         title = m["title_zh"] if zh else m["title"]
@@ -652,26 +684,90 @@ def render_milestones(c: dict, zh: bool = False) -> str:
     return "\n".join(out)
 
 
-def render_recent(c: dict, zh: bool = False, n: int = 4) -> str:
-    """The latest milestones, newest first, for the home page."""
+TIMELINE_SCOPE = ("Events that changed how people build or judge agentic trading systems: papers, protocols, "
+                  "benchmarks, regulation and broker access, not only order execution.")
+TIMELINE_SCOPE_ZH = "改变了大家搭建或评判交易智能体方式的事件：论文、协议、评测、监管和券商开放都算，不只是下单。"
+
+
+def render_recent(c: dict, zh: bool = False, n: int = 3) -> str:
+    """The latest timeline entries, newest first, for the home page, with the date it was last reviewed."""
     out = []
     for m in reversed(c["milestones"][-n:]):
         title = m["title_zh"] if zh else m["title"]
         why = m["why_zh"] if zh else m["why"]
         out.append(f"- **{m['date'][:7]}** · [{title}]({m['link']}){'：' if zh else ': '}{why}")
+    out.append("")
+    out.append(f"最近一次复核：{c['timeline_reviewed']}。" if zh else f"Last reviewed {c['timeline_reviewed']}.")
     return "\n".join(out)
+
+
+GH_PULL = "https://github.com/orangejustin/awesome-agentic-trading/pull/"
+
+
+def change_rows(c: dict, zh: bool = False, n: int | None = None) -> list[str]:
+    changes = sorted(c["changelog"], key=lambda ch: (ch["date"], ch["pr"]), reverse=True)
+    out = []
+    for ch in changes[:n]:
+        text = ch["summary_zh"] if zh else ch["summary"]
+        out.append(f"- **{ch['date']}** · [#{ch['pr']}]({GH_PULL}{ch['pr']}){'：' if zh else ': '}{text}")
+    return out
+
+
+def recent_totals(c: dict, days: int = 30) -> tuple[str, dict]:
+    """The newest change date, and what was added in the `days` before it (counted from the newest change, not
+    from today, so the page does not go stale on its own between commits)."""
+    newest = max(ch["date"] for ch in c["changelog"])
+    since = date.fromisoformat(newest).toordinal() - days
+    totals = {k: 0 for k in CHANGE_COUNTS}
+    for ch in c["changelog"]:
+        if date.fromisoformat(ch["date"]).toordinal() > since:
+            for k in CHANGE_COUNTS:
+                totals[k] += ch.get(k, 0)
+    return newest, totals
+
+
+def render_updated(c: dict, zh: bool = False) -> str:
+    newest, t = recent_totals(c)
+    if zh:
+        parts = [f"{t['repos']} 个仓库" if t["repos"] else "", f"{t['papers']} 篇论文" if t["papers"] else "",
+                 f"{t['articles']} 篇文章" if t["articles"] else ""]
+        added = "、".join(x for x in parts if x)
+        return f"**更新于 {newest}**" + (f"，近 30 天新增 {added}" if added else "") + "。[看最近更新 →](#最近更新)"
+    parts = [num(t["repos"], "repository", "repositories") if t["repos"] else "",
+             num(t["papers"], "paper") if t["papers"] else "",
+             num(t["articles"], "article") if t["articles"] else ""]
+    parts = [x for x in parts if x]
+    added = ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] if parts else ""
+    return f"**Updated {newest}**" + (f": {added} added in the last 30 days" if added else "") + ". [What's new →](#whats-new)"
+
+
+def render_whatsnew(c: dict, zh: bool = False, n: int = 3) -> str:
+    return "\n".join(change_rows(c, zh, n))
+
+
+def render_changelog_page(c: dict, zh: bool = False) -> str:
+    if zh:
+        head = ["<!-- generated by tools/build.py from catalog/changelog.toml; do not edit by hand -->", "# 更新记录", "",
+                "[← 首页](../README.zh-CN.md) · [English](changelog.md)", "",
+                "每个合并的 pull request 一行，最新的在最上面。", ""]
+    else:
+        head = ["<!-- generated by tools/build.py from catalog/changelog.toml; do not edit by hand -->", "# What's new", "",
+                "[← Home](../README.md) · [简体中文](changelog.zh-CN.md)", "",
+                "One line per merged pull request, newest first.", ""]
+    return "\n".join(head + change_rows(c, zh))
 
 
 def render_milestones_page(c: dict, zh: bool = False) -> str:
     if zh:
-        head = ["<!-- generated by tools/build.py from catalog/milestones.toml; do not edit by hand -->", "# 里程碑", "",
+        head = ["<!-- generated by tools/build.py from catalog/milestones.toml; do not edit by hand -->", "# 时间线", "",
                 "[← 首页](../README.zh-CN.md) · [English](milestones.md)", "",
-                "智能体交易一路走来的关键节点，每条写明它为什么重要。链接指向一手来源；只有行业媒体报道的，会在条目里注明。", ""]
+                f"{TIMELINE_SCOPE_ZH}每条写明它为什么重要。链接指向一手来源；只有媒体报道的，会在条目里注明。"
+                f"最近一次复核：{c['timeline_reviewed']}。", "", ""]
     else:
-        head = ["<!-- generated by tools/build.py from catalog/milestones.toml; do not edit by hand -->", "# Milestones", "",
+        head = ["<!-- generated by tools/build.py from catalog/milestones.toml; do not edit by hand -->", "# Timeline", "",
                 "[← Home](../README.md) · [简体中文](milestones.zh-CN.md)", "",
-                "The moments that shaped agentic trading, each with the reason it matters. Links go to the primary "
-                "source; where only trade press reported it, the entry says so.", ""]
+                f"{TIMELINE_SCOPE} Each entry says why it matters. Links go to the primary source; where only the "
+                f"press reported it, the entry says so. Last reviewed {c['timeline_reviewed']}.", "", ""]
     return "\n".join(head) + render_milestones(c, zh)
 
 
@@ -1073,6 +1169,10 @@ INJECTIONS = [
     ("README.zh-CN.md", "headline", lambda c: headline(c, zh=True)),
     ("README.md", "stack", lambda c: render_stack(c)),
     ("README.zh-CN.md", "stack", lambda c: render_stack(c, zh=True)),
+    ("README.md", "updated", lambda c: render_updated(c)),
+    ("README.zh-CN.md", "updated", lambda c: render_updated(c, zh=True)),
+    ("README.md", "whatsnew", lambda c: render_whatsnew(c)),
+    ("README.zh-CN.md", "whatsnew", lambda c: render_whatsnew(c, zh=True)),
     ("README.md", "recent", lambda c: render_recent(c)),
     ("README.zh-CN.md", "recent", lambda c: render_recent(c, zh=True)),
     ("README.md", "directory", lambda c: render_directory(c)),
@@ -1115,15 +1215,17 @@ def render_readme_tw(zh_cn: str) -> str:
         raise SystemExit("README.zh-CN.md: the language switch line is missing or was edited")
     head, rest = zh_cn.split(LANG_SWITCH["zh-CN"], 1)
     out = to_tw(head) + LANG_SWITCH["zh-TW"] + to_tw(rest)
-    out = out.replace("docs/milestones.zh-CN.md", "docs/milestones.zh-TW.md").replace("assets/stack.zh-CN.svg", "assets/stack.zh-TW.svg")
+    out = out.replace("docs/milestones.zh-CN.md", "docs/milestones.zh-TW.md").replace("docs/changelog.zh-CN.md", "docs/changelog.zh-TW.md").replace("assets/stack.zh-CN.svg", "assets/stack.zh-TW.svg")
     return "<!-- generated by tools/build.py from README.zh-CN.md; do not edit by hand -->\n" + out
 
 
 def derived_pages(c: dict) -> dict[Path, str]:
     """Pages converted from other pages; built after the generated blocks are in place."""
     tw_ms = to_tw(render_milestones_page(c, zh=True)).replace("../README.zh-CN.md", "../README.zh-TW.md")
+    tw_cl = to_tw(render_changelog_page(c, zh=True)).replace("../README.zh-CN.md", "../README.zh-TW.md")
     return {ROOT / "README.zh-TW.md": render_readme_tw((ROOT / "README.zh-CN.md").read_text()),
-            ROOT / "docs" / "milestones.zh-TW.md": tw_ms}
+            ROOT / "docs" / "milestones.zh-TW.md": tw_ms,
+            ROOT / "docs" / "changelog.zh-TW.md": tw_cl}
 
 
 def inject(text: str, name: str, body: str) -> str:
@@ -1159,6 +1261,8 @@ def generated_pages(c: dict) -> dict[Path, str]:
         LAYER_DIR / "README.md": render_stack_page(c),
         ROOT / "docs" / "milestones.md": render_milestones_page(c),
         ROOT / "docs" / "milestones.zh-CN.md": render_milestones_page(c, zh=True),
+        ROOT / "docs" / "changelog.md": render_changelog_page(c),
+        ROOT / "docs" / "changelog.zh-CN.md": render_changelog_page(c, zh=True),
     }
     if c["components"]:
         pages[ROOT / "docs" / "components.md"] = render_components(c)

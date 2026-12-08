@@ -1189,7 +1189,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Link list of trading-agent repos and tooling (116 distinct GitHub repos besides itself and 3 arXiv links, by our link count)."
-summary_zh = "智能体交易仓库与工具的链接清单（按我们的链接计数，除自身外有 116 个 GitHub 仓库、3 个 arXiv 链接）。"
+summary_zh = "智能体交易仓库与工具的链接清单（据我们统计，除自身外有 116 个 GitHub 仓库、3 个 arXiv 链接）。"
 
 [[project]]
 id = "list-tomroujiang"
@@ -1208,7 +1208,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Paper list for LLM quant trading (37 arXiv links and 12 GitHub repos, by our link count)."
-summary_zh = "LLM 量化交易论文清单（按我们的链接计数，37 个 arXiv 链接、12 个 GitHub 仓库）。"
+summary_zh = "LLM 量化交易论文清单（据我们统计，有 37 个 arXiv 链接、12 个 GitHub 仓库）。"
 
 [[project]]
 id = "list-bettyguo"
@@ -1227,7 +1227,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Mixed list of repos and papers with per-entry files (37 GitHub repos and 33 arXiv links, by our link count)."
-summary_zh = "仓库与论文混合清单，每个条目一个文件（按我们的链接计数，37 个 GitHub 仓库、33 个 arXiv 链接）。"
+summary_zh = "仓库与论文混合清单，每个条目一个文件（据我们统计，有 37 个 GitHub 仓库、33 个 arXiv 链接）。"
 
 [[project]]
 id = "list-wallstreetpete"
@@ -1246,7 +1246,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Largest list: 470 distinct GitHub repos and 94 arXiv links by our link count, including its JSON data files."
-summary_zh = "规模最大的清单：按我们的链接计数有 470 个 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。"
+summary_zh = "规模最大的清单：据我们统计有 470 个 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。"
 
 [[project]]
 id = "ref-generative-recsys"

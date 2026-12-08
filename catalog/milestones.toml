@@ -1,6 +1,11 @@
-# Key moments in agentic trading, in date order. Kept short on purpose: an entry needs a primary or clearly
+# The timeline: events that changed how people build or judge agentic trading systems (papers, protocols,
+# benchmarks, regulation, broker access), in date order. Kept short on purpose: an entry needs a primary or clearly
 # labelled source (`link`) and must say why it matters (what changed after it), in English and Chinese.
 # Proposing one: say in the pull request what it changed, not only that it happened.
+# `reviewed` is the day someone last looked for events to add; update it after each scouting round, even when
+# nothing qualified, so the home page says how fresh the timeline is.
+
+reviewed = "2026-12-08"
 
 [[milestone]]
 date = "2020-11-19"
@@ -70,7 +75,7 @@ link = "https://arxiv.org/abs/2505.11065"
 date = "2025-05-21"
 title = "R&D-Agent-Quant: agents that run the factor research loop"
 title_zh = "R&D-Agent-Quant：让智能体跑完因子研究闭环"
-why = "Showed agents proposing, coding and evaluating factors and models end to end, shifting attention from agents that trade to agents that research."
+why = "Showed agents proposing, coding and evaluating factors and models end to end. Attention shifted from agents that trade to agents that research."
 why_zh = "展示了智能体从头到尾提出、写代码并评估因子和模型；关注点从“会交易的智能体”转到了“会做研究的智能体”。"
 link = "https://arxiv.org/abs/2505.15155"
 
@@ -78,7 +83,7 @@ link = "https://arxiv.org/abs/2505.15155"
 date = "2025-07-15"
 title = "Claude for Financial Services"
 title_zh = "Claude for Financial Services 发布"
-why = "A frontier lab packaged finance workflows on MCP connectors to major data vendors, making licensed data a tool call away for research agents."
+why = "A frontier lab packaged finance workflows with MCP connectors to major data vendors. For a research agent, licensed data is now one tool call away."
 why_zh = "一家前沿模型公司把金融工作流和接主流数据商的 MCP 连接器打包在一起，投研智能体调一次工具就能拿到有授权的数据。"
 link = "https://www.anthropic.com/news/claude-for-financial-services"
 
@@ -94,7 +99,7 @@ link = "https://x.com/jay_azhang/status/1979312946154033227"
 date = "2025-12-09"
 title = "FINRA addresses AI agents in its oversight report"
 title_zh = "FINRA 监管报告专门讨论 AI 智能体"
-why = "A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability), turning harness design into a compliance question."
+why = "A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability). Harness design became a compliance question."
 why_zh = "美国监管机构定义了 AI 智能体并列出机构必须监督的风险（自主性、权限、可审计性），让 Harness 设计变成合规问题。"
 link = "https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai"
 
@@ -102,8 +107,8 @@ link = "https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-
 date = "2026-05-27"
 title = "Robinhood opens live trading to agents"
 title_zh = "Robinhood 向智能体开放实盘交易"
-why = "A large retail broker gave third-party agents official order access through MCP, with a ring-fenced account, previews and kill switches: order authority became a product feature."
-why_zh = "大型零售券商通过 MCP 向第三方智能体开放官方下单通道，配以隔离账户、交易预览与紧急停止：下单权限成为产品功能。"
+why = "A large retail broker gave third-party agents official order access through MCP, with a ring-fenced account, order previews and kill switches. Order authority became a product feature."
+why_zh = "大型零售券商通过 MCP 向第三方智能体开放官方下单通道，配有隔离账户、交易预览和紧急停止。下单权限成了产品功能。"
 link = "https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/"
 
 [[milestone]]

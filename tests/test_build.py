@@ -35,6 +35,27 @@ class Catalog(unittest.TestCase):
         for needle in ("unknown evidence", "unknown repro", "unknown layer", "orders must be one of"):
             self.assertTrue(any(needle in e for e in errs), needle)
 
+    def test_changelog_rules(self):
+        ok = {"date": "2026-12-01", "pr": 1, "summary": "x.", "summary_zh": "x。"}
+        self.assertEqual(build.check_changelog([ok]), [])
+        errs = build.check_changelog([dict(ok, pr=2, date="2026-12-02"), dict(ok, repos=0)])
+        self.assertTrue(any("date order" in e for e in errs))
+        self.assertTrue(any("positive whole number" in e for e in errs))
+        self.assertTrue(any("one entry per pull request" in e for e in build.check_changelog([ok, ok])))
+
+    def test_recent_totals_count_back_from_the_newest_change_not_today(self):
+        c = {"changelog": [
+            {"date": "2026-01-01", "pr": 1, "repos": 5},
+            {"date": "2026-02-20", "pr": 2, "repos": 2, "papers": 1},
+            {"date": "2026-03-01", "pr": 3, "articles": 4},
+        ]}
+        newest, t = build.recent_totals(c)
+        self.assertEqual(newest, "2026-03-01")
+        self.assertEqual(t, {"repos": 2, "papers": 1, "articles": 4})
+
+    def test_timeline_needs_a_review_date(self):
+        self.assertTrue(any("reviewed" in e for e in build.check_all(dict(self.c, timeline_reviewed=""))))
+
     def entry(self, **kw):
         p = next(p for p in self.c["projects"] if p["id"] == "alpaca-mcp-server")
         return dict(p, **kw)

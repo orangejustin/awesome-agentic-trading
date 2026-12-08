@@ -16,28 +16,33 @@
 
 <!-- gen:headline -->87 个仓库（73 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline -->。每个仓库条目写明它做什么、能不能下单、用什么许可证，以及最要紧的一条限制；每篇论文注明我们实际读了多少。
 
-**“核验”是什么意思。** 每个仓库都在一个固定的提交上读过：README、许可证文件，还有决定它能不能下单的那几行。这叫来源核查，只能说明仓库里有什么，不能说明策略有效，也不能证明哪个收益是真的。安装过、端到端跑通过，是更强一级的结论，只在页面明确写了的地方成立（见[组件矩阵](docs/components.md)，英文）。所有链接由程序每周重查一遍（[最新报告](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)）；条目上的核验日期，是人最后一次读这个仓库的日期，程序不会改它。
+<!-- gen:updated -->**更新于 2026-12-08**，近 30 天新增 24 个仓库、17 篇论文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
 
-**按目的找入口：**
+每个仓库我们都对照一个固定的提交读过。这只是来源核查，不能证明策略有效（[什么叫“核验”](#收录原则)）。
 
-- 🔎 **找工具：**[从这里开始](#从这里开始)按要做的事推荐项目；[项目目录](#项目目录)列出全部仓库和各自的限制；想挑几样能配合使用的组件，看[组件矩阵](docs/components.md)（英文）。
-- 🧭 **了解这个领域：**[五层结构](#五层结构)讲每一层回答什么问题；[近期里程碑](#近期里程碑)和[完整时间线](docs/milestones.zh-CN.md)讲这个方向怎么走到今天；想再深入，读[第一性原理](docs/00-first-principles.md)（英文）和[深度拆解](#指南与深度拆解)。
-- 🧪 **核对一个说法：**[证据说明了什么](#证据说明了什么)列出四条发现和出处；想自己验一个数字，用[如何读回测](docs/06-reading-a-backtest.md)（英文）和[评测工具](#实验工具)；论文和代码对不上的地方，记在[论文与代码核对](docs/05-claim-audit.md)（英文）。
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🔎 找工具</b><br>按要做的事在<a href="#从这里开始">从这里开始</a>里挑，到<a href="#项目目录">项目目录</a>看每个仓库和它的限制，或者用<a href="docs/components.md">组件矩阵</a>（英文）挑能配合的组件。</td>
+    <td width="33%" valign="top"><b>🧭 了解这个领域</b><br><a href="#五层结构">五层结构</a>讲每一层回答什么问题，<a href="#时间线">时间线</a>讲这个方向怎么走到今天。想再深入，读<a href="docs/00-first-principles.md">第一性原理</a>（英文）和<a href="#指南与深度拆解">深度拆解</a>。</td>
+    <td width="33%" valign="top"><b>🧪 核对一个说法</b><br><a href="#证据说明了什么">四条发现</a>都附了出处；想自己验一个数字，用<a href="docs/06-reading-a-backtest.md">如何读回测</a>（英文）和<a href="#实验工具">评测工具</a>；论文和代码对不上的地方，记在<a href="docs/05-claim-audit.md">论文与代码核对</a>（英文）。</td>
+  </tr>
+</table>
 
 > [!WARNING]
-> 仅供研究和学习，不构成投资建议。有些工具能下真实订单（标 ⚡，并链接到能证明这一点的原文行）；先用只读模式，有模拟盘的先用模拟账户。收录不代表项目能盈利，也不代表能直接用于生产。
+> 仅供研究和学习，不构成投资建议。标 ⚡ 的工具能下真实订单；先用只读模式，有模拟盘的先用模拟账户。收录不代表项目能盈利，也不代表能直接用于生产。
 
 
 ## 目录
 
 - [从这里开始](#从这里开始)
+- [最近更新](#最近更新)
 - [五层结构](#五层结构)
 - [证据说明了什么](#证据说明了什么)
-- [近期里程碑](#近期里程碑)
 - [项目目录](#项目目录)：[数据层](#1-数据层智能体看到什么) · [Agent 层](#2-agent-层智能体如何思考) · [执行层](#3-执行层智能体如何下单) · [Harness 层](#4-harness-层如何运行测试并信任它) · [应用层](#5-应用层用它做出什么)
 - [综述](#综述)
 - [指南与深度拆解](#指南与深度拆解)
 - [实验工具](#实验工具)
+- [时间线](#时间线)
 - [相关清单](#相关清单)
 - [收录原则](#收录原则)
 - [参与贡献](#参与贡献)
@@ -58,6 +63,16 @@
 | 看真实的前向记录，不论好坏 | [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot)（公开了自己“未测出优势”的结论）、[LLM Trading Lab](https://github.com/LuckyOne7777/LLM-Trading-Lab) | Harness 层 |
 | 判断别人给你看的回测是否可信 | [如何读回测](docs/06-reading-a-backtest.md)（英文）与[评测工具](#实验工具) | Harness 层 |
 
+## 最近更新
+
+<!-- gen:whatsnew -->
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和这份更新记录，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和复核日期。
+- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写了中文页面，英文没有改动。
+- **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另记下 6 个未收录的候选及原因。
+<!-- /gen:whatsnew -->
+
+[全部更新记录 →](docs/changelog.zh-CN.md)
+
 ## 五层结构
 
 <p align="center"><img src="assets/stack.zh-CN.svg" alt="智能体交易系统的五层结构" width="100%"></p>
@@ -76,27 +91,16 @@
 
 ## 证据说明了什么
 
-- **论文主打的交易结果，我们一个也没能复现。** 我们读过三个公布了交易结果表的智能体系统（TradingAgents、FinMem、ContestTrade），在检查的提交上，它们都没有附上复现这张表所需的完整代码和数据。这只说明这几个仓库在这些提交上的状态，不等于没人试过。我们知道的独立重跑只有一次，是 FINSABER 重跑 FinMem，得到的收益低得多（[论文与代码核对](docs/05-claim-audit.md)）。
-- **论文主打的 Sharpe 只靠几个月的数据。** 只有三个月数据时，Sharpe 的标准误约为 2，95% 区间约为 ±4。若观测到的 Sharpe 为 1，需要约 2.7 年记录才刚好通过对零的 95% 检验；想以 80% 的把握检出真实 Sharpe 为 1，大约要六年（[如何读回测](docs/06-reading-a-backtest.md)）。
+- **论文主打的交易结果，我们一个也没能复现。** 我们读过三个公布了交易结果表的智能体系统（TradingAgents、FinMem、ContestTrade），在我们检查的提交里，三个仓库都没附上复现这张表所需的完整代码和数据。这只反映它们在那几个提交时的状态，不等于没人试过。我们知道的独立重跑只有一次，是 FINSABER 重跑 FinMem，得到的收益低得多（[论文与代码核对](docs/05-claim-audit.md)）。
+- **论文主打的 Sharpe 只靠几个月的数据。** 只有三个月数据时，Sharpe 的标准误约为 2，95% 区间约为 ±4。若观测到的 Sharpe 为 1，要积累约 2.7 年记录，才能在 95% 置信水平上与零区分开；想以 80% 的把握检出真实 Sharpe 为 1，大约要六年（[如何读回测](docs/06-reading-a-backtest.md)）。
 - **比较架构时，很少有人把成本拉平。** TradingAgents 每做一个决策要调用模型 11 次以上，对照组却是规则基线，而不是同一个模型调用一次（[公平评测](docs/04-fair-evaluation.md)）。
 - **几个热门清单几乎不重合。** 四个清单一共链接了 584 个仓库，没有一个仓库是四个清单都收了的（[清单对比](docs/03-lists-compared.md)）。
-
-## 近期里程碑
-
-<!-- gen:recent -->
-- **2026-07** · [盈透证券向任意客户端开放 MCP 服务](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/)：全球性券商向任意兼容智能体开放远程 MCP 服务，支持 OAuth 授权与撤销。来源为行业媒体报道。
-- **2026-05** · [Robinhood 向智能体开放实盘交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/)：大型零售券商通过 MCP 向第三方智能体开放官方下单通道，配以隔离账户、交易预览与紧急停止：下单权限成为产品功能。
-- **2025-12** · [FINRA 监管报告专门讨论 AI 智能体](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai)：美国监管机构定义了 AI 智能体并列出机构必须监督的风险（自主性、权限、可审计性），让 Harness 设计变成合规问题。
-- **2025-10** · [Alpha Arena：大模型公开用真金白银交易](https://x.com/jay_azhang/status/1979312946154033227)：六个模型各持 1 万美元，公开自主交易加密永续合约；Qwen 3 MAX 于 2025-11-03 位列第一。实盘记录由此进入大众视野，也让人看到单次运行有多短。
-<!-- /gen:recent -->
-
-[完整时间线：从 FinRL（2020）到今天 →](docs/milestones.zh-CN.md)
 
 ## 项目目录
 
 收录的全部仓库，按层排列，每个一行：先说它是什么，⚠️ 后面是最可能影响你取舍的那条限制。核验用的提交、核验日期和许可证依据，都在各自的分层页上。
 
-**图例：** ⚡ 能下真实订单 · 📝 只能模拟交易（这两个标记都链接到能证明这一点的原文行）· 🟡 放缓（最近一次提交距核验日超过 90 天）· ⚪ 停更（超过一年）· 💤 作者声明不再维护 · 🧩 开源核心带专有部分 · 🔒 源码公开但使用受限 · ❓ 许可待确认 · 🧰 通用工具，用于这一环节 · 🔬 我们做过深度拆解。没有标记，表示项目活跃、采用开源许可证。同一类别里，金融专用项目排前面，通用工具（🧰）排后面；两组各按记录的 GitHub Star 数排序。Star 只反映热度，不代表质量。
+**图例：** ⚡ 能下真实订单 · 📝 只能模拟交易（这两个标记都链接到仓库里写明这一点的那几行）· 🟡 放缓（最近一次提交距核验日超过 90 天）· ⚪ 停更（超过一年）· 💤 作者声明不再维护 · 🧩 开源核心带专有部分 · 🔒 源码公开但使用受限 · ❓ 许可待确认 · 🧰 通用工具（非金融专用），在这一环节上用 · 🔬 我们做过深度拆解。没有标记，表示项目活跃、采用开源许可证。同一类别里，金融专用项目排前面，通用工具（🧰）排后面；两组各按我们记录的 GitHub Star 数排序。Star 只反映热度，不代表质量。
 
 <!-- gen:directory -->
 ### 1. 数据层：智能体看到什么
@@ -337,7 +341,7 @@
 | [论文与代码核对](docs/05-claim-audit.md) | 论文与仓库对不上的地方，附版本号。 |
 | [如何读回测](docs/06-reading-a-backtest.md) | 误差范围、记录长度、选择偏差。 |
 | [方法论](docs/07-methodology.md) | 目录怎么建，哪些环节由程序检查。 |
-| 深度拆解 | [TradingAgents](docs/teardowns/tradingagents.md) · [FinRobot](docs/teardowns/finrobot.md) · [FinMem](docs/teardowns/finmem.md) · [ContestTrade](docs/teardowns/contesttrade.md) · [FinRL-X](docs/teardowns/finrl-x.md)，每个都在指定提交上读到了代码。 |
+| 深度拆解 | [TradingAgents](docs/teardowns/tradingagents.md) · [FinRobot](docs/teardowns/finrobot.md) · [FinMem](docs/teardowns/finmem.md) · [ContestTrade](docs/teardowns/contesttrade.md) · [FinRL-X](docs/teardowns/finrl-x.md)，每个都对照固定的提交读到了代码层面。 |
 | [组件矩阵](docs/components.md) | 16 个常用组件并排比较运行环境、接口、输入输出、密钥和下单权限，附跨层组合的例子。 |
 | [完整目录](docs/catalog/projects.md) · [全部论文](docs/catalog/papers.md) | 总表，带 Star、证据等级和更长的说明。 |
 | [方法卡片](docs/cards/index.md) | 程序从论文里抽取的摘要；每个字段都附有程序在原文中找到的引文。 |
@@ -357,27 +361,42 @@ python tools/verify.py all                                  # 重新核对每个
 - [`tools/evalkit`](tools/evalkit/)：Sharpe 误差范围、最短记录长度、Deflated Sharpe、配对 bootstrap、预算账本。
 - [`tools/extract`](tools/extract/)：生成方法卡片，每篇论文调用一次 Claude API；某个字段的引文在原文里找不到，程序就丢掉这个字段。
 
+## 时间线
+
+改变了大家搭建或评判交易智能体方式的事件：论文、协议、评测、监管和券商开放都算，不只是下单。下面是最近三条：
+
+<!-- gen:recent -->
+- **2026-07** · [盈透证券向任意客户端开放 MCP 服务](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/)：全球性券商向任意兼容智能体开放远程 MCP 服务，支持 OAuth 授权与撤销。来源为行业媒体报道。
+- **2026-05** · [Robinhood 向智能体开放实盘交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/)：大型零售券商通过 MCP 向第三方智能体开放官方下单通道，配有隔离账户、交易预览和紧急停止。下单权限成了产品功能。
+- **2025-12** · [FINRA 监管报告专门讨论 AI 智能体](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai)：美国监管机构定义了 AI 智能体并列出机构必须监督的风险（自主性、权限、可审计性），让 Harness 设计变成合规问题。
+
+最近一次复核：2026-12-08。
+<!-- /gen:recent -->
+
+[完整时间线：从 FinRL（2020）到今天 →](docs/milestones.zh-CN.md)
+
 ## 相关清单
 
-这份清单参考过、也拿来对比过的几个清单（[对比](docs/03-lists-compared.md)）。要找不带智能体组件的通用量化工具，看 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)。
+我们参考过、也做过对比的几个清单（[对比](docs/03-lists-compared.md)）。要找不带智能体组件的通用量化工具，看 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)。
 
 <!-- gen:related -->
-- [LLMQuant awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents)：智能体交易仓库与工具的链接清单（按我们的链接计数，除自身外有 116 个 GitHub 仓库、3 个 arXiv 链接）。
-- [Awesome-LLM-Quantitative-Trading-Papers](https://github.com/Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers)：LLM 量化交易论文清单（按我们的链接计数，37 个 arXiv 链接、12 个 GitHub 仓库）。
-- [awesome-open-source-trading](https://github.com/WallStreetPete/awesome-open-source-trading)：规模最大的清单：按我们的链接计数有 470 个 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。
-- [trading-agents (formerly awesome-llm-trading-agents)](https://github.com/bettyguo/trading-agents)：仓库与论文混合清单，每个条目一个文件（按我们的链接计数，37 个 GitHub 仓库、33 个 arXiv 链接）。
+- [LLMQuant awesome-trading-agents](https://github.com/LLMQuant/awesome-trading-agents)：智能体交易仓库与工具的链接清单（据我们统计，除自身外有 116 个 GitHub 仓库、3 个 arXiv 链接）。
+- [Awesome-LLM-Quantitative-Trading-Papers](https://github.com/Tom-roujiang/Awesome-LLM-Quantitative-Trading-Papers)：LLM 量化交易论文清单（据我们统计，有 37 个 arXiv 链接、12 个 GitHub 仓库）。
+- [awesome-open-source-trading](https://github.com/WallStreetPete/awesome-open-source-trading)：规模最大的清单：据我们统计有 470 个 GitHub 仓库、94 个 arXiv 链接（含其 JSON 数据文件）。
+- [trading-agents (formerly awesome-llm-trading-agents)](https://github.com/bettyguo/trading-agents)：仓库与论文混合清单，每个条目一个文件（据我们统计，有 37 个 GitHub 仓库、33 个 arXiv 链接）。
 <!-- /gen:related -->
 
 ## 收录原则
 
-- **收什么，不收什么。** 收录由 LLM 或智能体做研究、决策或交易的公开仓库和已发表的工作，以及这类系统依赖的数据、执行和 Harness 基础设施。不收没有智能体接口的通用量化库（见 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)）、闭源产品和卖信号的服务。
+- **来源核查，不是收益验证。** 每个仓库我们都对照一个固定的提交读过，包括 README、许可证文件，还有决定它能不能下单的那几行。这只能说明仓库里有什么，不能说明策略有效，也不能证明哪个收益是真的。装过、端到端跑通过，是更进一步的结论；只有页面上明确写了的才算（见[组件矩阵](docs/components.md)，英文）。
+- **收什么，不收什么。** 收录让 LLM 或智能体做研究、决策或交易的公开仓库，以及已发表的论文、文章和帖子，以及这类系统依赖的数据、执行和 Harness 基础设施。不收没有智能体接口的通用量化库（见 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)）、闭源产品和卖信号的服务。
 - **准入门槛。** 仓库要有已发布的代码、读得懂的 README，还要有自己独特的用途。只发了公告、还没有代码的，放进分层页的观察名单；已归档或已弃用的，移到归档区。
 - **许可证逐个看原文。** 每个仓库都读过许可证文件原文，标为开源、混合（🧩）、受限（🔒）或待确认（❓），首页分开计数。本清单从不把收录的项目统称为开源；这里说“仓库”，只表示代码公开。
 - **每个条目都写限制。** 只写最可能改变你取舍的那一条，比如环境要求、只能模拟、下单权限、缺数据、少见的许可证。
 - **收了不等于读了。** 论文标出阅读深度（📖 全文精读、🗂️ 方法卡片、🔖 仅读摘要）；仓库也一样（🔬 深度拆解，或浏览过 README 和代码）。
 - **证据可以点开看。** 分层页上每个条目都链接到核验时的提交（🔍）。下单权限（⚡ 📝）、待确认或受限的许可证、维护声明，都链接到这个提交里的具体行。DEMO 模式和只读模式不算模拟交易。
-- **两种日期，分开记。** 每周有一个任务重新检查所有论文、仓库、文章和证据链接，并公布有变化的地方，也就是页首的“来源核查”徽章。条目上的核验日期，是人最后一次在所链接的提交上读这个仓库的日期，任务跑通了也不会更新它。活跃度按这个日期时的最近提交计算，所以核验过期了，一眼就看得出来。
-- **页面由数据生成。** 上面这些内容都由 [`tools/build.py`](tools/build.py) 从 [`catalog/`](catalog/) 生成，中英文出自同一份条目；页面没跟上数据，CI 就会报错。详见[方法论](docs/07-methodology.md)。
+- **两种日期，分开记。** 每周有一个任务重新检查所有论文、仓库、文章和证据链接，并公布有变化的地方（[最新报告](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)，也见页首的“来源核查”徽章）。条目上的核验日期，是有人最后一次对照链接里的提交读这个仓库的日期；每周任务跑通了也不会改它。活跃度按这个日期时的最近提交计算，所以核验过期了，一眼就看得出来。
+- **页面由数据生成。** 这些页面都是 [`tools/build.py`](tools/build.py) 从 [`catalog/`](catalog/) 生成的，中英文出自同一份条目；页面没跟上数据，CI 就会报错。详见[方法论](docs/07-methodology.md)。
 
 ## 参与贡献
 

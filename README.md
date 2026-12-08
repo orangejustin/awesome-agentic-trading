@@ -12,32 +12,37 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
 </p>
 
-> A curated, source-checked guide to building and evaluating **LLM-powered trading systems**: repositories, papers, articles and posts, organized by the five layers of the stack: **Data → Agent → Execution → Harness → Application**.
+> A curated, source-checked guide to building and evaluating **LLM-powered trading systems**. It covers repositories, papers, articles and posts across five layers: **Data → Agent → Execution → Harness → Application**.
 
 <!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
 
-**What "checked" means.** Each repository was read at a named commit: its README, its license file and the lines that decide whether it can place orders. That is a *source check*: it says what a repository contains, not that its strategy works or that any return is real. Installing a project and running it end to end are stronger claims, made only where a page says so ([component matrix](docs/components.md)). A program re-checks every link weekly ([latest report](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)); the check date on an entry is the day a person last read it, and no program moves it.
+<!-- gen:updated -->**Updated 2026-12-08**: 24 repositories, 17 papers and 5 articles added in the last 30 days. [What's new →](#whats-new)<!-- /gen:updated -->
 
-**Three ways in:**
+Each repository was read at a named commit. That is a source check, not proof that a strategy works ([what "checked" means](#how-this-list-is-curated)).
 
-- 🔎 **Find a tool:** [start here](#start-here) to pick by the job you have, browse the [directory](#directory) of every repository with its limit, or use the [component matrix](docs/components.md) to choose parts that fit together.
-- 🧭 **Understand the field:** [the stack](#the-stack) explains the five layers, [recent milestones](#recent-milestones) and the [full timeline](docs/milestones.md) show how it got here, and [first principles](docs/00-first-principles.md) and the [deep dives](#guides-and-deep-dives) go further.
-- 🧪 **Check a claim:** [what the evidence shows](#what-the-evidence-shows) lists four findings with sources, [reading a backtest](docs/06-reading-a-backtest.md) and the [evaluation kit](#lab) let you test a number yourself, and the [claim audit](docs/05-claim-audit.md) records where papers and code disagree.
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🔎 Find a tool</b><br>Pick by the job you have in <a href="#start-here">Start here</a>, browse every repository and its limit in the <a href="#directory">directory</a>, or match parts in the <a href="docs/components.md">component matrix</a>.</td>
+    <td width="33%" valign="top"><b>🧭 Understand the field</b><br><a href="#the-stack">The stack</a> explains the five layers and the <a href="#timeline">timeline</a> shows how the field got here. <a href="docs/00-first-principles.md">First principles</a> and the <a href="#guides-and-deep-dives">deep dives</a> go further.</td>
+    <td width="33%" valign="top"><b>🧪 Check a claim</b><br>See <a href="#what-the-evidence-shows">four findings</a> with sources, test a number with <a href="docs/06-reading-a-backtest.md">reading a backtest</a> and the <a href="#lab">evaluation kit</a>, or see where papers and code disagree in the <a href="docs/05-claim-audit.md">claim audit</a>.</td>
+  </tr>
+</table>
 
 > [!WARNING]
-> Research and education only. Nothing here is financial advice. Several listed tools can place real orders (marked ⚡, linked to the lines that show it); start them read-only or on a paper account where one exists. Inclusion does not mean a project is profitable or production-ready.
+> Research and education only, not financial advice. Tools marked ⚡ can place real orders; start them read-only or on a paper account where one exists. Being listed does not mean a project is profitable or production-ready.
 
 
 ## Contents
 
 - [Start here](#start-here)
+- [What's new](#whats-new)
 - [The stack](#the-stack)
 - [What the evidence shows](#what-the-evidence-shows)
-- [Recent milestones](#recent-milestones)
 - [Directory](#directory): [Data](#1-data-layer-what-the-agent-sees) · [Agent](#2-agent-layer-how-it-thinks) · [Execution](#3-execution-layer-how-it-acts) · [Harness](#4-harness-layer-how-you-run-test-and-trust-it) · [Application](#5-application-layer-what-you-build-with-it)
 - [Surveys](#surveys)
 - [Guides and deep dives](#guides-and-deep-dives)
 - [Lab](#lab)
+- [Timeline](#timeline)
 - [Related lists](#related-lists)
 - [How this list is curated](#how-this-list-is-curated)
 - [Contributing](#contributing)
@@ -58,11 +63,21 @@
 | See a real forward record, good or bad | [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot) (publishes its own "no measured edge" verdict), [LLM Trading Lab](https://github.com/LuckyOne7777/LLM-Trading-Lab) | Harness |
 | Judge a backtest someone shows you | [Reading a backtest](docs/06-reading-a-backtest.md) and the [evaluation kit](#lab) | Harness |
 
+## What's new
+
+<!-- gen:whatsnew -->
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and this change log, shortened the intro, and turned the milestones into a timeline with its scope and review date.
+- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12): Rewrote the Chinese pages in plain Chinese; the English text did not change.
+- **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11): Added FINSABER, MarS, TwinMarket, LangAlpha, MaverickMCP, Interactive Brokers MCP and Kite MCP Server, and recorded 6 declined candidates with reasons.
+<!-- /gen:whatsnew -->
+
+[Every change →](docs/changelog.md)
+
 ## The stack
 
 <p align="center"><img src="assets/stack.svg" alt="The five layers of an agentic trading stack" width="100%"></p>
 
-Data, Agent and Execution are the pipeline: see, think, act. The Harness wraps all three: it is how you run, test and trust them. Applications sit on top. Each layer has its own page with every repository, paper, article and post, the evidence behind each mark, the failure modes to watch, and builder notes. [How entries are placed →](layers/README.md#how-entries-are-placed)
+Data, Agent and Execution form the pipeline (see, think, act). The Harness wraps all three and is how you run, test and trust them. Applications sit on top. Each layer has its own page with every repository, paper, article and post, the evidence behind each mark, the failure modes to watch, and builder notes. [How entries are placed →](layers/README.md#how-entries-are-placed)
 
 <!-- gen:stack -->
 | Layer | The question it answers | Repos | Papers | Articles |
@@ -80,17 +95,6 @@ Data, Agent and Execution are the pipeline: see, think, act. The Harness wraps a
 - **Headline Sharpe ratios come from a few months.** Three months of data leaves a standard error of about 2 on a Sharpe ratio, so a 95% interval roughly ±4 wide. An observed Sharpe of 1 needs about 2.7 years just to clear a 95% test against zero, and detecting a true Sharpe of 1 with 80% probability takes about six years ([reading a backtest](docs/06-reading-a-backtest.md)).
 - **Architecture comparisons rarely control for spend.** TradingAgents makes eleven or more model calls per decision and is compared with rule-based baselines, not with one call to the same model ([fair evaluation](docs/04-fair-evaluation.md)).
 - **The popular lists barely overlap.** Four of them link 584 repositories between them, and none appears in all four ([lists compared](docs/03-lists-compared.md)).
-
-## Recent milestones
-
-<!-- gen:recent -->
-- **2026-07** · [Interactive Brokers opens its MCP server to any client](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/): A global broker made its remote MCP server available to any compatible agent, with OAuth consent and revocation. Trade-press source.
-- **2026-05** · [Robinhood opens live trading to agents](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/): A large retail broker gave third-party agents official order access through MCP, with a ring-fenced account, previews and kill switches: order authority became a product feature.
-- **2025-12** · [FINRA addresses AI agents in its oversight report](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai): A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability), turning harness design into a compliance question.
-- **2025-10** · [Alpha Arena: LLMs trade real money in public](https://x.com/jay_azhang/status/1979312946154033227): Six models with $10K each traded crypto perpetuals autonomously in public; Qwen 3 MAX finished first on 2025-11-03. It made live records mainstream, and showed how short one run is.
-<!-- /gen:recent -->
-
-[Full timeline, from FinRL (2020) to today →](docs/milestones.md)
 
 ## Directory
 
@@ -355,6 +359,20 @@ python tools/verify.py all                                  # re-resolve every a
 - [`tools/evalkit`](tools/evalkit/): Sharpe error bars, minimum record length, deflated Sharpe, paired bootstrap, budget ledger.
 - [`tools/extract`](tools/extract/): makes the method cards, one Claude API call per paper; a program drops any field whose quote is not in the paper.
 
+## Timeline
+
+Events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. The newest three:
+
+<!-- gen:recent -->
+- **2026-07** · [Interactive Brokers opens its MCP server to any client](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/): A global broker made its remote MCP server available to any compatible agent, with OAuth consent and revocation. Trade-press source.
+- **2026-05** · [Robinhood opens live trading to agents](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/): A large retail broker gave third-party agents official order access through MCP, with a ring-fenced account, order previews and kill switches. Order authority became a product feature.
+- **2025-12** · [FINRA addresses AI agents in its oversight report](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai): A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability). Harness design became a compliance question.
+
+Last reviewed 2026-12-08.
+<!-- /gen:recent -->
+
+[Full timeline, from FinRL (2020) to today →](docs/milestones.md)
+
 ## Related lists
 
 Lists this one was built from and compared against ([comparison](docs/03-lists-compared.md)). For general quant tooling without an agent component, see [awesome-quant](https://github.com/wilsonfreitas/awesome-quant).
@@ -368,13 +386,14 @@ Lists this one was built from and compared against ([comparison](docs/03-lists-c
 
 ## How this list is curated
 
+- **A source check, not a performance check.** Each repository was read at a named commit, including its README, its license file and the lines that decide whether it can place orders. That says what a repository contains, not that its strategy works or that any return is real. Installing a project and running it end to end are stronger claims, made only where a page says so ([component matrix](docs/components.md)).
 - **Clear boundary.** In scope: public repositories and published work where an LLM or agent researches, decides or trades, and the data, execution and harness infrastructure such systems are built on. Out of scope: general quant libraries with no agent interface (see [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)), closed products, and signal-selling.
 - **Admission.** A repository needs released code, a readable README and a distinct use. Announced-but-empty repositories wait on the layer page's watchlist; archived or deprecated ones move to an archive section.
 - **Licenses are classified, not assumed.** The license file is read as text and every repository is marked open, mixed (🧩), restricted (🔒) or unclear (❓); the headline counts them separately, and this list never calls the whole collection open source: "repository" means the code is public, nothing more.
 - **Every entry carries its limit.** The one line that would change your decision: setup needs, simulation-only behaviour, order authority, missing data, an unusual license.
 - **Collected is not read.** Papers are marked by read depth (📖 read in full, 🗂️ method card, 🔖 abstract only); repositories by read depth too (🔬 deep dive or README and code skim).
 - **Evidence you can click.** On the layer pages, each entry links the commit it was checked at (🔍). Order authority (⚡ 📝), unclear or restricted licenses and maintenance declarations link to the exact lines at that commit; DEMO or read-only modes are not called paper trading.
-- **Dated and re-checked.** Two different dates, kept apart. A weekly job re-resolves every paper, repository, article and evidence link and publishes what moved (the *Source check* badge above). The check date on an entry is the day a person last read that repository at the linked commit; a passing job never advances it. Activity is computed from the last commit as of that date, so a stale check looks stale.
+- **Dated and re-checked.** Two different dates, kept apart. A weekly job re-resolves every paper, repository, article and evidence link and publishes what moved ([latest report](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml), also the *Source check* badge above). The check date on an entry is the day a person last read that repository at the linked commit; a passing job never advances it. Activity is computed from the last commit as of that date, so a stale check looks stale.
 - **Data first.** Everything above is generated from [`catalog/`](catalog/) by [`tools/build.py`](tools/build.py), in English and Chinese from the same entries, and CI fails when a page is stale. Details: [methodology](docs/07-methodology.md).
 
 ## Contributing
