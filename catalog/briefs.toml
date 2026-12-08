@@ -649,6 +649,14 @@ tagline_zh = "TradingAgents v1：终端里的研究智能体，带专项子智�
 audience_zh = "想在终端里使用金融研究智能体的分析人员"
 limit_zh = "多数数据需要 Tauric 密钥；不下单；并非论文中的框架"
 
+[tilla-mcp]
+tagline = "TILLA's MCP server: stocks, coins, coin futures, FX, macro and spot ETF flows on one UTC clock"
+audience = "Builders who want crypto derivatives and ETF flows next to equities and macro in one MCP feed"
+limit = "One vendor's keyed API; free keys cover 30 days, longer history is paid; claims not checked"
+tagline_zh = "TILLA 官方 MCP 服务：美股、币、币合约、外汇、宏观和现货 ETF 资金流，统一按 UTC 时间对齐"
+audience_zh = "想在一个 MCP 数据源里同时拿到币合约、ETF 资金流和美股、宏观数据的开发者"
+limit_zh = "依赖单一数据商的付费 API；免费密钥只有 30 天历史，更长要付费；数据质量说法未经核实"
+
 [macro-time-machine]
 tagline = "Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day"
 audience = "Builders backtesting macro-driven agents who need first-release, not revised, data"

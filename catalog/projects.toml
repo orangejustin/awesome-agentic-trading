@@ -1117,6 +1117,34 @@ sources = [
 ]
 
 [[project]]
+id = "tilla-mcp"
+name = "TILLA MCP Server"
+repo = "TillaCrypto/tilla"
+kind = "data"
+layer = "data"
+category = "data-mcp"
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-07"
+last_sha = "999cda698d5f79174d5fd087c2f48f6aad337637"
+checked = "2026-12-08"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "First-party MCP server, Python client and examples for the TILLA market-data API: US stocks and ETFs, coins, coin futures (open interest, funding, long/short), FX, rates and macro, Bitcoin and Ether spot ETF flows by fund, and the publisher's own Bitcoin node, all labelled on one UTC clock from 2020-11-27, 1-minute to quarterly. Runs hosted over streamable HTTP or locally with pip install tilla-mcp."
+caveat = "The code is MIT but the data is one vendor's hosted API: a free key covers the last 30 days and longer history needs a paid plan. TILLA Scan uploads the data you pass it to the vendor's hosted server. First commit 2026-10-18; alignment and correction claims are the vendor's and were not checked."
+sources = [
+  { what = "data", url = "https://github.com/TillaCrypto/tilla/blob/999cda698d5f79174d5fd087c2f48f6aad337637/README.md?plain=1#L33-L54" },
+  { what = "limit", url = "https://github.com/TillaCrypto/tilla/blob/999cda698d5f79174d5fd087c2f48f6aad337637/README.md?plain=1#L119-L129" },
+  { what = "limit", url = "https://github.com/TillaCrypto/tilla/blob/999cda698d5f79174d5fd087c2f48f6aad337637/mcp/tilla_mcp.py#L862-L891" },
+  { what = "runtime", url = "https://github.com/TillaCrypto/tilla/blob/999cda698d5f79174d5fd087c2f48f6aad337637/README.md?plain=1#L144-L155" },
+  { what = "orders", url = "https://github.com/TillaCrypto/tilla/blob/999cda698d5f79174d5fd087c2f48f6aad337637/README.md?plain=1#L169-L172" },
+  { what = "license", url = "https://github.com/TillaCrypto/tilla/blob/999cda698d5f79174d5fd087c2f48f6aad337637/LICENSE#L1-L3" },
+]
+
+[[project]]
 id = "macro-time-machine"
 name = "macro-time-machine (pitfred)"
 repo = "Nadimul96/macro-time-machine"

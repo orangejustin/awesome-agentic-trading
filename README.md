@@ -14,7 +14,7 @@
 
 > A curated, source-checked guide to building and evaluating **LLM-powered trading systems**: repositories, papers, articles and posts, organized by the five layers of the stack: **Data → Agent → Execution → Harness → Application**.
 
-<!-- gen:headline -->80 repositories (67 open source · 6 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
+<!-- gen:headline -->81 repositories (68 open source · 6 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
 
 **What "checked" means.** Each repository was read at a named commit: its README, its license file and the lines that decide whether it can place orders. That is a *source check*: it says what a repository contains, not that its strategy works or that any return is real. Installing a project and running it end to end are stronger claims, made only where a page says so ([component matrix](docs/components.md)). A program re-checks every link weekly ([latest report](https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml)); the check date on an entry is the day a person last read it, and no program moves it.
 
@@ -67,7 +67,7 @@ Data, Agent and Execution are the pipeline: see, think, act. The Harness wraps a
 <!-- gen:stack -->
 | Layer | The question it answers | Repos | Papers | Articles |
 |---|---|---|---|---|
-| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 16 | 6 | 7 |
+| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 17 | 6 | 7 |
 | [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 8 | 22 | 3 |
 | [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 16 | 3 | 10 |
 | [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 21 | 30 | 16 |
@@ -103,7 +103,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > What did the agent know, and when did it know it?
 
-**16 repos · 6 papers · 7 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
+**17 repos · 6 papers · 7 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
 
 #### Market and fundamental data
 
@@ -126,6 +126,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — MCP server giving LLM clients Yahoo Finance prices, statements, options and news. ⚠️ Wraps yfinance current data, not point-in-time; unsuitable for backtesting.
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server) — EODHD's MCP server: 88 tools for global EOD, intraday and tick prices, fundamentals, news and macro. ⚠️ Needs an EODHD key; many tools require a specific paid plan; three tools trigger emailed reports.
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp) — Alpha Vantage's official MCP server: its market, fundamental, macro and indicator APIs as agent tools. ⚠️ API key required; free keys are tightly rate limited and some functions are premium; not point-in-time.
+- [TILLA MCP Server](https://github.com/TillaCrypto/tilla) — TILLA's MCP server: stocks, coins, coin futures, FX, macro and spot ETF flows on one UTC clock. ⚠️ One vendor's keyed API; free keys cover 30 days, longer history is paid; claims not checked.
 - [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp) — MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts. ⚠️ Drives the desktop app through undocumented APIs (ToS risk); no read-only mode; the original repository is gone.
 
 #### Data validation and evidence records
