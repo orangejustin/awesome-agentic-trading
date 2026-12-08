@@ -2251,3 +2251,203 @@ caveat = "Archived by its owner on 2026-10-06 with no successor named. Needed a 
 sources = [
   { what = "orders", url = "https://github.com/hummingbot/mcp/blob/836f9351d48e5c293eaad3ffa16b55fa7bad1a98/README.md?plain=1#L332-L335" },
 ]
+
+
+[[project]]
+id = "finsaber"
+name = "FINSABER"
+repo = "waylonli/FINSABER"
+paper = "2505.07078"
+kind = "backtester"
+layer = "harness"
+category = "harness-robustness"
+orders = "live"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-09-17"
+last_sha = "e72c26206d08de2ffeab736b96878109f144040f"
+checked = "2026-12-08"
+evidence = "bench"
+repro = "unverified"
+read = "readme"
+summary = "Backtesting framework from the FINSABER paper for testing trading strategies, from technical rules and ML models to LLM agents, over long periods and many symbols. The FINSABER-2 pip package adds next-open execution timing, adjusted OHLC, slippage, liquidity caps and LLM cost accounting; the paper's FinMem, FinAgent, FinCon and FinRL integrations sit outside the package."
+caveat = "A backtester, not a trading system. Its only order paths are vendored FinRL Alpaca modules under rl_traders/, outside the pip package; they target Alpaca's paper endpoint unless the base URL is changed to live. Reproducing the paper needs the reproduce branch and its own dataset."
+sources = [
+  { what = "orders", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/config.py#L75" },
+  { what = "orders", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/main.py#L106-L130" },
+  { what = "orders", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/meta/env_stock_trading/env_stock_papertrading.py#L101" },
+  { what = "orders", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/meta/env_stock_trading/env_stock_papertrading.py#L340-L343" },
+  { what = "orders", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/meta/paper_trading/alpaca.py#L347-L350" },
+  { what = "limit", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/pyproject.toml#L64-L71" },
+  { what = "limit", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/README.md?plain=1#L29-L38" },
+  { what = "license", url = "https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/LICENSE#L1-L2" },
+]
+
+
+[[project]]
+id = "mars"
+name = "MarS"
+repo = "microsoft/MarS"
+kind = "simulator"
+layer = "harness"
+category = "harness-sim"
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-09-23"
+last_sha = "f04dd87a4d56342a6a2fc271cdb158fbacd83674"
+checked = "2026-12-08"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "Microsoft's order-level market simulation engine driven by a generative order model (ICLR 2025). Ships an order agent and examples for stylized-fact reports, simulation as forecasting and market-impact analysis, plus released 2M, 5M and 10M order models."
+caveat = "Only the 2M to 10M order models are released; the 19M to 1.02B models await release approval, so the paper's larger-model results cannot yet be reproduced. The documented setup is a privileged Docker container with GPUs; the authors' experiments used 128 GPUs, and production use needs full order-level historical data."
+sources = [
+  { what = "limit", url = "https://github.com/microsoft/MarS/blob/f04dd87a4d56342a6a2fc271cdb158fbacd83674/README.md?plain=1#L34-L46" },
+  { what = "limit", url = "https://github.com/microsoft/MarS/blob/f04dd87a4d56342a6a2fc271cdb158fbacd83674/README.md?plain=1#L102" },
+  { what = "limit", url = "https://github.com/microsoft/MarS/blob/f04dd87a4d56342a6a2fc271cdb158fbacd83674/README.md?plain=1#L179-L181" },
+  { what = "license", url = "https://github.com/microsoft/MarS/blob/f04dd87a4d56342a6a2fc271cdb158fbacd83674/LICENSE#L1-L3" },
+]
+
+
+[[project]]
+id = "twinmarket"
+name = "TwinMarket"
+repo = "FreedomIntelligence/TwinMarket"
+kind = "simulator"
+layer = "harness"
+category = "harness-sim"
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-03-07"
+last_sha = "de5f2446fcba0d0aba533a6adaede034160e29b4"
+checked = "2026-12-08"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "LLM multi-agent stock market simulation (NeurIPS 2025): investor agents with behavioral biases trade through a matching engine and interact on a simulated forum and social graph. The bundled data covers Chinese A-share sector indices."
+caveat = "By default every simulated investor runs an LLM pipeline on every simulated day, so API cost grows with population and length; the example configs point at a paid chat model and a hosted embedding API. No commits since 2026-03-07."
+sources = [
+  { what = "limit", url = "https://github.com/FreedomIntelligence/TwinMarket/blob/de5f2446fcba0d0aba533a6adaede034160e29b4/simulation.py#L469-L502" },
+  { what = "limit", url = "https://github.com/FreedomIntelligence/TwinMarket/blob/de5f2446fcba0d0aba533a6adaede034160e29b4/simulation.py#L251" },
+  { what = "limit", url = "https://github.com/FreedomIntelligence/TwinMarket/blob/de5f2446fcba0d0aba533a6adaede034160e29b4/README.md?plain=1#L35-L37" },
+  { what = "limit", url = "https://github.com/FreedomIntelligence/TwinMarket/blob/de5f2446fcba0d0aba533a6adaede034160e29b4/config/api_example.yaml#L1-L4" },
+  { what = "license", url = "https://github.com/FreedomIntelligence/TwinMarket/blob/de5f2446fcba0d0aba533a6adaede034160e29b4/LICENSE#L1-L3" },
+]
+
+
+[[project]]
+id = "langalpha"
+name = "LangAlpha"
+repo = "ginlix-ai/langalpha"
+kind = "platform"
+layer = "application"
+category = "app-research"
+also = ["execution"]
+orders = "live"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-07"
+last_sha = "0c44b3bde05932f842783390f1aeea57a1f03cf8"
+checked = "2026-12-08"
+evidence = "L1"
+repro = "unverified"
+read = "readme"
+summary = "Self-hostable agent workspace that researches markets, writes reports and trades the user's own brokerage account through one governed order path (live orders on Robinhood, Interactive Brokers and moomoo; Webull and staged IBKR orders are confirmed in the broker's app): per-connection capability groups, per-order approval, single-use execution tokens and an order ledger reconciled against the broker."
+caveat = "Places live orders within the permissions the user sets; live and staged orders wait for approval by default, but that is a switch. The same team sells a hosted beta with paid plans."
+sources = [
+  { what = "orders", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L7-L10" },
+  { what = "orders", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L149-L160" },
+  { what = "limit", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L391-L395" },
+  { what = "limit", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L175" },
+  { what = "license", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/LICENSE#L1-L2" },
+]
+
+
+[[project]]
+id = "maverick-mcp"
+name = "MaverickMCP"
+repo = "wshobson/maverick-mcp"
+kind = "tool"
+layer = "data"
+category = "data-mcp"
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-11-06"
+last_sha = "3c97ada5dc53a935a30f01f01a554d9f378049dd"
+checked = "2026-12-08"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "Local stock-analysis MCP server on Yahoo Finance data: quotes, history, fundamentals, technical indicators, stock screens, a local portfolio and trade journal, with optional backtesting and cited web research."
+caveat = "Data comes from Yahoo Finance through yfinance and can be delayed, incomplete or wrong; core tools need no API key, the optional research tools need a model key and a search backend. No order path: portfolio and journal entries are local records."
+sources = [
+  { what = "orders", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/README.md?plain=1#L20-L21" },
+  { what = "orders", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/README.md?plain=1#L143-L145" },
+  { what = "data", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/README.md?plain=1#L10-L11" },
+  { what = "license", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/LICENSE#L1-L3" },
+]
+
+
+[[project]]
+id = "interactive-brokers-mcp"
+name = "Interactive Brokers MCP"
+repo = "code-rabi/interactive-brokers-mcp"
+kind = "tool"
+layer = "execution"
+category = "exec-brokers"
+orders = "live"
+license = "MIT"
+license_status = "mixed"
+license_file = "LICENSE"
+last_commit = "2026-07-20"
+last_sha = "3caecfc5072dab09b832728085636fa4fd90e9fc"
+checked = "2026-12-08"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Community TypeScript MCP server for Interactive Brokers accounts: account info, positions, market data, Flex Queries, and market, limit and stop orders, running against a bundled IB Client Portal Gateway."
+caveat = "Unofficial and self-described alpha. Order tools are on unless IB_READ_ONLY_MODE is set and act on whichever account you log in to; IB_PAPER_TRADING only selects paper in headless login. The MIT license covers the server code; the repo also bundles IB's proprietary Client Portal Gateway jars, with no license in the repo, and OpenJDK runtimes."
+sources = [
+  { what = "orders", url = "https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/README.md?plain=1#L225" },
+  { what = "orders", url = "https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/README.md?plain=1#L188-L194" },
+  { what = "orders", url = "https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/src/tools.ts#L90-L92" },
+  { what = "limit", url = "https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/README.md?plain=1#L114-L130" },
+  { what = "limit", url = "https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/README.md?plain=1#L7-L9" },
+  { what = "license", url = "https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/LICENSE#L1-L3" },
+  { what = "license", url = "https://github.com/code-rabi/interactive-brokers-mcp/blob/3caecfc5072dab09b832728085636fa4fd90e9fc/ib-gateway/clientportal.gw/dist/ibgroup.web.core.iblink.router.clientportal.gw.jar" },
+]
+
+
+[[project]]
+id = "kite-mcp-server"
+name = "Kite MCP Server"
+repo = "zerodha/kite-mcp-server"
+kind = "tool"
+layer = "execution"
+category = "exec-brokers"
+orders = "live"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-07-10"
+last_sha = "5e044dc11c0846794af1a3f1e74bf50701cf44e3"
+checked = "2026-12-08"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Zerodha's official Go MCP server for the Kite Connect API: holdings, positions, margins, quotes and history, plus placing, modifying and cancelling orders and GTT orders on Indian markets."
+caveat = "Self-hosted, it places, modifies and cancels orders and GTTs on a real Kite account; read-only means listing the order and GTT tools in EXCLUDED_TOOLS. Zerodha's recommended hosted server leaves the trading tools out, so orders need your own Kite Connect credentials."
+sources = [
+  { what = "orders", url = "https://github.com/zerodha/kite-mcp-server/blob/5e044dc11c0846794af1a3f1e74bf50701cf44e3/README.md?plain=1#L203-L218" },
+  { what = "limit", url = "https://github.com/zerodha/kite-mcp-server/blob/5e044dc11c0846794af1a3f1e74bf50701cf44e3/README.md?plain=1#L294-L304" },
+  { what = "limit", url = "https://github.com/zerodha/kite-mcp-server/blob/5e044dc11c0846794af1a3f1e74bf50701cf44e3/README.md?plain=1#L22-L40" },
+  { what = "license", url = "https://github.com/zerodha/kite-mcp-server/blob/5e044dc11c0846794af1a3f1e74bf50701cf44e3/LICENSE#L1-L3" },
+]
