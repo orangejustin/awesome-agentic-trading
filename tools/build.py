@@ -444,7 +444,7 @@ def end(s: str) -> str:
 
 def end_zh(s: str) -> str:
     s = s.strip()
-    return s if s[-1:] in "。！？）)." else s + "。"
+    return s if s[-1:] in "。！？." else s + "。"
 
 
 def activity(p: dict) -> str:

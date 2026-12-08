@@ -693,7 +693,7 @@ limit_zh = "默认每个模拟投资者在每个模拟日都要调用 LLM，人�
 tagline = "Self-hostable agent workspace that researches markets and trades your brokerage account through one governed order path"
 audience = "Developers who want agent research and live orders under per-order approval"
 limit = "Places live orders; per-order approval is a default you can switch off; hosted beta has paid plans"
-tagline_zh = "可自托管的智能体工作台：研究市场，并通过一条统一管控的下单通道操作你的券商账户"
+tagline_zh = "可自托管的智能体工作台：研究市场，并通过一条统一管控的下单通道交易你的券商账户"
 audience_zh = "想让智能体做研究、并在逐单审批下实盘下单的开发者"
 limit_zh = "会下实盘单；默认逐单审批，但可以关掉；托管的 beta 版有付费方案"
 

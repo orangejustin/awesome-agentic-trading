@@ -116,7 +116,7 @@
 - [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) [💤](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3) 🔒 `CC-BY-NC-4.0`：4,775 家标普 500 公司在 1999–2023 年间按时间对齐的新闻与价格数据。⚠️ 数据止于 2023 年；许可证文件（CC BY-NC）与 README 说明冲突；已停止维护。
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) 🧰：让编程智能体读取 X、Reddit、小红书、雪球、视频字幕等平台的命令行工具。⚠️ 复用浏览器登录 Cookie（建议用备用账号）；有平台条款风险；健康检查通过不等于取数正确。
 - [OpenCLI](https://github.com/jackwener/OpenCLI) 🧰：把网站变成 JSON 命令的浏览器自动化命令行，通过已登录的 Chrome 为智能体取数。⚠️ 以已登录账户的权限运行；网站改版会导致适配器失效；应只放行只读命令。
-- [Trafilatura](https://github.com/adbar/trafilatura) 🧰：从新闻、公告网页中抽取正文与元数据（标题、作者、日期）⚠️ 只负责抽取，不支持登录与 JavaScript 渲染；仍需遵守网站条款。
+- [Trafilatura](https://github.com/adbar/trafilatura) 🧰：从新闻、公告网页中抽取正文与元数据（标题、作者、日期）。⚠️ 只负责抽取，不支持登录与 JavaScript 渲染；仍需遵守网站条款。
 
 #### 面向智能体的数据服务（MCP）
 
@@ -154,7 +154,7 @@
 
 #### 多智能体决策架构
 
-- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md)：论文里那套 LangGraph 多智能体“交易公司”，经过分析和风控辩论给出五级评级（0.7.x 分支）⚠️ 只评估决策质量，没有组合模拟，也没有论文用的评测框架；上游主分支已经换成另一个产品。
+- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md)：论文里那套 LangGraph 多智能体“交易公司”，经过分析和风控辩论给出五级评级（0.7.x 分支）。⚠️ 只评估决策质量，没有组合模拟，也没有论文用的评测框架；上游主分支已经换成另一个产品。
 - [QuantAgent / QuantHarness](https://github.com/Y-Research-SBU/QuantHarness)：LangGraph 多智能体短线技术分析系统。⚠️ 论文回测没有重跑；短周期的结果要靠更长的记录验证。
 - [ContestTrade](https://github.com/FinStep-AI/ContestTrade) 🟡 [🔬](docs/teardowns/contesttrade.md)：多智能体竞赛框架，按预测 Sharpe 分配权重。⚠️ 仓库没有回测代码，论文 Table 1 的结果无法复现。
 
@@ -238,7 +238,7 @@
 - [DeepFund](https://github.com/HKUSTDial/DeepFund) 🟡：实时竞技场：用模型截止日之后的行情评测 LLM 基金经理。⚠️ 不交易，只在实时数据上给决策打分；结果依赖较短的实时窗口。
 - [StockBench](https://github.com/ChenYXxxx/stockbench) ⚪：回测基准：LLM 智能体用 2024 年之后的数据连续数月管理 20 只道指成分股组合。⚠️ 仅 20 只股票、默认四个月窗口；只做回测；较新的模型可能已见过测试区间。
 - [Vals Finance Agent benchmark harness](https://github.com/vals-ai/finance-agent)：Vals AI 金融智能体基准的运行框架：让会用工具的 LLM 回答基于 SEC 文件的研究问题。⚠️ 完整题集需获批访问受限的 Vals 平台；公开题仅 50 道；搜索接口需付费密钥。
-- [Live Trade Bench](https://github.com/ulab-uiuc/live-trade-bench) [📝](https://github.com/ulab-uiuc/live-trade-bench/blob/05fbfec8df76c2c309201e6b4b7c26aff7e6d0f9/README.md?plain=1#L64-L71) 🟡 🔒 `PolyForm-Noncommercial-1.0.0`：用美股和 Polymarket 的实时行情运行并监控 LLM 交易智能体（模拟组合）⚠️ 只是实时行情上的模拟组合，不动用真实资金；非商业许可。
+- [Live Trade Bench](https://github.com/ulab-uiuc/live-trade-bench) [📝](https://github.com/ulab-uiuc/live-trade-bench/blob/05fbfec8df76c2c309201e6b4b7c26aff7e6d0f9/README.md?plain=1#L64-L71) 🟡 🔒 `PolyForm-Noncommercial-1.0.0`：用美股和 Polymarket 的实时行情运行并监控 LLM 交易智能体（模拟组合）。⚠️ 只是实时行情上的模拟组合，不动用真实资金；非商业许可。
 - [FAB: Finance Agents Benchmark](https://github.com/SecondState-ai/finance-agents-benchmark)：尽职调查基准：在虚构公司数据室中完成 50 道按评分细则打分的任务，公开 600 次运行。⚠️ 仅一家虚构公司，考的是尽调而非交易；每条标准由 LLM 裁判评分。
 
 #### 稳健性与偏差控制
@@ -252,7 +252,7 @@
 - [Harness²](https://github.com/google-research/harness2) 🧰：在不改模型权重的前提下按任务调优智能体 Harness（提示词、工具、记忆、技能）的研究框架。⚠️ 研究代码，评测基准与交易无关；要留一份改进循环看不到的留出集。
 - [Langfuse](https://github.com/langfuse/langfuse) 🧩 `MIT + proprietary ee/` 🧰：可自托管的平台，为 LLM 应用和智能体提供追踪、提示词管理和评测。⚠️ ee/ 目录用单独的许可证；自托管要部署好几个服务。
 - [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) 🧰：用 Python 从零逐步搭建小型编程智能体 Harness 的教程。⚠️ 教学代码，不适合生产；与 Anthropic 无关。
-- [Pi (with Pi Durable)](https://github.com/earendil-works/pi) 🧰：极简、可改造的 TypeScript 智能体 Harness；Pi Durable 为每一步做检查点，崩溃后可续跑。⚠️ Durable 包还是实验性的；续跑某一步，不等于核对过它的真实副作用（比如订单）
+- [Pi (with Pi Durable)](https://github.com/earendil-works/pi) 🧰：极简、可改造的 TypeScript 智能体 Harness；Pi Durable 为每一步做检查点，崩溃后可续跑。⚠️ Durable 包还是实验性的；续跑某一步，不等于核对过它的真实副作用（比如订单）。
 - [promptfoo](https://github.com/promptfoo/promptfoo) 🧰：声明式的提示词与智能体评测和红队测试，可在 CI 中运行。⚠️ 通用 LLM 评测：交易专用的评分器、行情样例和盈亏指标都要自己写。
 - [Single Agent Loop Kit](https://github.com/anthropics/single-agent-loop-kit) [💤](https://github.com/anthropics/single-agent-loop-kit/blob/c43796287b83bec847db923f07131d1cc8de750d/README.md?plain=1#L11) 🧰：参考工具包：度量多智能体系统，并在评测把关下把子智能体并进单个循环。⚠️ 参考实现，不再维护；示例是客服场景而非交易。
 
@@ -281,7 +281,7 @@
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101)：本地工作台：让 Claude Code、Codex 等智能体用上行情工具和需人工批准的下单流程。⚠️ 交易执行仍是测试版，启用后可触达真实账户；AGPL-3.0；需自备智能体和模型额度。
 - [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills)：一组 Claude Skills：市场环境检查、选股、仓位计算、交易日志与回测评审。⚠️ 仅辅助决策、不下单；多数选股需 FMP 密钥或付费 FINVIZ Elite；无业绩记录。
 - [Trading-R1](https://github.com/TauricResearch/Trading-R1)：终端里的投研智能体：行情数据、网页检索与估值工具，可导出 PDF 报告并定时推送。⚠️ 数据工具需要 Tauric 密钥，会话默认同步到 Tauric；论文模型的权重、训练代码与回测均未发布。
-- [LangAlpha](https://github.com/ginlix-ai/langalpha) [⚡](https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L7-L10)：可自托管的智能体工作台：研究市场，并通过一条统一管控的下单通道操作你的券商账户。⚠️ 会下实盘单；默认逐单审批，但可以关掉；托管的 beta 版有付费方案。
+- [LangAlpha](https://github.com/ginlix-ai/langalpha) [⚡](https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L7-L10)：可自托管的智能体工作台：研究市场，并通过一条统一管控的下单通道交易你的券商账户。⚠️ 会下实盘单；默认逐单审批，但可以关掉；托管的 beta 版有付费方案。
 - [OpenTerminalUI](https://github.com/Hitheshkaranth/OpenTerminalUI) [📝](https://github.com/Hitheshkaranth/OpenTerminalUI/blob/6800518578528e28a1849773d079f7ae5406662a/README.md?plain=1#L209)：可自托管的投研终端，AI 分析师会引用公告并标注每个数字的来源。⚠️ 一个人维护的小项目；免费数据可能延迟，也可能是合成数据（有标注）；只支持模拟操作。
 - [TradingAgents v1 (research terminal)](https://github.com/TauricResearch/TradingAgents)：TradingAgents v1：终端里的研究智能体，带专项子智能体、数据工具与技能。⚠️ 多数数据要 Tauric 密钥；不下单；不是论文里的那个框架。
 
