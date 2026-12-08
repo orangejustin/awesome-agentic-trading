@@ -1,0 +1,76 @@
+# What changed in this list, one entry per merged pull request, in date order (oldest first).
+# The home page shows the newest entries and a one-line total for the 30 days before the newest date;
+# docs/changelog.md lists them all. Write what a reader would notice, in English and Chinese.
+#   date            the day the pull request was merged (YYYY-MM-DD)
+#   pr              pull request number
+#   repos / papers / articles   how many of each the pull request added (omit when none)
+#   summary / summary_zh        one sentence each
+
+[[change]]
+date = "2026-10-26"
+pr = 1
+repos = 72
+papers = 59
+articles = 40
+summary = "Published the catalog in five layers (Data, Agent, Execution, Harness, Application) with 72 repository entries, 59 papers, 40 articles and a 14-entry timeline."
+summary_zh = "按五层（数据、Agent、执行、Harness、应用）发布目录：72 个仓库条目、59 篇论文、40 篇文章，外加 14 条时间线。"
+
+[[change]]
+date = "2026-10-26"
+pr = 2
+summary = "Re-checked all 72 repositories, linked every order mark to the lines that support it, classified licenses and added the component matrix."
+summary_zh = "重新核验全部 72 个仓库，每个下单标记都链接到写明它的那几行，给许可证分类，并新增组件矩阵。"
+
+[[change]]
+date = "2026-11-10"
+pr = 3
+summary = "Re-checked 26 repositories that had moved since their last check."
+summary_zh = "重新核验 26 个上次核验后有变动的仓库。"
+
+[[change]]
+date = "2026-11-10"
+pr = 4
+repos = 8
+papers = 1
+summary = "Added 8 repositories and 1 paper, and updated the links of 4 renamed repositories."
+summary_zh = "新增 8 个仓库和 1 篇论文，并更新 4 个改名仓库的链接。"
+
+[[change]]
+date = "2026-11-10"
+pr = 5
+summary = "Fixed the language switch on both home pages."
+summary_zh = "修复两个首页上的语言切换。"
+
+[[change]]
+date = "2026-11-10"
+pr = 6
+summary = "Added a Traditional Chinese home page."
+summary_zh = "新增繁体中文首页。"
+
+[[change]]
+date = "2026-12-06"
+pr = 7
+repos = 9
+papers = 16
+articles = 5
+summary = "Added 9 repositories, 16 papers and 5 articles, re-checked 44 repositories that had moved, and split TradingAgents into the v0.7 framework and the v1 research terminal."
+summary_zh = "新增 9 个仓库、16 篇论文和 5 篇文章，重新核验 44 个有变动的仓库，并把 TradingAgents 拆成 v0.7 框架和 v1 研究终端两条。"
+
+[[change]]
+date = "2026-12-08"
+pr = 11
+repos = 7
+summary = "Added FINSABER, MarS, TwinMarket, LangAlpha, MaverickMCP, Interactive Brokers MCP and Kite MCP Server, and recorded 6 declined candidates with reasons."
+summary_zh = "新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另记下 6 个未收录的候选及原因。"
+
+[[change]]
+date = "2026-12-08"
+pr = 12
+summary = "Rewrote the Chinese pages in plain Chinese; the English text did not change."
+summary_zh = "用平实的中文重写中文页面，英文没有改动。"
+
+[[change]]
+date = "2026-12-08"
+pr = 13
+summary = "Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry."
+summary_zh = "重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和最近一次检查更新的日期，并新增一条时间线条目。"
