@@ -364,9 +364,9 @@ python tools/verify.py all                                  # re-resolve every a
 Events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. The newest three:
 
 <!-- gen:recent -->
-- **2026-07** · [Interactive Brokers opens its MCP server to any client](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/): A global broker made its remote MCP server available to any compatible agent, with OAuth consent and revocation. Trade-press source.
-- **2026-05** · [Robinhood opens live trading to agents](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/): A large retail broker gave third-party agents official order access through MCP, with a ring-fenced account, order previews and kill switches. Order authority became a product feature.
-- **2025-12** · [FINRA addresses AI agents in its oversight report](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai): A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability). Harness design became a compliance question.
+- **2026-10** · [CFTC puts agentic trading on a forum agenda](https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14): The US derivatives regulator's chairman opened its first forum with an agentic-trading panel and named the questions future rules will face: developer registration, liability when an agent goes rogue, and who an agent trades for. No rule yet.
+- **2026-10** · [Alpaca brings paper trading to ChatGPT](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/): Paper orders and read-only live accounts inside a general chat app. The live plugin cannot submit, modify or cancel orders, so order authority is split by mode.
+- **2026-09** · [Public brings AI trading agents to prediction markets with Kalshi](https://fortune.com/2026/09/24/public-ai-trading-agents-prediction-markets-kalshi-tie-up/): A retail broker let a model turn a user's intent into fixed rules the user approves, and the agent cannot trade outside them. News report.
 
 Last reviewed 2026-12-08.
 <!-- /gen:recent -->
