@@ -12,13 +12,9 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
 </p>
 
-> A curated, source-checked guide to building and evaluating **LLM-powered trading systems**. It covers repositories, papers, articles and posts across five layers: **Data → Agent → Execution → Harness → Application**.
+<p align="center">A curated, source-checked guide to building and evaluating <b>LLM-powered trading systems</b>, in five layers:<br><b>Data → Agent → Execution → Harness → Application</b></p>
 
-<!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline -->. Every repository entry says what it does, whether it can place orders, how it is licensed and its most important limit; every paper says how much of it we actually read.
-
-<!-- gen:updated -->**Updated 2026-12-08**: 24 repositories, 17 papers and 5 articles added in the 30 days to that date. [What's new →](#whats-new)<!-- /gen:updated -->
-
-Each repository was read at a named commit. That is a source check, not proof that a strategy works ([what "checked" means](#how-this-list-is-curated)).
+<p align="center"><sub><!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
 
 <table>
   <tr>
@@ -65,10 +61,14 @@ Each repository was read at a named commit. That is a source check, not proof th
 
 ## What's new
 
+<!-- gen:updated -->
+**Updated 2026-12-09**: 24 repositories, 17 papers and 5 articles added in the 30 days to that date.
+<!-- /gen:updated -->
+
 <!-- gen:whatsnew -->
+- **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14): Simplified the top of the home page to one line on what the list is and one line of counts, moved the update date into What's new, and fixed bold text and links that showed as raw Markdown.
 - **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry.
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12): Rewrote the Chinese pages in plain Chinese; the English text did not change.
-- **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11): Added FINSABER, MarS, TwinMarket, LangAlpha, MaverickMCP, Interactive Brokers MCP and Kite MCP Server, and recorded 6 declined candidates with reasons.
 <!-- /gen:whatsnew -->
 
 [Every change →](docs/changelog.md)

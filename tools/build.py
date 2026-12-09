@@ -135,6 +135,60 @@ def evidence_links(c: dict) -> list[tuple[str, str, str]]:
     return out
 
 
+# ---------------------------------------------------------------- rendering
+
+BLOCK_TAGS = ("address|article|aside|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|"
+              "fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|"
+              "main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|"
+              "th|thead|title|tr|track|ul")
+HTML6 = re.compile(rf"^ {{0,3}}</?(?:{BLOCK_TAGS})(?:\s|/?>|$)", re.I)
+HTML7 = re.compile(r"^ {0,3}(?:<[A-Za-z][\w-]*(?:\s[^<>]*)?/?>|</[A-Za-z][\w-]*\s*>)\s*$")
+MARKDOWN = re.compile(r"\*\*\S|\]\([^)\s]+\)|(?<!`)`[^`\n]+`(?!`)")
+def markdown_in_html(text: str) -> list[tuple[int, str]]:
+    """Lines where Markdown sits inside a raw HTML block, so GitHub would print it literally."""
+    out, mode, prev_blank, fence = [], None, True, None
+    for n, raw in enumerate(text.split("\n"), 1):
+        line = re.sub(r"^(?: {0,3}> ?)+", "", raw)
+        if mode is None:
+            m = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+            if fence:
+                if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line[m.end():].strip():
+                    fence = None
+                prev_blank = False
+                continue
+            if m:
+                fence, prev_blank = m.group(1), False
+                continue
+            if re.match(r"^ {0,3}<!--", line):
+                mode = "comment"
+            elif HTML6.match(line) or (prev_blank and HTML7.match(line)):
+                mode = "block"
+        if mode == "comment":
+            # hide the comment itself, including the part carried over from the lines above
+            visible = re.sub(r"<!--.*?(-->|$)", "", line if line.lstrip().startswith("<!--") else "<!--" + line)
+            if MARKDOWN.search(visible):
+                out.append((n, raw))
+            if "-->" in line:
+                mode = None
+        elif mode == "block":
+            if not line.strip():
+                mode = None
+            elif MARKDOWN.search(re.sub(r"<!--.*?-->", "", line)):
+                out.append((n, raw))
+        prev_blank = not line.strip()
+    return out
+
+
+def check_rendering(paths: list[Path]) -> list[str]:
+    return [f"{p.relative_to(ROOT)}:{n}: Markdown inside an HTML block shows as raw text; use <b>/<a> or move it out: {l.strip()[:80]}"
+            for p in paths for n, l in markdown_in_html(p.read_text())]
+
+
+def markdown_pages() -> list[Path]:
+    pages = [ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "README.zh-TW.md", ROOT / "CONTRIBUTING.md"]
+    return pages + sorted((ROOT / "docs").rglob("*.md")) + sorted(LAYER_DIR.glob("*.md"))
+
+
 def check_all(c: dict) -> list[str]:
     errs = check(c["papers"], c["projects"], c["layers"])
     layer_ids = {l["id"] for l in c["layers"]}
@@ -744,13 +798,13 @@ def render_updated(c: dict, zh: bool = False) -> str:
         parts = [f"{t['repos']} 个仓库" if t["repos"] else "", f"{t['papers']} 篇论文" if t["papers"] else "",
                  f"{t['articles']} 篇文章" if t["articles"] else ""]
         added = "、".join(x for x in parts if x)
-        return f"**更新于 {newest}**" + (f"，截至当日 30 天内新增 {added}" if added else "") + "。[看最近更新 →](#最近更新)"
+        return f"**更新于 {newest}**" + (f"，截至当日 30 天内新增 {added}" if added else "") + "。"
     parts = [num(t["repos"], "repository", "repositories") if t["repos"] else "",
              num(t["papers"], "paper") if t["papers"] else "",
              num(t["articles"], "article") if t["articles"] else ""]
     parts = [x for x in parts if x]
     added = ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] if parts else ""
-    return f"**Updated {newest}**" + (f": {added} added in the 30 days to that date" if added else "") + ". [What's new →](#whats-new)"
+    return f"**Updated {newest}**" + (f": {added} added in the 30 days to that date" if added else "") + "."
 
 
 def render_whatsnew(c: dict, zh: bool = False, n: int = 3) -> str:
@@ -1245,7 +1299,10 @@ def inject(text: str, name: str, body: str) -> str:
     i, j = text.find(start), text.find(stop)
     if i < 0 or j < i:
         raise SystemExit(f"missing marker pair for gen:{name}")
-    if "\n" in body or body.startswith(("|", "-", "#")):  # block content needs its own lines
+    # block content, and anything after a marker that starts a line, needs lines of its own: GitHub reads a line that
+    # opens with "<!--" as raw HTML, so bold or links written after the marker would show as literal ** and [..](..)
+    at_line_start = i == 0 or text[i - 1] == "\n"
+    if "\n" in body or body.startswith(("|", "-", "#")) or at_line_start:
         body = "\n" + body + "\n"
     return text[: i + len(start)] + body + text[j:]
 
@@ -1305,6 +1362,11 @@ def main(argv: list[str] | None = None) -> int:
     if errs:
         print("\n".join(f"error: {e}" for e in errs), file=sys.stderr)
         return 1
+    if args.cmd == "check" or args.check:
+        bad = check_rendering([p for p in markdown_pages() if p.exists()])
+        if bad:
+            print("\n".join(f"error: {e}" for e in bad), file=sys.stderr)
+            return 1
     if args.cmd == "check":
         print(f"ok: {len(listed(c['projects']))} repos, {len(c['papers'])} papers, {len(c['articles'])} articles, "
               f"{len(c['milestones'])} milestones, {len(c['components'])} components")

@@ -5,7 +5,8 @@
 
 每个合并的 pull request 一行，最新的在最上面。
 
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成“时间线”，并写明收录范围和最近一次检查更新的日期，并新增一条时间线条目。
+- **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精简首页开头：一句话说明这份清单，一行数字，更新日期移到“最近更新”里；修好了显示成原始 Markdown 的加粗和链接。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成写明收录范围和最近检查日期的“时间线”，并新增一条时间线条目。
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写中文页面，英文没有改动。
 - **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另记下 6 个未收录的候选及原因。
 - **2026-12-06** · [#7](https://github.com/orangejustin/awesome-agentic-trading/pull/7)：新增 9 个仓库、16 篇论文和 5 篇文章，重新核验 44 个有变动的仓库，并把 TradingAgents 拆成 v0.7 框架和 v1 研究终端两条。
