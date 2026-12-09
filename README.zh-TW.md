@@ -13,13 +13,9 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
 </p>
 
-> 搭建和評測 **LLM 交易系統**用的資料清單，每一條都對照過原始來源。收錄公開倉庫、論文、文章和貼文，按五層排列：**資料層 → Agent 層 → 執行層 → Harness 層 → 應用層**。
-
-<!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline -->。每個倉庫條目寫明它做什麼、能不能下單、用什麼授權條款，以及最要緊的一條限制；每篇論文註明我們實際讀了多少。
-
-<!-- gen:updated -->**更新於 2026-12-08**，截至當日 30 天內新增 24 個倉庫、17 篇論文、5 篇文章。[看最近更新 →](#最近更新)<!-- /gen:updated -->
-
-每個倉庫我們都對照一個固定的提交讀過。這只是來源核查，不能證明策略有效（[什麼叫“核驗”](#收錄原則)）。
+> 搭建和評測 **LLM 交易系統**用的資料清單，每一條都對照過原始來源，按五層排列：**資料層 → Agent 層 → 執行層 → Harness 層 → 應用層**。
+>
+> <sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub>
 
 <table>
   <tr>
@@ -66,10 +62,14 @@
 
 ## 最近更新
 
+<!-- gen:updated -->
+**更新於 2026-12-09**，截至當日 30 天內新增 24 個倉庫、17 篇論文、5 篇文章。
+<!-- /gen:updated -->
+
 <!-- gen:whatsnew -->
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成“時間線”，並寫明收錄範圍和最近一次檢查更新的日期，並新增一條時間線條目。
+- **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精簡首頁開頭：一句話說明這份清單，一行數字，更新日期移到“最近更新”裡；修好了顯示成原始 Markdown 的加粗和連結。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成寫明收錄範圍和檢查日期的“時間線”，並新增一條時間線條目。
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平實的中文重寫中文頁面，英文沒有改動。
-- **2026-12-08** · [#11](https://github.com/orangejustin/awesome-agentic-trading/pull/11)：新增 FINSABER、MarS、TwinMarket、LangAlpha、MaverickMCP、Interactive Brokers MCP 和 Kite MCP Server，另記下 6 個未收錄的候選及原因。
 <!-- /gen:whatsnew -->
 
 [全部更新記錄 →](docs/changelog.zh-TW.md)

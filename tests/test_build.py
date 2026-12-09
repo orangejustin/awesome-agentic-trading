@@ -60,11 +60,23 @@ class Catalog(unittest.TestCase):
         def line(*changes, zh=False):
             return build.render_updated({"changelog": list(changes)}, zh=zh)
         base = {"date": "2026-03-01", "pr": 1}
-        self.assertEqual(line(base), "**Updated 2026-03-01**. [What's new →](#whats-new)")
+        self.assertEqual(line(base), "**Updated 2026-03-01**.")
         self.assertIn(": 1 repository added", line(dict(base, repos=1)))
         self.assertIn(": 2 repositories and 1 paper added", line(dict(base, repos=2, papers=1)))
         self.assertIn(": 2 repositories, 1 paper and 3 articles added", line(dict(base, repos=2, papers=1, articles=3)))
         self.assertIn("截至当日 30 天内新增 2 个仓库、1 篇论文", line(dict(base, repos=2, papers=1), zh=True))
+
+    def test_markdown_inside_html_blocks_is_caught(self):
+        bad = ("<!-- gen:x -->**Bold** and [a link](#x)<!-- /gen:x -->\n\n"
+               "<p align=\"center\">\n**also raw**\n</p>\n")
+        self.assertEqual([n for n, _ in build.markdown_in_html(bad)], [1, 4])
+        good = ("<!-- gen:x -->\n**Bold** and [a link](#x)\n<!-- /gen:x -->\n\n"
+                "> <sub><!-- gen:y -->87<!-- /gen:y --> · <a href=\"#x\">x</a></sub>\n\n"
+                "```\n<p>**not checked in code**</p>\n```\n")
+        self.assertEqual(build.markdown_in_html(good), [])
+
+    def test_no_page_prints_raw_markdown(self):
+        self.assertEqual(build.check_rendering([p for p in build.markdown_pages() if p.exists()]), [])
 
     def test_timeline_needs_a_review_date(self):
         self.assertTrue(any("reviewed" in e for e in build.check_all(dict(self.c, timeline_reviewed=""))))
