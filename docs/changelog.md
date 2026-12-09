@@ -5,6 +5,7 @@
 
 One line per merged pull request, newest first.
 
+- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15): Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode), replaced the trade-press IBKR article and timeline source with IBKR's release dated 2026-07-28, and added IBKR's 2026-10-21 autonomous trading launch to the timeline.
 - **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14): Simplified the top of the home page to one line on what the list is and one line of counts, moved the update date into What's new, and fixed bold text and links that showed as raw Markdown.
 - **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry.
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12): Rewrote the Chinese pages in plain Chinese; the English text did not change.

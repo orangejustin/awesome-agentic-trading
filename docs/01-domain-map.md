@@ -7,11 +7,11 @@ Every LLM or agentic trading system, however it is marketed, is some arrangement
 |---|---|---|---|---|
 | [1. Data layer](../layers/data.md) | 17 | 29 | 6 | 7 |
 | [2. Agent layer](../layers/agent.md) | 8 | 12 | 22 | 3 |
-| [3. Execution layer](../layers/execution.md) | 18 | 25 | 3 | 10 |
+| [3. Execution layer](../layers/execution.md) | 18 | 25 | 3 | 13 |
 | [4. Harness layer](../layers/harness.md) | 24 | 35 | 30 | 16 |
 | [5. Application layer](../layers/application.md) | 20 | 21 | 8 | 10 |
 | Surveys (span the stack) | | | 7 | |
-| **Total** | **87** | | **76** | **46** |
+| **Total** | **87** | | **76** | **49** |
 <!-- /gen:layer-counts -->
 
 ![The five layers](../assets/stack.svg)

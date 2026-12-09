@@ -291,14 +291,42 @@ featured = true
 checked = "2026-10-26"
 
 [[article]]
-title = "Interactive Brokers enables traders to connect their accounts to any MCP-compatible AI application"
-author = "Maria Nikolova (FX News Group)"
-url = "https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/"
-source = "news"
-date = "2026-07-17"
+title = "Onboarding an external agent"
+author = "Robinhood"
+url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/"
+source = "docs"
 layer = "execution"
-why = "IBKR opens its remote MCP server to any MCP client with OAuth consent and revocation, beyond its official assistant connectors. Trade-press report; IBKR's own page was not reachable at check time."
-checked = "2026-10-26"
+why = "Robinhood's setup page for its Trading MCP. The agent can read every Robinhood account the user holds, account numbers included, but can trade only in a separate Agentic account with money deposited there. The user can review an action first; an agent told not to ask can place trades without confirmation."
+checked = "2026-12-09"
+
+[[article]]
+title = "Interactive Brokers Integrates AI into Client Portfolios - Informed by Agentic Technology, Controlled by the Client"
+author = "Interactive Brokers"
+url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/6-1-26.php"
+source = "blog"
+date = "2026-06-01"
+layer = "execution"
+why = "Launch of IBKR's Claude integration: the assistant reads positions, open orders, trade history, margin and market data, and turns its analysis into trade instructions that wait in an AI Instructions tab until the client approves each one. No API key or password goes to the AI provider. A reference for per-order human approval."
+checked = "2026-12-09"
+
+[[article]]
+title = "Interactive Brokers Opens AI Connectivity to Any Tool Built on the MCP Standard"
+author = "Interactive Brokers"
+url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php"
+source = "blog"
+date = "2026-07-28"
+layer = "execution"
+why = "Any MCP client (the release names Claude Code, Cursor, Perplexity and Windsurf) can connect to an IBKR account as a custom connector once the client logs in on IBKR's own screen and authorizes one account. Each trade instruction still needs the client's review before it becomes an order."
+checked = "2026-12-09"
+
+[[article]]
+title = "Connecting Your IBKR Account to an AI Platform"
+author = "Interactive Brokers"
+url = "https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133"
+source = "docs"
+layer = "execution"
+why = "IBKR's FAQ for both modes. In Review & Approve the agent only drafts instructions, which expire after 7 days unless the client submits them. Autonomous Trading lets the agent order without approval inside an AI Partition: funding is capped at 10% of equity ($1,000 to $25,000, a lifetime total that losses do not reset), with an optional maximum order value, hourly order-rate limit and value floor below which it may only close positions. It needs an individual non-margin account and 10 approved trades on 3 days or a quiz. Switching it off stops new orders but does not cancel pending ones."
+checked = "2026-12-09"
 
 [[article]]
 title = "Alpha Arena is live"

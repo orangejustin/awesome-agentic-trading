@@ -5,7 +5,7 @@
 # `reviewed` is the day someone last checked for events to add; update it after each scouting round, even when
 # nothing qualified, so the home page says how fresh the timeline is.
 
-reviewed = "2026-12-08"
+reviewed = "2026-12-09"
 
 [[milestone]]
 date = "2020-11-19"
@@ -112,12 +112,12 @@ why_zh = "大型零售券商通过 MCP 向第三方智能体开放官方下单�
 link = "https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/"
 
 [[milestone]]
-date = "2026-07-17"
+date = "2026-07-28"
 title = "Interactive Brokers opens its MCP server to any client"
 title_zh = "盈透证券向任意客户端开放 MCP 服务"
-why = "A global broker made its remote MCP server available to any compatible agent, with OAuth consent and revocation. Trade-press source."
-why_zh = "全球性券商向任意兼容智能体开放远程 MCP 服务，支持 OAuth 授权与撤销。来源为行业媒体报道。"
-link = "https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/"
+why = "A global broker let any MCP-compatible agent connect to a client's account once the client authorizes it on the broker's own login screen. Each trade instruction still needs the client's review before it becomes an order."
+why_zh = "全球性券商允许任何兼容 MCP 的智能体接入客户账户，前提是客户在券商自己的登录页上授权。每条交易指令仍要客户审核后才会变成订单。"
+link = "https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php"
 
 [[milestone]]
 date = "2026-10-12"
@@ -126,3 +126,11 @@ title_zh = "Alpaca 在 ChatGPT 里开放模拟交易"
 why = "A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders."
 why_zh = "券商在通用聊天应用里开放模拟下单和只读的实盘账户。下单权限按模式分开，实盘插件不能提交、修改或撤销订单。"
 link = "https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/"
+
+[[milestone]]
+date = "2026-10-21"
+title = "Interactive Brokers lets agents trade without per-order approval"
+title_zh = "盈透证券允许智能体不经逐笔确认直接下单"
+why = "A global broker let connected AI submit orders without approval for each trade, inside a separately funded AI Partition, following the client's instructions and within the broker's funding, account and eligibility limits. Approval moved from each order to limits set in advance."
+why_zh = "全球性券商允许接入的 AI 不经逐笔确认直接下单，范围限在单独注资的 AI 分区里，按客户事先给的指令执行，并受券商的资金、账户和资格限制约束。审批从每一笔订单前移到事先设定的额度。"
+link = "https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php"

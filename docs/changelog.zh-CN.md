@@ -5,6 +5,7 @@
 
 每个合并的 pull request 一行，最新的在最上面。
 
+- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15)：新增 Robinhood 和盈透证券自己写的智能体交易页面（接入方式、逐笔确认，以及盈透有额度上限的自主交易模式）；把引用行业媒体的盈透文章和时间线来源换成盈透 2026-07-28 的官方公告；时间线新增盈透 2026-10-21 推出的自主交易。
 - **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精简首页开头：一句话说明这份清单，一行数字，更新日期移到“最近更新”里；修好了显示成原始 Markdown 的加粗和链接。
 - **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成写明收录范围和最近检查日期的“时间线”，并新增一条时间线条目。
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写中文页面，英文没有改动。
