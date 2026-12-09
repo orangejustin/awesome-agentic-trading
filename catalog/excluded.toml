@@ -113,3 +113,13 @@ note = "Checked 2026-12-08 at 1747cc1: reinforcement-learning trading platform (
 repo = "Xtra-Computing/CryptoTrade"
 reason = "stale"
 note = "Checked 2026-12-08 at 210da73: code for an LLM crypto trading agent paper, no commits since 2024-11-30; also CC BY-NC-SA 4.0, a noncommercial license."
+
+[[excluded]]
+repo = "erikmaday/unusual-whales-mcp"
+reason = "duplicate"
+note = "Checked 2026-12-09 at a27ee14: community MCP server for the Unusual Whales API (MIT). The same data job is covered by the listed official Unusual Whales MCP, which names this repository as its inspiration."
+
+[[excluded]]
+repo = "Nasdaq/data-link-python"
+reason = "stale"
+note = "Checked 2026-12-09 at 431094f: Python client for the Nasdaq Data Link API (MIT) with no agent interface and no commits since 2022-08-29."

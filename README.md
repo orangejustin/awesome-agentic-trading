@@ -24,7 +24,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->92 repositories (78 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
 
 <p align="center">
   <b><a href="#start-here">Start here</a></b> &nbsp;·&nbsp;
@@ -87,7 +87,7 @@ Data, Agent and Execution form the pipeline (see, think, act). The Harness wraps
 <!-- gen:stack -->
 | Layer | The question it answers | Repos | Papers | Articles |
 |---|---|---|---|---|
-| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 17 | 6 | 7 |
+| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 22 | 6 | 7 |
 | [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 8 | 22 | 3 |
 | [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 18 | 3 | 13 |
 | [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 24 | 30 | 16 |
@@ -112,20 +112,36 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > What did the agent know, and when did it know it?
 
-**17 repos · 6 papers · 7 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
+**22 repos · 6 papers · 7 articles** · [Layer page: evidence links, check dates, every paper →](layers/data.md)
 
 #### Market and fundamental data
 
 - [OpenBB](https://github.com/openbq-org/OpenBB) — Open data-integration platform serving market and economic data to Python and agents. ⚠️ Data access only; point-in-time correctness is up to you.
+- [dbn-go (Databento MCP servers)](https://github.com/NimbleMarkets/dbn-go) — Go tools for Databento with two MCP servers: metadata and cost lookups, and market data cached for SQL. ⚠️ Databento bills per byte fetched (default caps $1 a query, $10 a session); Go binaries; unofficial.
 - [AKShare](https://github.com/akfamily/akshare) 🧰 — Public Chinese and global market, macro and news data into pandas, with an llms.txt for LLMs. ⚠️ Scraped endpoints break when sites change; current data, not point-in-time; MCP and HTTP access come from the separate AKTools project.
 
-#### Filings, news and text
+#### News and web text
 
-- [edgartools](https://github.com/dgunning/edgartools) — SEC EDGAR filings as typed Python objects and DataFrames, with an MCP server for agents. ⚠️ US SEC filers only; requests need a contact identity and respect SEC rate limits.
-- [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) [💤](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3) 🔒 `CC-BY-NC-4.0` — Time-aligned financial news and prices for 4,775 S&P 500 companies, 1999-2023. ⚠️ Data ends in 2023; license file (CC BY-NC) conflicts with a README note; no longer maintained.
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) 🧰 — CLI that gives a coding agent read access to X, Reddit, Xiaohongshu, Xueqiu, video subtitles and more. ⚠️ Reuses browser login cookies (use a secondary account); platform-terms risk; health check is not proof of correct data.
 - [OpenCLI](https://github.com/jackwener/OpenCLI) 🧰 — Browser-automation CLI that turns websites into JSON commands for agents, through your logged-in Chrome. ⚠️ Runs with your logged-in account's privileges; adapters break when sites change; whitelist read-only commands.
 - [Trafilatura](https://github.com/adbar/trafilatura) 🧰 — Extracts the main text and metadata (title, author, date) from news and filing pages. ⚠️ Extraction only: no login or JavaScript rendering; site terms still apply.
+
+#### Filings, insider and congress trades
+
+- [edgartools](https://github.com/dgunning/edgartools) — SEC EDGAR filings as typed Python objects and DataFrames, with an MCP server for agents. ⚠️ US SEC filers only; requests need a contact identity and respect SEC rate limits.
+- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server) — Community MCP server for Financial Modeling Prep: 267 tools, including insider, Senate and House trades. ⚠️ FMP's free tier is end of day only, with no congressional trades; the hosted instance takes your key in the URL.
+
+#### Options flow and positioning
+
+- [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp) — Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades. ⚠️ Paid API plans only (from $99 a month, no free tier); no streaming through MCP; premium tools off by default.
+
+#### Macro and rates
+
+- [fred-mcp-server](https://github.com/stefanoamorelli/fred-mcp-server) 🟡 — MCP server for the 800,000+ FRED economic series, with ALFRED vintage options. ⚠️ Returns revised values unless vintages are requested; AGPL-3.0; needs a free FRED key.
+
+#### Crypto and on-chain
+
+- [CoinGecko MCP Server](https://github.com/coingecko/coingecko-typescript) — CoinGecko's official MCP server: crypto prices, markets and on-chain DEX data through SDK code the agent writes. ⚠️ Needs a Demo or Pro key; agent-written code runs in a local Deno sandbox; not point-in-time.
 
 #### Data servers for agents (MCP)
 
@@ -137,6 +153,10 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp) — Alpha Vantage's official MCP server: its market, fundamental, macro and indicator APIs as agent tools. ⚠️ API key required; free keys are tightly rate limited and some functions are premium; not point-in-time.
 - [MaverickMCP](https://github.com/wshobson/maverick-mcp) — Local stock-analysis MCP server: quotes, indicators, screens, portfolio journal, optional backtests. ⚠️ yfinance data, possibly delayed or wrong; no orders.
 - [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp) — MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts. ⚠️ Drives the desktop app through undocumented APIs (ToS risk); no read-only mode; the original repository is gone.
+
+#### Datasets
+
+- [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) [💤](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3) 🔒 `CC-BY-NC-4.0` — Time-aligned financial news and prices for 4,775 S&P 500 companies, 1999-2023. ⚠️ Data ends in 2023; license file (CC BY-NC) conflicts with a README note; no longer maintained.
 
 #### Data validation and evidence records
 

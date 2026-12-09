@@ -99,3 +99,10 @@ date = "2026-12-09"
 pr = 17
 summary = "Restyled the README in a soft, light palette: a new logo, a short hero with the pitch and one row of badges, and lighter stack and evidence-ladder diagrams. The Chinese pages now carry the English section anchors, so #english-slug links work on all three."
 summary_zh = "README 换成浅色柔和的配色：新标志，开头改成标语、简介和一行徽章，五层图和证据阶梯也调浅了。中文页补上英文章节锚点，#english-slug 链接在三个版本中都能用。"
+
+[[change]]
+date = "2026-12-09"
+pr = 18
+repos = 5
+summary = "Split the Data layer into topics (news, filings and congress trades, options flow, macro, crypto, datasets), added the Unusual Whales, CoinGecko, FRED, Financial Modeling Prep and Databento (dbn-go) data servers, and recorded 2 declined candidates."
+summary_zh = "把数据层按主题拆开（新闻、监管披露与国会议员交易、期权资金流、宏观、加密货币、数据集），新增 Unusual Whales、CoinGecko、FRED、Financial Modeling Prep 和 Databento（dbn-go）五个数据服务，另记下 2 个未收录的候选。"

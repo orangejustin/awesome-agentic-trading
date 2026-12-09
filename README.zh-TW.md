@@ -25,7 +25,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="授權條款：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->92 個倉庫（78 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
 
 <p align="center">
   <b><a href="#從這裡開始">從這裡開始</a></b> &nbsp;·&nbsp;
@@ -94,7 +94,7 @@
 <!-- gen:stack -->
 | 層 | 回答的問題 | 倉庫 | 論文 | 文章 |
 |---|---|---|---|---|
-| [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 17 | 6 | 7 |
+| [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 22 | 6 | 7 |
 | [2. Agent 層](layers/agent.md) | 看到訊號之後，它得出什麼結論，理由是什麼？ | 8 | 22 | 3 |
 | [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 18 | 3 | 13 |
 | [4. Harness 層](layers/harness.md) | 結果是真的嗎？一旦失效，我們能及時發現嗎？ | 24 | 30 | 16 |
@@ -125,24 +125,48 @@
 
 > 智慧體知道什麼？什麼時候知道的？
 
-**17 個倉庫 · 6 篇論文 · 7 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/data.md)
+**22 個倉庫 · 6 篇論文 · 7 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/data.md)
 
 <a name="market-and-fundamental-data"></a>
 
 #### 行情與基本面資料
 
 - [OpenBB](https://github.com/openbq-org/OpenBB)：面向 Python 與 AI 智慧體的開放金融資料整合平臺。⚠️ 只管取數，時點正確性需自己保證。
+- [dbn-go (Databento MCP servers)](https://github.com/NimbleMarkets/dbn-go)：Databento 的 Go 工具集，帶兩個 MCP 服務：一個查後設資料和費用，一個把行情資料快取到本地供 SQL 查詢。⚠️ Databento 按取數字節計費（預設單次查詢 1 美元、單個會話 10 美元封頂）；Go 二進位程式；非官方專案。
 - [AKShare](https://github.com/akfamily/akshare) 🧰：把中國及全球公開行情、宏觀與新聞資料取成 pandas，附面向 LLM 的 llms.txt。⚠️ 抓取型介面會隨網站改版失效；給的是當前資料，不是時點資料；MCP 和 HTTP 介面由獨立的 AKTools 專案提供。
 
-<a name="filings-news-and-text"></a>
+<a name="news-and-web-text"></a>
 
-#### 財報、新聞與文字
+#### 新聞與網頁文字
 
-- [edgartools](https://github.com/dgunning/edgartools)：把 SEC EDGAR 公告轉成 Python 物件與 DataFrame，並提供面向智慧體的 MCP 服務。⚠️ 僅覆蓋美國 SEC 申報主體；請求須帶聯絡身份並遵守 SEC 限速。
-- [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) [💤](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3) 🔒 `CC-BY-NC-4.0`：4,775 家標普 500 公司在 1999–2023 年間按時間對齊的新聞與價格資料。⚠️ 資料止於 2023 年；授權條款檔案（CC BY-NC）與 README 說明衝突；已停止維護。
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) 🧰：讓程式設計智慧體讀取 X、Reddit、小紅書、雪球、影片字幕等平臺的命令列工具。⚠️ 複用瀏覽器登入 Cookie（建議用備用帳號）；有平臺條款風險；健康檢查透過不等於取數正確。
 - [OpenCLI](https://github.com/jackwener/OpenCLI) 🧰：把網站變成 JSON 命令的瀏覽器自動化命令列，透過已登入的 Chrome 為智慧體取數。⚠️ 以已登入帳戶的權限執行；網站改版會導致介面卡失效；應只放行唯讀命令。
 - [Trafilatura](https://github.com/adbar/trafilatura) 🧰：從新聞、公告網頁中抽取正文與後設資料（標題、作者、日期）。⚠️ 只負責抽取，不支援登入與 JavaScript 渲染；仍需遵守網站條款。
+
+<a name="filings-insider-and-congress-trades"></a>
+
+#### 監管披露、內部人與國會議員交易
+
+- [edgartools](https://github.com/dgunning/edgartools)：把 SEC EDGAR 公告轉成 Python 物件與 DataFrame，並提供面向智慧體的 MCP 服務。⚠️ 僅覆蓋美國 SEC 申報主體；請求須帶聯絡身份並遵守 SEC 限速。
+- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server)：Financial Modeling Prep 的社群版 MCP 服務：267 個工具，含內部人交易和參眾兩院議員交易。⚠️ FMP 免費檔只有日終資料，也沒有國會議員交易；託管實例要把金鑰放進 URL。
+
+<a name="options-flow-and-positioning"></a>
+
+#### 期權資金流與持倉
+
+- [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp)：Unusual Whales 官方 MCP 服務：期權資金流、暗池成交、希臘值敞口、國會議員和內部人交易。⚠️ 只有付費 API 套餐（每月 99 美元起，沒有免費檔）；MCP 不提供推送流；高階工具預設關閉。
+
+<a name="macro-and-rates"></a>
+
+#### 宏觀與利率
+
+- [fred-mcp-server](https://github.com/stefanoamorelli/fred-mcp-server) 🟡：FRED 的 MCP 服務：80 多萬條經濟資料序列，可按 ALFRED 歷史版本取數。⚠️ 不指定歷史版本就返回修訂後的數值；AGPL-3.0 授權；需要免費的 FRED 金鑰。
+
+<a name="crypto-and-on-chain"></a>
+
+#### 加密貨幣與鏈上資料
+
+- [CoinGecko MCP Server](https://github.com/coingecko/coingecko-typescript)：CoinGecko 官方 MCP 服務：加密貨幣價格、市場和鏈上 DEX 資料，由智慧體編寫 SDK 程式碼來取數。⚠️ 需要 Demo 或 Pro 金鑰；智慧體寫的程式碼在本地 Deno 沙箱裡執行；不保證時點資料。
 
 <a name="data-servers-for-agents-mcp"></a>
 
@@ -156,6 +180,12 @@
 - [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp)：Alpha Vantage 官方 MCP 服務：把行情、基本面、宏觀和技術指標介面變成智慧體工具。⚠️ 需要 API 金鑰；免費金鑰限速嚴格，部分功能需付費；不保證時點資料。
 - [MaverickMCP](https://github.com/wshobson/maverick-mcp)：本地股票分析 MCP 伺服器：行情、指標、選股、組合記錄，可選回測。⚠️ 資料來自 yfinance，可能延遲或出錯；不能下單。
 - [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp)：讓智慧體讀取並操作本地 TradingView 桌面版的 MCP 服務：圖表、指標、Pine 指令碼、告警。⚠️ 經未公開介面操控桌面應用（有條款風險）；沒有唯讀模式；原倉庫已不可訪問。
+
+<a name="datasets"></a>
+
+#### 資料集
+
+- [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) [💤](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3) 🔒 `CC-BY-NC-4.0`：4,775 家標普 500 公司在 1999–2023 年間按時間對齊的新聞與價格資料。⚠️ 資料止於 2023 年；授權條款檔案（CC BY-NC）與 README 說明衝突；已停止維護。
 
 <a name="data-validation-and-evidence-records"></a>
 

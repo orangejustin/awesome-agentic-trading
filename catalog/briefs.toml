@@ -720,3 +720,43 @@ limit = "Real orders only when self-hosted with your own Kite Connect keys; the 
 tagline_zh = "Zerodha 官方 Kite MCP 服务器：持仓、行情、下单和 GTT 单，面向印度市场"
 audience_zh = "想把 LLM 智能体接到 Kite 账户的 Zerodha 用户"
 limit_zh = "自建部署才会实盘下单，需自备 Kite Connect 密钥；官方托管服务不含下单工具"
+
+[unusual-whales-mcp]
+tagline = "Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades"
+audience = "Builders who want options flow and positioning data in an agent and already pay for the API"
+limit = "Paid API plans only (from $99 a month, no free tier); no streaming through MCP; premium tools off by default"
+tagline_zh = "Unusual Whales 官方 MCP 服务：期权资金流、暗池成交、希腊值敞口、国会议员和内部人交易"
+audience_zh = "想让智能体读取期权资金流和持仓数据、并且已经为 API 付费的开发者"
+limit_zh = "只有付费 API 套餐（每月 99 美元起，没有免费档）；MCP 不提供推送流；高级工具默认关闭"
+
+[coingecko-mcp]
+tagline = "CoinGecko's official MCP server: crypto prices, markets and on-chain DEX data through SDK code the agent writes"
+audience = "Builders adding crypto market and DEX pool data to an agent"
+limit = "Needs a Demo or Pro key; agent-written code runs in a local Deno sandbox; not point-in-time"
+tagline_zh = "CoinGecko 官方 MCP 服务：加密货币价格、市场和链上 DEX 数据，由智能体编写 SDK 代码来取数"
+audience_zh = "要给智能体接入加密市场和 DEX 流动性池数据的开发者"
+limit_zh = "需要 Demo 或 Pro 密钥；智能体写的代码在本地 Deno 沙箱里运行；不保证时点数据"
+
+[fred-mcp-server]
+tagline = "MCP server for the 800,000+ FRED economic series, with ALFRED vintage options"
+audience = "Builders giving an agent macro and rates series"
+limit = "Returns revised values unless vintages are requested; AGPL-3.0; needs a free FRED key"
+tagline_zh = "FRED 的 MCP 服务：80 多万条经济数据序列，可按 ALFRED 历史版本取数"
+audience_zh = "要给智能体提供宏观和利率序列的开发者"
+limit_zh = "不指定历史版本就返回修订后的数值；AGPL-3.0 许可；需要免费的 FRED 密钥"
+
+[fmp-mcp-server]
+tagline = "Community MCP server for Financial Modeling Prep: 267 tools, including insider, Senate and House trades"
+audience = "Builders who want filings, insider and congressional trades plus fundamentals from one keyed source"
+limit = "FMP's free tier is end of day only, with no congressional trades; the hosted instance takes your key in the URL"
+tagline_zh = "Financial Modeling Prep 的社区版 MCP 服务：267 个工具，含内部人交易和参众两院议员交易"
+audience_zh = "想从一个带密钥的数据源同时拿到监管披露、内部人和国会议员交易以及基本面的开发者"
+limit_zh = "FMP 免费档只有日终数据，也没有国会议员交易；托管实例要把密钥放进 URL"
+
+[dbn-go]
+tagline = "Go tools for Databento with two MCP servers: metadata and cost lookups, and market data cached for SQL"
+audience = "Databento customers who want an agent to pull and query tick, quote or bar data"
+limit = "Databento bills per byte fetched (default caps $1 a query, $10 a session); Go binaries; unofficial"
+tagline_zh = "Databento 的 Go 工具集，带两个 MCP 服务：一个查元数据和费用，一个把行情数据缓存到本地供 SQL 查询"
+audience_zh = "用 Databento 付费数据、想让智能体拉取并查询逐笔、报价或 K 线数据的开发者"
+limit_zh = "Databento 按取数字节计费（默认单次查询 1 美元、单个会话 10 美元封顶）；Go 二进制程序；非官方项目"

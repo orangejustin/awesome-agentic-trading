@@ -15,7 +15,7 @@ tagline = "what the agent sees"
 tagline_zh = "智能体看到什么"
 question = "What did the agent know, and when did it know it?"
 question_zh = "智能体知道什么？什么时候知道的？"
-scope = "Market, fundamental, filing and news data; connectors that hand data to an agent (MCP servers); datasets; and the step that turns text into signals."
+scope = "Market, fundamental, filing, news, options-flow, macro and crypto data; connectors that hand data to an agent (MCP servers); datasets; and the step that turns text into signals."
 failures = ["restated fundamentals overwriting the originals", "news timestamps that are crawl times, not publication times", "survivorship in the universe", "adjusted prices that embed later splits", "prompt injection through news text"]
 gaps = "Almost no agent framework ships a point-in-time store. The MCP data servers listed here serve current data; none was checked for point-in-time guarantees, so none should feed a backtest unaudited."
 
@@ -25,14 +25,39 @@ gaps = "Almost no agent framework ships a point-in-time store. The MCP data serv
   title_zh = "行情与基本面数据"
 
   [[layer.category]]
-  id = "data-text"
-  title = "Filings, news and text"
-  title_zh = "财报、新闻与文本"
+  id = "data-news"
+  title = "News and web text"
+  title_zh = "新闻与网页文本"
+
+  [[layer.category]]
+  id = "data-filings"
+  title = "Filings, insider and congress trades"
+  title_zh = "监管披露、内部人与国会议员交易"
+
+  [[layer.category]]
+  id = "data-options"
+  title = "Options flow and positioning"
+  title_zh = "期权资金流与持仓"
+
+  [[layer.category]]
+  id = "data-macro"
+  title = "Macro and rates"
+  title_zh = "宏观与利率"
+
+  [[layer.category]]
+  id = "data-crypto"
+  title = "Crypto and on-chain"
+  title_zh = "加密货币与链上数据"
 
   [[layer.category]]
   id = "data-mcp"
   title = "Data servers for agents (MCP)"
   title_zh = "面向智能体的数据服务（MCP）"
+
+  [[layer.category]]
+  id = "data-datasets"
+  title = "Datasets"
+  title_zh = "数据集"
 
   [[layer.category]]
   id = "data-signals"

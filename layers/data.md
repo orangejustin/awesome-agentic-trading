@@ -5,13 +5,13 @@
 
 > **What did the agent know, and when did it know it?**
 
-**Scope.** Market, fundamental, filing and news data; connectors that hand data to an agent (MCP servers); datasets; and the step that turns text into signals.
+**Scope.** Market, fundamental, filing, news, options-flow, macro and crypto data; connectors that hand data to an agent (MCP servers); datasets; and the step that turns text into signals.
 
 **Where it usually breaks:** restated fundamentals overwriting the originals; news timestamps that are crawl times, not publication times; survivorship in the universe; adjusted prices that embed later splits; prompt injection through news text.
 
 **Open gap.** Almost no agent framework ships a point-in-time store. The MCP data servers listed here serve current data; none was checked for point-in-time guarantees, so none should feed a backtest unaudited.
 
-17 repos · 6 papers · 7 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
+22 repos · 6 papers · 7 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
 
 ## Contents
 
@@ -29,17 +29,41 @@
 | Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
 |---|---|---|---|---|---|---|---|
 | [OpenBB](https://github.com/openbq-org/OpenBB) | Open data-integration platform serving market and economic data to Python and agents | Developers building apps or AI agents needing market data | 🟢 active, last commit 2026-11-29 | [`Apache-2.0`](https://github.com/openbq-org/OpenBB/blob/97d575ea360144bafb71e986040f27f9df5d6cef/LICENSE) | none | [2026-12-06 @ `97d575e`](https://github.com/openbq-org/OpenBB/tree/97d575ea360144bafb71e986040f27f9df5d6cef) | Data access only; point-in-time correctness is up to you |
+| [dbn-go (Databento MCP servers)](https://github.com/NimbleMarkets/dbn-go) | Go tools for Databento with two MCP servers: metadata and cost lookups, and market data cached for SQL | Databento customers who want an agent to pull and query tick, quote or bar data | 🟢 active, last commit 2026-11-30 | [`Apache-2.0`](https://github.com/NimbleMarkets/dbn-go/blob/c13c45e2c46ed1576079fd78f0662495aa227cfe/LICENSE.txt) | none | [2026-12-09 @ `c13c45e`](https://github.com/NimbleMarkets/dbn-go/tree/c13c45e2c46ed1576079fd78f0662495aa227cfe) | Databento bills per byte fetched (default caps $1 a query, $10 a session); Go binaries; unofficial |
 | [AKShare](https://github.com/akfamily/akshare) 🧰 | Public Chinese and global market, macro and news data into pandas, with an llms.txt for LLMs | Builders of A-share and Hong Kong agent projects who need free data | 🟢 active, last commit 2026-12-04 | [`MIT`](https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/LICENSE) | none | [2026-12-06 @ `0aa4d48`](https://github.com/akfamily/akshare/tree/0aa4d480560b67493da1af3ef40055c1d0590beb) | Scraped endpoints break when sites change; current data, not point-in-time; MCP and HTTP access come from the separate AKTools project |
 
-### Filings, news and text
+### News and web text
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [Agent-Reach](https://github.com/Panniantong/Agent-Reach) 🧰 | CLI that gives a coding agent read access to X, Reddit, Xiaohongshu, Xueqiu, video subtitles and more | Researchers adding social and Chinese-platform sentiment to an agent's inputs | 🟢 active, last commit 2026-11-24 | [`MIT`](https://github.com/Panniantong/Agent-Reach/blob/8d9ecc1f5521fe7d223cde782aaa4005695e2671/LICENSE) | none | [2026-12-06 @ `8d9ecc1`](https://github.com/Panniantong/Agent-Reach/tree/8d9ecc1f5521fe7d223cde782aaa4005695e2671) | Reuses browser login cookies (use a secondary account); platform-terms risk; health check is not proof of correct data |
+| [OpenCLI](https://github.com/jackwener/OpenCLI) 🧰 | Browser-automation CLI that turns websites into JSON commands for agents, through your logged-in Chrome | Developers pulling data from sites without APIs into an agent workflow | 🟢 active, last commit 2026-12-04 | [`Apache-2.0`](https://github.com/jackwener/OpenCLI/blob/0c4f3daa5c86a0ebb2b15ba16e69694c021ce61c/LICENSE) | none | [2026-12-06 @ `0c4f3da`](https://github.com/jackwener/OpenCLI/tree/0c4f3daa5c86a0ebb2b15ba16e69694c021ce61c) | Runs with your logged-in account's privileges; adapters break when sites change; whitelist read-only commands |
+| [Trafilatura](https://github.com/adbar/trafilatura) 🧰 | Extracts the main text and metadata (title, author, date) from news and filing pages | Developers cleaning web pages into text before an agent's research step | 🟢 active, last commit 2026-12-05 | [`Apache-2.0`](https://github.com/adbar/trafilatura/blob/15c105aab3c098f42f210e4c6cd4eedcd4a88c8d/LICENSE) | none | [2026-12-06 @ `15c105a`](https://github.com/adbar/trafilatura/tree/15c105aab3c098f42f210e4c6cd4eedcd4a88c8d) | Extraction only: no login or JavaScript rendering; site terms still apply |
+
+### Filings, insider and congress trades
 
 | Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
 |---|---|---|---|---|---|---|---|
 | [edgartools](https://github.com/dgunning/edgartools) | SEC EDGAR filings as typed Python objects and DataFrames, with an MCP server for agents | Builders who need primary-source US filings and financials in an agent's research step | 🟢 active, last commit 2026-12-02 | [`MIT`](https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/LICENSE.txt) | none | [2026-12-06 @ `2572135`](https://github.com/dgunning/edgartools/tree/257213538fa3200b739a8fdc9a3e3c00f9d753dd) | US SEC filers only; requests need a contact identity and respect SEC rate limits |
-| [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) | Time-aligned financial news and prices for 4,775 S&P 500 companies, 1999-2023 | Researchers testing text-plus-price models on a fixed historical corpus | 💤 unmaintained ([source](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3)); ⚪ dormant, last commit 2025-07-24 | 🔒 [`CC-BY-NC-4.0`](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/LICENSE) (restricted) | none | [2026-10-26 @ `4054842`](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/tree/4054842ec476953b30ee874d4b7e8eea786a21fa) | Data ends in 2023; license file (CC BY-NC) conflicts with a README note; no longer maintained |
-| [Agent-Reach](https://github.com/Panniantong/Agent-Reach) 🧰 | CLI that gives a coding agent read access to X, Reddit, Xiaohongshu, Xueqiu, video subtitles and more | Researchers adding social and Chinese-platform sentiment to an agent's inputs | 🟢 active, last commit 2026-11-24 | [`MIT`](https://github.com/Panniantong/Agent-Reach/blob/8d9ecc1f5521fe7d223cde782aaa4005695e2671/LICENSE) | none | [2026-12-06 @ `8d9ecc1`](https://github.com/Panniantong/Agent-Reach/tree/8d9ecc1f5521fe7d223cde782aaa4005695e2671) | Reuses browser login cookies (use a secondary account); platform-terms risk; health check is not proof of correct data |
-| [OpenCLI](https://github.com/jackwener/OpenCLI) 🧰 | Browser-automation CLI that turns websites into JSON commands for agents, through your logged-in Chrome | Developers pulling data from sites without APIs into an agent workflow | 🟢 active, last commit 2026-12-04 | [`Apache-2.0`](https://github.com/jackwener/OpenCLI/blob/0c4f3daa5c86a0ebb2b15ba16e69694c021ce61c/LICENSE) | none | [2026-12-06 @ `0c4f3da`](https://github.com/jackwener/OpenCLI/tree/0c4f3daa5c86a0ebb2b15ba16e69694c021ce61c) | Runs with your logged-in account's privileges; adapters break when sites change; whitelist read-only commands |
-| [Trafilatura](https://github.com/adbar/trafilatura) 🧰 | Extracts the main text and metadata (title, author, date) from news and filing pages | Developers cleaning web pages into text before an agent's research step | 🟢 active, last commit 2026-12-05 | [`Apache-2.0`](https://github.com/adbar/trafilatura/blob/15c105aab3c098f42f210e4c6cd4eedcd4a88c8d/LICENSE) | none | [2026-12-06 @ `15c105a`](https://github.com/adbar/trafilatura/tree/15c105aab3c098f42f210e4c6cd4eedcd4a88c8d) | Extraction only: no login or JavaScript rendering; site terms still apply |
+| [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server) | Community MCP server for Financial Modeling Prep: 267 tools, including insider, Senate and House trades | Builders who want filings, insider and congressional trades plus fundamentals from one keyed source | 🟢 active, last commit 2026-12-07 | [`Apache-2.0`](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/5342a9ccb6dac76f0138da31ebd18f295fe6051e/LICENSE) | none | [2026-12-09 @ `5342a9c`](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/tree/5342a9ccb6dac76f0138da31ebd18f295fe6051e) | FMP's free tier is end of day only, with no congressional trades; the hosted instance takes your key in the URL |
+
+### Options flow and positioning
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp) | Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades | Builders who want options flow and positioning data in an agent and already pay for the API | 🟢 active, last commit 2026-12-04 | [`MIT`](https://github.com/unusual-whales/unusual-whales-official-mcp/blob/ce2eb24467a64f3215382672b9161e0c699871a1/LICENSE) | none | [2026-12-09 @ `ce2eb24`](https://github.com/unusual-whales/unusual-whales-official-mcp/tree/ce2eb24467a64f3215382672b9161e0c699871a1) | Paid API plans only (from $99 a month, no free tier); no streaming through MCP; premium tools off by default |
+
+### Macro and rates
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [fred-mcp-server](https://github.com/stefanoamorelli/fred-mcp-server) | MCP server for the 800,000+ FRED economic series, with ALFRED vintage options | Builders giving an agent macro and rates series | 🟡 slowing, last commit 2026-08-22 | [`AGPL-3.0`](https://github.com/stefanoamorelli/fred-mcp-server/blob/cb1db30d6080df1ce24e6e6b193a67ea92a39fc2/LICENSE) | none | [2026-12-09 @ `cb1db30`](https://github.com/stefanoamorelli/fred-mcp-server/tree/cb1db30d6080df1ce24e6e6b193a67ea92a39fc2) | Returns revised values unless vintages are requested; AGPL-3.0; needs a free FRED key |
+
+### Crypto and on-chain
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [CoinGecko MCP Server](https://github.com/coingecko/coingecko-typescript) | CoinGecko's official MCP server: crypto prices, markets and on-chain DEX data through SDK code the agent writes | Builders adding crypto market and DEX pool data to an agent | 🟢 active, last commit 2026-12-07 | [`Apache-2.0`](https://github.com/coingecko/coingecko-typescript/blob/8a4f701f4caddcbbbe909f2206287a915cef64c6/LICENSE) | none | [2026-12-09 @ `8a4f701`](https://github.com/coingecko/coingecko-typescript/tree/8a4f701f4caddcbbbe909f2206287a915cef64c6) | Needs a Demo or Pro key; agent-written code runs in a local Deno sandbox; not point-in-time |
 
 ### Data servers for agents (MCP)
 
@@ -53,6 +77,12 @@
 | [Alpha Vantage MCP Server](https://github.com/alphavantage/alpha_vantage_mcp) | Alpha Vantage's official MCP server: its market, fundamental, macro and indicator APIs as agent tools | Builders who want one keyed vendor feed for prices, fundamentals and macro series in an MCP client | 🟢 active, last commit 2026-10-03 | [`MIT`](https://github.com/alphavantage/alpha_vantage_mcp/blob/3ed9b05db06d16476d326a12441d68ad071b261a/LICENSE) | none | [2026-11-22 @ `3ed9b05`](https://github.com/alphavantage/alpha_vantage_mcp/tree/3ed9b05db06d16476d326a12441d68ad071b261a) | API key required; free keys are tightly rate limited and some functions are premium; not point-in-time |
 | [MaverickMCP](https://github.com/wshobson/maverick-mcp) | Local stock-analysis MCP server: quotes, indicators, screens, portfolio journal, optional backtests | Individual developers who want stock analysis tools in an MCP client; core tools need no API key | 🟢 active, last commit 2026-11-06 | [`MIT`](https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/LICENSE) | none | [2026-12-08 @ `3c97ada`](https://github.com/wshobson/maverick-mcp/tree/3c97ada5dc53a935a30f01f01a554d9f378049dd) | yfinance data, possibly delayed or wrong; no orders |
 | [TradingView MCP (Desktop), iliaal fork](https://github.com/iliaal/tradingview-mcp) | MCP server that lets an agent read and drive your local TradingView Desktop: charts, indicators, Pine Script, alerts | Traders who want an agent to inspect their own charts and iterate on Pine strategies | 🟢 active, last commit 2026-11-22 | [`MIT`](https://github.com/iliaal/tradingview-mcp/blob/d3b3575ed966413c409cc6d4232a5f36a7599fb8/LICENSE) | none | [2026-12-06 @ `d3b3575`](https://github.com/iliaal/tradingview-mcp/tree/d3b3575ed966413c409cc6d4232a5f36a7599fb8) | Drives the desktop app through undocumented APIs (ToS risk); no read-only mode; the original repository is gone |
+
+### Datasets
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) | Time-aligned financial news and prices for 4,775 S&P 500 companies, 1999-2023 | Researchers testing text-plus-price models on a fixed historical corpus | 💤 unmaintained ([source](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3)); ⚪ dormant, last commit 2025-07-24 | 🔒 [`CC-BY-NC-4.0`](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/LICENSE) (restricted) | none | [2026-10-26 @ `4054842`](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/tree/4054842ec476953b30ee874d4b7e8eea786a21fa) | Data ends in 2023; license file (CC BY-NC) conflicts with a README note; no longer maintained |
 
 ### Data validation and evidence records
 
@@ -89,7 +119,7 @@ Listed in their primary layer; they also ship working code for this one.
 
 ## Papers
 
-### Filings, news and text
+### Datasets
 
 | Paper | Authors, year | Read | Takeaway |
 |---|---|---|---|

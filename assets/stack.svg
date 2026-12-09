@@ -27,7 +27,7 @@
 <text x="76" y="330" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· Market, filing and news data</text>
 <text x="76" y="350" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· MCP data servers, datasets</text>
 <text x="76" y="370" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· Text into signals</text>
-<text x="76" y="406" font-size="12" font-weight="600" fill="#4E8A8C" text-anchor="start" >17 repos · 6 papers</text>
+<text x="76" y="406" font-size="12" font-weight="600" fill="#4E8A8C" text-anchor="start" >22 repos · 6 papers</text>
 <rect x="348" y="252" width="264" height="168" rx="12" fill="#FFFFFF" stroke="#6B6FA8" stroke-width="1.5"/>
 <rect x="348" y="252" width="264" height="168" rx="12" fill="#E6E6EA"/>
 <circle cx="370" cy="276" r="12" fill="#6B6FA8"/>
