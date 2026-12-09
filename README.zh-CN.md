@@ -31,7 +31,6 @@
 ## 目录
 
 - [从这里开始](#从这里开始)
-- [最近更新](#最近更新)
 - [五层结构](#五层结构)
 - [证据说明了什么](#证据说明了什么)
 - [项目目录](#项目目录)：[数据层](#1-数据层智能体看到什么) · [Agent 层](#2-agent-层智能体如何思考) · [执行层](#3-执行层智能体如何下单) · [Harness 层](#4-harness-层如何运行测试并信任它) · [应用层](#5-应用层用它做出什么)
@@ -58,20 +57,6 @@
 | 评测或压力测试交易智能体 | [DeepFund](https://github.com/HKUSTDial/DeepFund)、[Live Trade Bench](https://github.com/ulab-uiuc/live-trade-bench)、[TradeTrap](https://github.com/Yanlewen/TradeTrap) | Harness 层 |
 | 看真实的前向记录，不论好坏 | [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot)（公开了自己“未测出优势”的结论）、[LLM Trading Lab](https://github.com/LuckyOne7777/LLM-Trading-Lab) | Harness 层 |
 | 判断别人给你看的回测是否可信 | [如何读回测](docs/06-reading-a-backtest.md)（英文）与[评测工具](#实验工具) | Harness 层 |
-
-## 最近更新
-
-<!-- gen:updated -->
-**更新于 2026-12-09**，截至当日 30 天内新增 24 个仓库、17 篇论文、9 篇文章。
-<!-- /gen:updated -->
-
-<!-- gen:whatsnew -->
-- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15)：新增 Robinhood 和盈透证券关于智能体交易的官方页面（接入方式、逐单审批，以及盈透有额度上限的自主交易模式）；把盈透那篇行业媒体报道和时间线来源换成盈透 2026-07-28 的官方公告；时间线新增盈透 2026-10-21 推出的自主交易。
-- **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精简首页开头：一句话说明这份清单，一行数字，更新日期移到“最近更新”里；修好了显示成原始 Markdown 的加粗和链接。
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成写明收录范围和最近检查日期的“时间线”，并新增一条时间线条目。
-<!-- /gen:whatsnew -->
-
-[全部更新记录 →](docs/changelog.zh-CN.md)
 
 ## 五层结构
 
@@ -100,7 +85,7 @@
 
 收录的全部仓库，按层排列，每个一行：先说它是什么，⚠️ 后面是最可能影响你取舍的那条限制。核验用的提交、核验日期和许可证依据，都在各自的分层页上。
 
-**图例：** ⚡ 能下真实订单 · 📝 只能模拟交易（这两个标记都链接到仓库里写明这一点的那几行）· 🟡 放缓（最近一次提交距核验日超过 90 天）· ⚪ 停更（超过一年）· 💤 作者声明不再维护 · 🧩 开源核心带专有部分 · 🔒 源码公开但使用受限 · ❓ 许可待确认 · 🧰 拿来用在这一环节的通用工具 · 🔬 我们做过深度拆解。没有标记，表示项目活跃、采用开源许可证。同一类别里，金融专用项目排前面，通用工具（🧰）排后面；两组各按我们记录的 GitHub Star 数排序。Star 只反映热度，不代表质量。
+**图例：** ⚡ 能下真实订单 · 📝 只能模拟交易（这两个标记都链接到仓库里写明这一点的那几行）· 🟡 放缓（最近一次提交距核验日超过 90 天）· ⚪ 停更（超过一年）· 💤 作者声明不再维护 · 🧩 开源核心带专有部分 · 🔒 源码公开但使用受限 · ❓ 许可待确认 · 🧰 拿来用在这一环节的通用工具 · 🏢 券商官方的托管服务，闭源（与仓库分开列出）· 🔬 我们做过深度拆解。没有标记，表示项目活跃、采用开源许可证。同一类别里，金融专用项目排前面，通用工具（🧰）排后面；两组各按我们记录的 GitHub Star 数排序。Star 只反映热度，不代表质量。
 
 <!-- gen:directory -->
 ### 1. 数据层：智能体看到什么
@@ -137,6 +122,11 @@
 
 - [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) 🧩 `MIT code; bundled ALFRED data under FRED terms`：FRED/ALFRED 时点数据库：按某一天实际发布的版本查询宏观序列。⚠️ 只有 4 个宏观序列，时间精度到日；仓库自带 ALFRED 数据，与 FRED 关于缓存的条款是否相符，还没厘清。
 - [pandera](https://github.com/unionai-oss/pandera) 🧰：数据框的模式与统计校验：缺 K 线、类型错误、价格越界时立即失败。⚠️ 只检查结构与取值，无法单独发现前视偏差、幸存者偏差或数据过期。
+
+#### 券商官方 MCP（托管、闭源）
+
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢：一个已授权账户的持仓、余额、未成交订单、交易历史、保证金和行情；可通过 Claude、ChatGPT 等平台的认证连接器接入，也可在任意 MCP 客户端里作为自定义连接器接入。⚠️ 闭源的托管服务。Autonomous Trading 只开放给通过资格测试的个人非保证金账户；关掉它不会撤销已挂出的订单。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢：该用户的全部 Robinhood 账户（含账号），以及持仓、余额、交易流水、订单历史和行情。⚠️ 闭源的托管服务。它能读全部 Robinhood 账户，却只在 Agentic 账户里交易；需要先有一个状态良好的个人主账户。
 
 #### 必读
 
@@ -209,6 +199,11 @@
 #### 从目标权重到订单
 
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) [🔬](docs/teardowns/finrl-x.md)：围绕目标权重的流水线：既能回测目标权重，也能把它们发给券商下单。⚠️ RL 仓位配置只比等权略好；不加择时，两者都跑不赢 QQQ。
+
+#### 券商官方 MCP（托管、闭源）
+
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：两种模式。Review & Approve：智能体只起草指令，每一笔订单由账户持有人自己提交。Autonomous Trading：智能体在 AI 分区里不经逐单审批直接下单，分区注资上限为净值的 10%（该上限不低于 1,000 美元、不高于 25,000 美元，按所有分区终身累计），可另设单笔金额、每小时下单数和净值下限。⚠️ 闭源的托管服务。Autonomous Trading 只开放给通过资格测试的个人非保证金账户；关掉它不会撤销已挂出的订单。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：提供股票、期权和加密资产的交易工具，但只能在单独的 Agentic 账户里、用存进该账户的钱下单。用户可以先审核再执行；智能体被告知不必询问时，可能不经确认直接下单。⚠️ 闭源的托管服务。它能读全部 Robinhood 账户，却只在 Agentic 账户里交易；需要先有一个状态良好的个人主账户。
 
 #### 必读
 

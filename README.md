@@ -31,7 +31,6 @@
 ## Contents
 
 - [Start here](#start-here)
-- [What's new](#whats-new)
 - [The stack](#the-stack)
 - [What the evidence shows](#what-the-evidence-shows)
 - [Directory](#directory): [Data](#1-data-layer-what-the-agent-sees) · [Agent](#2-agent-layer-how-it-thinks) · [Execution](#3-execution-layer-how-it-acts) · [Harness](#4-harness-layer-how-you-run-test-and-trust-it) · [Application](#5-application-layer-what-you-build-with-it)
@@ -58,20 +57,6 @@
 | Benchmark or stress-test a trading agent | [DeepFund](https://github.com/HKUSTDial/DeepFund), [Live Trade Bench](https://github.com/ulab-uiuc/live-trade-bench), [TradeTrap](https://github.com/Yanlewen/TradeTrap) | Harness |
 | See a real forward record, good or bad | [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot) (publishes its own "no measured edge" verdict), [LLM Trading Lab](https://github.com/LuckyOne7777/LLM-Trading-Lab) | Harness |
 | Judge a backtest someone shows you | [Reading a backtest](docs/06-reading-a-backtest.md) and the [evaluation kit](#lab) | Harness |
-
-## What's new
-
-<!-- gen:updated -->
-**Updated 2026-12-09**: 24 repositories, 17 papers and 9 articles added in the 30 days to that date.
-<!-- /gen:updated -->
-
-<!-- gen:whatsnew -->
-- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15): Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode). Replaced the trade-press IBKR article and timeline source with IBKR's 2026-07-28 release, and added IBKR's 2026-10-21 autonomous trading launch to the timeline.
-- **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14): Simplified the top of the home page to one line on what the list is and one line of counts, moved the update date into What's new, and fixed bold text and links that showed as raw Markdown.
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry.
-<!-- /gen:whatsnew -->
-
-[Every change →](docs/changelog.md)
 
 ## The stack
 
@@ -100,7 +85,7 @@ Data, Agent and Execution form the pipeline (see, think, act). The Harness wraps
 
 Every listed repository, by layer. One line each: what it is, then ⚠️ the limit most likely to change your decision. The commit we checked, the check date and the license evidence for each entry are on its layer page.
 
-**Legend:** ⚡ can place real orders · 📝 paper trading only (both link to the lines that show it) · 🟡 slowing · ⚪ dormant: last commit more than 90 days, or more than a year, before the check date · 💤 the authors say it is no longer maintained · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool used for this job · 🔬 our deep dive. No mark means active and openly licensed. Within a category, finance-specific projects come first and general-purpose tools (🧰) last; each group is ordered by GitHub stars where we recorded them, a popularity signal, not a quality score.
+**Legend:** ⚡ can place real orders · 📝 paper trading only (both link to the lines that show it) · 🟡 slowing · ⚪ dormant: last commit more than 90 days, or more than a year, before the check date · 💤 the authors say it is no longer maintained · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool used for this job · 🏢 official broker service, hosted and closed source (listed apart from repositories) · 🔬 our deep dive. No mark means active and openly licensed. Within a category, finance-specific projects come first and general-purpose tools (🧰) last; each group is ordered by GitHub stars where we recorded them, a popularity signal, not a quality score.
 
 <!-- gen:directory -->
 ### 1. Data layer: what the agent sees
@@ -137,6 +122,11 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 - [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) 🧩 `MIT code; bundled ALFRED data under FRED terms` — Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day. ⚠️ Four macro series, day-level timing only; bundled ALFRED data vs FRED terms on caching unresolved.
 - [pandera](https://github.com/unionai-oss/pandera) 🧰 — Schema and statistical checks for dataframes: fail fast on missing bars, bad types or out-of-range prices. ⚠️ Checks structure and values only; it cannot detect look-ahead, survivorship or stale data by itself.
+
+#### Official broker MCPs (hosted, closed source)
+
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 — Positions, balances, open orders, trade history, margin and market data for one authorized account, through certified connectors (Claude, ChatGPT and others) or any MCP client as a custom connector. ⚠️ Closed, hosted service. Autonomous Trading is only for individual non-margin accounts that pass a qualification test, and switching it off does not cancel pending orders.
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 — All of the user's Robinhood accounts, account numbers included, with positions, balances, transactions, order history and market data. ⚠️ Closed, hosted service. It reads every Robinhood account while trading only in the Agentic one, and needs a primary individual account in good standing.
 
 #### Essential reading
 
@@ -209,6 +199,11 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 #### From target weights to orders
 
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) [🔬](docs/teardowns/finrl-x.md) — Weight-centric pipeline that backtests target weights and sends them to a broker. ⚠️ RL allocator barely beats equal-weight; both trail QQQ without timing overlay.
+
+#### Official broker MCPs (hosted, closed source)
+
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) — Two modes. Review & Approve: the agent only drafts instructions and the account holder submits each order. Autonomous Trading: the agent places orders without per-order approval inside an AI Partition funded with at most 10% of equity (a cap never below $1,000 or above $25,000, lifetime across all partitions), with optional limits on order value, orders per hour and a value floor. ⚠️ Closed, hosted service. Autonomous Trading is only for individual non-margin accounts that pass a qualification test, and switching it off does not cancel pending orders.
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) — Tools for equities, options and crypto, used only in a separate Agentic account and only with money deposited there. The user can review an action first; an agent told not to ask can place trades without confirmation. ⚠️ Closed, hosted service. It reads every Robinhood account while trading only in the Agentic one, and needs a primary individual account in good standing.
 
 #### Essential reading
 

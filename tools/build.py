@@ -108,6 +108,7 @@ def load_all() -> dict:
         "milestones": _toml("milestones.toml").get("milestone", []),
         "timeline_reviewed": _toml("milestones.toml").get("reviewed", ""),
         "changelog": _toml("changelog.toml").get("change", []),
+        "hosted": _toml("hosted.toml").get("service", []),
         "components": comp.get("component", []),
         "recipes": comp.get("recipe", []),
     }
@@ -132,6 +133,7 @@ def evidence_links(c: dict) -> list[tuple[str, str, str]]:
         out += [("recipe", f"{r['id']} ({x['label']})", x["url"]) for x in r.get("links", [])]
         if r.get("run", {}).get("log"):
             out.append(("recipe", f"{r['id']} (run log)", r["run"]["log"]))
+    out += [("hosted", f"{h['id']} ({s['what']})", s["url"]) for h in c.get("hosted", []) for s in h.get("sources", [])]
     return out
 
 
@@ -227,6 +229,7 @@ def check_all(c: dict) -> list[str]:
     if not DATE.match(str(c.get("timeline_reviewed", ""))):
         errs.append("milestones.toml: `reviewed` must be the date someone last reviewed the timeline (YYYY-MM-DD)")
     errs += check_changelog(c.get("changelog", []))
+    errs += check_hosted(c.get("hosted", []), layer_ids)
     errs += check_components(c)
     for where, text in zh_fields(c):
         if zh_style(text) != text:
@@ -266,6 +269,50 @@ def check_changelog(changes: list[dict]) -> list[str]:
         errs.append("changelog.toml: entries must be in date order, then pull request order")
     if len({ch.get("pr") for ch in changes}) != len(changes):
         errs.append("changelog.toml: one entry per pull request")
+    return errs
+
+
+HOSTED_FIELDS = ("id", "name", "provider", "url", "layers", "orders", "checked", "reads", "reads_zh",
+                 "order_path", "order_path_zh", "limit", "limit_zh", "sources")
+HOSTED_WHAT = {"data", "orders", "limit"}
+
+
+def check_hosted(services: list[dict], layer_ids: set[str]) -> list[str]:
+    """Official broker MCPs (catalog/hosted.toml): closed services the provider runs, cited from its own pages."""
+    errs: list[str] = []
+    seen: set[str] = set()
+    for h in services:
+        i = h.get("id", "?")
+        where = f"hosted {i}"
+        for k in HOSTED_FIELDS:
+            if not h.get(k):
+                errs.append(f"{where}: missing {k}")
+        if i in seen:
+            errs.append(f"{where}: duplicate")
+        seen.add(i)
+        if not isinstance(h.get("layers", []), list):
+            errs.append(f"{where}: layers must be a list")
+        for lay in (h.get("layers") if isinstance(h.get("layers"), list) else []):
+            if lay not in layer_ids:
+                errs.append(f"{where}: unknown layer {lay!r}")
+        if h.get("orders") not in ORDERS:
+            errs.append(f"{where}: orders must be one of {sorted(ORDERS)}")
+        if h.get("checked") and not DATE.match(str(h["checked"])):
+            errs.append(f"{where}: bad checked date")
+        whats = {s.get("what") for s in h.get("sources", [])}
+        for s in h.get("sources", []):
+            if s.get("what") not in HOSTED_WHAT:
+                errs.append(f"{where}: unknown source kind {s.get('what')!r}")
+            if not str(s.get("url", "")).startswith("https://"):
+                errs.append(f"{where}: source url must be https")
+        if "limit" not in whats:
+            errs.append(f"{where}: needs a limit source")
+        if "data" not in whats:
+            errs.append(f"{where}: needs a data source for what it reads")
+        if h.get("orders") in ("live", "paper") and "orders" not in whats:
+            errs.append(f"{where}: an order path needs an orders source")
+        if not str(h.get("url", "")).startswith("https://"):
+            errs.append(f"{where}: url must be https")
     return errs
 
 
@@ -518,6 +565,10 @@ def zh_fields(c: dict):
     for m in c["milestones"]:
         for k in ("title_zh", "why_zh"):
             yield f"milestone {m['date']}.{k}", m[k]
+    for h in c.get("hosted", []):
+        for k in ("reads_zh", "order_path_zh", "limit_zh"):
+            if h.get(k):
+                yield f"hosted {h['id']}.{k}", h[k]
     for ch in c.get("changelog", []):
         if ch.get("summary_zh"):
             yield f"change #{ch.get('pr', '?')}.summary_zh", ch["summary_zh"]
@@ -691,6 +742,33 @@ def readme_article(a: dict, zh: bool) -> str:
     return f"- {icon} [{a['title']}]({a['url']}) — {a['author']}, {article_date(a, zh, month=True)}. {why}"
 
 
+HOSTED_TITLE = "Official broker MCPs (hosted, closed source)"
+HOSTED_TITLE_ZH = "券商官方 MCP（托管、闭源）"
+
+
+def hosted_in(c: dict, layer: str) -> list[dict]:
+    return sorted((h for h in c.get("hosted", []) if layer in h["layers"]), key=lambda h: h["name"].lower())
+
+
+def hosted_orders_badge(h: dict) -> str:
+    url = next((s["url"] for s in h["sources"] if s["what"] == "orders"), "")
+    return {"live": f"[⚡]({url})", "paper": f"[📝]({url})"}.get(h["orders"], "")
+
+
+def readme_hosted(h: dict, layer: str, zh: bool) -> str:
+    """Data layer: what it reads. Execution layer: how an order gets placed. Other layers: both."""
+    k = {"data": ("reads",), "execution": ("order_path",)}.get(layer, ("reads", "order_path"))
+    if zh:
+        body = "".join(end_zh(h[f + "_zh"]) for f in k)
+        lim = end_zh(h["limit_zh"])
+    else:
+        body = " ".join(end(h[f]) for f in k)
+        lim = end(h["limit"])
+    marks = " ".join(x for x in ("🏢", hosted_orders_badge(h) if layer != "data" else "") if x)
+    sep = "：" if zh else " — "
+    return f"- [{h['name']}]({h['url']}) {marks}{sep}{body}{'' if zh else ' '}⚠️ {lim}"
+
+
 def render_directory(c: dict, zh: bool = False) -> str:
     out: list[str] = []
     for lay in c["layers"]:
@@ -711,6 +789,11 @@ def render_directory(c: dict, zh: bool = False) -> str:
             rows.sort(key=lambda p: (bool(p.get("general")), -stars_num(p), p["name"].lower()))
             out += [f"#### {cat['title_zh'] if zh else cat['title']}", ""]
             out += [readme_entry(p, zh) for p in rows]
+            out.append("")
+        hosted = hosted_in(c, lid)
+        if hosted:
+            out += [f"#### {HOSTED_TITLE_ZH if zh else HOSTED_TITLE}", ""]
+            out += [readme_hosted(h, lid, zh) for h in hosted]
             out.append("")
         ess = sorted((p for p in c["papers"] if p["layer"] == lid and p.get("essential")), key=lambda p: p["published"])
         feat = sorted((a for a in c["articles"] if a["layer"] == lid and a.get("featured")),
@@ -768,47 +851,13 @@ def render_recent(c: dict, zh: bool = False, n: int = 3) -> str:
 GH_PULL = "https://github.com/orangejustin/awesome-agentic-trading/pull/"
 
 
-def change_rows(c: dict, zh: bool = False, n: int | None = None) -> list[str]:
+def change_rows(c: dict, zh: bool = False) -> list[str]:
     changes = sorted(c["changelog"], key=lambda ch: (ch["date"], ch["pr"]), reverse=True)
     out = []
-    for ch in changes[:n]:
+    for ch in changes:
         text = ch["summary_zh"] if zh else ch["summary"]
         out.append(f"- **{ch['date']}** · [#{ch['pr']}]({GH_PULL}{ch['pr']}){'：' if zh else ': '}{text}")
     return out
-
-
-def recent_totals(c: dict, days: int = 30) -> tuple[str, dict]:
-    """The newest change date, and what was added in the `days` before it (counted from the newest change, not
-    from today, so the page does not go stale on its own between commits)."""
-    if not c["changelog"]:
-        raise SystemExit("catalog/changelog.toml is empty: the home page needs at least one change")
-    newest = max(ch["date"] for ch in c["changelog"])
-    since = date.fromisoformat(newest).toordinal() - days
-    totals = {k: 0 for k in CHANGE_COUNTS}
-    for ch in c["changelog"]:
-        if date.fromisoformat(ch["date"]).toordinal() > since:
-            for k in CHANGE_COUNTS:
-                totals[k] += ch.get(k, 0)
-    return newest, totals
-
-
-def render_updated(c: dict, zh: bool = False) -> str:
-    newest, t = recent_totals(c)
-    if zh:
-        parts = [f"{t['repos']} 个仓库" if t["repos"] else "", f"{t['papers']} 篇论文" if t["papers"] else "",
-                 f"{t['articles']} 篇文章" if t["articles"] else ""]
-        added = "、".join(x for x in parts if x)
-        return f"**更新于 {newest}**" + (f"，截至当日 30 天内新增 {added}" if added else "") + "。"
-    parts = [num(t["repos"], "repository", "repositories") if t["repos"] else "",
-             num(t["papers"], "paper") if t["papers"] else "",
-             num(t["articles"], "article") if t["articles"] else ""]
-    parts = [x for x in parts if x]
-    added = ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] if parts else ""
-    return f"**Updated {newest}**" + (f": {added} added in the 30 days to that date" if added else "") + "."
-
-
-def render_whatsnew(c: dict, zh: bool = False, n: int = 3) -> str:
-    return "\n".join(change_rows(c, zh, n))
 
 
 def render_changelog_page(c: dict, zh: bool = False) -> str:
@@ -817,7 +866,7 @@ def render_changelog_page(c: dict, zh: bool = False) -> str:
                 "[← 首页](../README.zh-CN.md) · [English](changelog.md)", "",
                 "每个合并的 pull request 一行，最新的在最上面。", ""]
     else:
-        head = ["<!-- generated by tools/build.py from catalog/changelog.toml; do not edit by hand -->", "# What's new", "",
+        head = ["<!-- generated by tools/build.py from catalog/changelog.toml; do not edit by hand -->", "# Change log", "",
                 "[← Home](../README.md) · [简体中文](changelog.zh-CN.md)", "",
                 "One line per merged pull request, newest first.", ""]
     return "\n".join(head + change_rows(c, zh))
@@ -866,7 +915,7 @@ def headline(c: dict, zh: bool = False) -> str:
 LEGEND = ("Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from "
           "the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · "
           "🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · "
-          "🧰 general-purpose tool applied here · 📖 read in full · 🗂️ machine-extracted "
+          "🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted "
           "[method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, "
           "at the commit we checked.")
 
@@ -922,6 +971,9 @@ def render_layer_page(c: dict, lay: dict) -> str:
         "",
         "- [Repositories](#repositories)",
     ]
+    hosted = hosted_in(c, lid)
+    if hosted:
+        L.append("- [Official broker MCPs (hosted, closed source)](#official-broker-mcps-hosted-closed-source)")
     if cross:
         L.append("- [Also relevant from other layers](#also-relevant-from-other-layers)")
     if any(p.get("watch") for p in rows_all):
@@ -948,6 +1000,19 @@ def render_layer_page(c: dict, lay: dict) -> str:
             checked = f"[{p['checked']} @ `{p['last_sha'][:7]}`]({tree_url(p)})"
             L.append(f"| {name} | {esc(b['tagline'])} | {esc(b['audience'])} | {activity_cell(p)} | {license_cell(p)} | "
                      f"{orders_cell(p)} | {checked} | {esc(b['limit'])} |")
+        L.append("")
+    if hosted:
+        L += [f"## {HOSTED_TITLE}", "",
+              "Agent connections a broker runs itself. They have no public repository, so they are not repository "
+              "entries; every fact below is from the provider's own pages, read on the date shown.", "",
+              "| Service | Provider | Reads | Orders | Checked | Key limit |", "|---|---|---|---|---|---|"]
+        for h in hosted:
+            refs = {w: " ".join(f"[{n}]({s['url']})" for n, s in enumerate((s for s in h["sources"] if s["what"] == w), 1))
+                    for w in HOSTED_WHAT}
+            orders = f"{'⚡ live' if h['orders'] == 'live' else '📝 paper' if h['orders'] == 'paper' else 'none'}: " \
+                     f"{esc(h['order_path'])} {refs['orders']}".rstrip()
+            L.append(f"| [{esc(h['name'])}]({h['url']}) 🏢 | {esc(h['provider'])} | {esc(h['reads'])} {refs['data']} | "
+                     f"{orders} | {h['checked']} | {esc(h['limit'])} {refs['limit']} |".replace("  |", " |"))
         L.append("")
     if cross:
         L += ["## Also relevant from other layers", "",
@@ -1235,10 +1300,6 @@ INJECTIONS = [
     ("README.zh-CN.md", "headline", lambda c: headline(c, zh=True)),
     ("README.md", "stack", lambda c: render_stack(c)),
     ("README.zh-CN.md", "stack", lambda c: render_stack(c, zh=True)),
-    ("README.md", "updated", lambda c: render_updated(c)),
-    ("README.zh-CN.md", "updated", lambda c: render_updated(c, zh=True)),
-    ("README.md", "whatsnew", lambda c: render_whatsnew(c)),
-    ("README.zh-CN.md", "whatsnew", lambda c: render_whatsnew(c, zh=True)),
     ("README.md", "recent", lambda c: render_recent(c)),
     ("README.zh-CN.md", "recent", lambda c: render_recent(c, zh=True)),
     ("README.md", "directory", lambda c: render_directory(c)),

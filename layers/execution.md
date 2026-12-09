@@ -11,11 +11,12 @@
 
 **Open gap.** No catalogued paper is about execution for LLM agents. Most agent projects stop at a decision; the order path, limits and reconciliation are left to you.
 
-18 repos · 3 papers · 13 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
+18 repos · 3 papers · 13 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
 
 ## Contents
 
 - [Repositories](#repositories)
+- [Official broker MCPs (hosted, closed source)](#official-broker-mcps-hosted-closed-source)
 - [Also relevant from other layers](#also-relevant-from-other-layers)
 - [Archived and deprecated](#archived-and-deprecated)
 - [Papers](#papers)
@@ -56,6 +57,15 @@
 | Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
 |---|---|---|---|---|---|---|---|
 | [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) · [🔬 deep dive](../docs/teardowns/finrl-x.md) | Weight-centric pipeline that backtests target weights and sends them to a broker | Developers building trading systems needing shared backtest-to-broker interfaces | 🟢 active, last commit 2026-09-17 | [`Apache-2.0`](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/LICENSE) | ⚡ live [1](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) | [2026-10-26 @ `4409abe`](https://github.com/AI4Finance-Foundation/FinRL-Trading/tree/4409abe925c904e570be78ebfb5e77ac3491dff8) | RL allocator barely beats equal-weight; both trail QQQ without timing overlay |
+
+## Official broker MCPs (hosted, closed source)
+
+Agent connections a broker runs itself. They have no public repository, so they are not repository entries; every fact below is from the provider's own pages, read on the date shown.
+
+| Service | Provider | Reads | Orders | Checked | Key limit |
+|---|---|---|---|---|---|
+| [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 | Interactive Brokers | Positions, balances, open orders, trade history, margin and market data for one authorized account, through certified connectors (Claude, ChatGPT and others) or any MCP client as a custom connector. [1](https://www.interactivebrokers.com/en/general/about/mediaRelations/6-1-26.php) [2](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php) | ⚡ live: Two modes. Review & Approve: the agent only drafts instructions and the account holder submits each order. Autonomous Trading: the agent places orders without per-order approval inside an AI Partition funded with at most 10% of equity (a cap never below $1,000 or above $25,000, lifetime across all partitions), with optional limits on order value, orders per hour and a value floor. [1](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [2](https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php) | 2026-12-09 | Closed, hosted service. Autonomous Trading is only for individual non-margin accounts that pass a qualification test, and switching it off does not cancel pending orders. [1](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [2](https://www.interactivebrokers.com/en/trading/ai-integrations.php) |
+| [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 | Robinhood | All of the user's Robinhood accounts, account numbers included, with positions, balances, transactions, order history and market data. [1](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) | ⚡ live: Tools for equities, options and crypto, used only in a separate Agentic account and only with money deposited there. The user can review an action first; an agent told not to ask can place trades without confirmation. [1](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [2](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 2026-12-09 | Closed, hosted service. It reads every Robinhood account while trading only in the Agentic one, and needs a primary individual account in good standing. [1](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) |
 
 ## Also relevant from other layers
 
