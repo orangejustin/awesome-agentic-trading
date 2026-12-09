@@ -77,7 +77,7 @@ The first run (2026-10-23, PT) covered 49 papers in 49 calls: 1.63 million input
 
 ## Home-page lines
 
-The short lines (what a project does, who it suits, its key limit, in English and Chinese) are in [`catalog/briefs.toml`](../catalog/briefs.toml). They were drafted by [`tools/extract/briefs.py`](../tools/extract/briefs.py), one Claude API call per project that sees only the catalog entry and is told to add no facts, and then reviewed by hand; twelve of the limit lines were rewritten. The maintenance label is computed from the last commit date. The README shows up to five picks per topic with the first line only, finance-specific projects before general-purpose tools; the layer pages show every entry with its limit, the commit checked and the evidence for each mark. Topics with one or two entries share a README heading (`layer.group` in [`catalog/layers.toml`](../catalog/layers.toml)).
+The short lines (what a project does, who it suits, its key limit, in English and Chinese) are in [`catalog/briefs.toml`](../catalog/briefs.toml). They were drafted by [`tools/extract/briefs.py`](../tools/extract/briefs.py), one Claude API call per project that sees only the catalog entry and is told to add no facts, and then reviewed by hand; twelve of the limit lines were rewritten. The maintenance label is computed from the last commit date. The README shows up to five picks per topic with the first line only, finance-specific projects before general-purpose tools; the layer pages show every entry with its limit, the commit checked and the evidence for each mark. Related small topics share one README heading (`layer.group` in [`catalog/layers.toml`](../catalog/layers.toml)).
 
 ## Statistics
 

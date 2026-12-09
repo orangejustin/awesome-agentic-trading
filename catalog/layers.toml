@@ -244,7 +244,7 @@ gaps = "No catalogued agentic system's headline trading table can be regenerated
   [[layer.category]]
   id = "harness-sim"
   title = "Simulators and paper-trading gyms"
-  title_zh = "模拟器与纸面交易环境"
+  title_zh = "模拟器与模拟交易环境"
 
   [[layer.category]]
   id = "harness-bench"
@@ -280,7 +280,7 @@ gaps = "No catalogued agentic system's headline trading table can be regenerated
 
   [[layer.group]]
   title = "Simulators and paper-trading gyms"
-  title_zh = "模拟器与纸面交易环境"
+  title_zh = "模拟器与模拟交易环境"
   categories = ["harness-sim"]
 
   [[layer.group]]

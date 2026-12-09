@@ -95,7 +95,7 @@ Write in your own words, keep lines short, and add no fact the project does not 
 
 ## Official broker MCPs
 
-A broker or exchange's own agent connection (an MCP server it runs) has no repository to check, so it is not a repository entry. It goes in [`catalog/hosted.toml`](catalog/hosted.toml) and shows, marked 🏢, under every layer it serves. Admitted when the provider runs it, documents it on its own pages, and it is open to the public. Each block says what the agent can read, how an order gets placed (per-order approval, or autonomous within preset limits) and one limit, in English and Chinese, each cited to the provider's pages. Third-party wrappers of the same service stay ordinary repository entries.
+A broker or exchange's own agent connection (an MCP server it runs) has no repository to check, so it is not a repository entry. It goes in [`catalog/hosted.toml`](catalog/hosted.toml) and shows, marked 🏢, on the page of every layer it serves; the README lists it once, under Execution when it can place orders. Admitted when the provider runs it, documents it on its own pages, and it is open to the public. Each block says what the agent can read, how an order gets placed (per-order approval, or autonomous within preset limits), a one-line brief for the README and one limit, in English and Chinese, each cited to the provider's pages. Third-party wrappers of the same service stay ordinary repository entries.
 
 ## Papers
 

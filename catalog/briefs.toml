@@ -2,10 +2,10 @@
 # entry only, then reviewed and partly rewritten by hand. tools/atlas.py check requires one entry per non-list project.
 
 [tradingagents]
-tagline = "The paper's LangGraph trading firm: analyst and risk debates that end in five-tier ratings (0.7.x branch)"
+tagline = "The paper's LangGraph trading firm on the 0.7.x branch: analyst and risk debates that end in five-tier ratings; the main branch is now a separate v1 research terminal"
 audience = "Developers building multi-agent LLM trading decision pipelines"
 limit = "Evaluates decision quality only; no portfolio simulator or paper harness; upstream main is now a different product"
-tagline_zh = "论文里那套 LangGraph 多智能体“交易公司”，经过分析和风控辩论给出五级评级（0.7.x 分支）"
+tagline_zh = "论文里那套 LangGraph 多智能体“交易公司”（0.7.x 分支），经过分析和风控辩论给出五级评级；主分支现在是另一个产品：v1 终端投研智能体"
 audience_zh = "构建多智能体 LLM 交易决策流程的开发者"
 limit_zh = "只评估决策质量，没有组合模拟，也没有论文用的评测框架；上游主分支已经换成另一个产品"
 

@@ -212,7 +212,7 @@ def check_all(c: dict) -> list[str]:
         if a.get("checked") and not DATE.match(a["checked"]):
             errs.append(f"article {u}: bad checked date")
         if a.get("featured") and not a.get("why_zh"):
-            errs.append(f"article {u}: featured articles need why_zh for the Chinese README")
+            errs.append(f"article {u}: featured articles need why_zh")
         if not str(u).startswith("https://"):
             errs.append(f"article {u}: url must be https")
         if "slack.com" in str(u):
@@ -273,7 +273,7 @@ def check_changelog(changes: list[dict]) -> list[str]:
 
 
 HOSTED_FIELDS = ("id", "name", "provider", "url", "layers", "orders", "checked", "reads", "reads_zh",
-                 "order_path", "order_path_zh", "limit", "limit_zh", "sources")
+                 "order_path", "order_path_zh", "brief", "brief_zh", "limit", "limit_zh", "sources")
 HOSTED_WHAT = {"data", "orders", "limit"}
 
 
@@ -397,6 +397,8 @@ def check_groups(layers: list[dict]) -> list[str]:
         for g in l.get("group", []):
             if not g.get("title") or not g.get("title_zh"):
                 errs.append(f"layer {l['id']}: a home-page group needs title and title_zh")
+            if not g.get("categories"):
+                errs.append(f"layer {l['id']}: home-page group {g.get('title')!r} has no categories")
         for cid in cats:
             if grouped.count(cid) != 1:
                 errs.append(f"layer {l['id']}: category {cid} must be in exactly one home-page group")
@@ -446,7 +448,7 @@ def check(papers: list[dict], projects: list[dict], layers: list[dict] | None = 
         if p.get("read") == "card" and not (ROOT / "cards" / f"{i}.json").exists():
             errs.append(f"paper {i}: read=card but cards/{i}.json is missing")
         if p.get("essential") and not p.get("summary_zh"):
-            errs.append(f"paper {i}: essential papers need summary_zh for the Chinese README")
+            errs.append(f"paper {i}: essential papers need summary_zh")
     pids: set[str] = set()
     repos: set[str] = set()
     for p in projects:
@@ -771,18 +773,6 @@ def readme_picks(c: dict, group: dict) -> tuple[list[dict], int]:
     return picks, total - len(picks)
 
 
-def readme_paper(p: dict, zh: bool) -> str:
-    return paper_line(p, zh)
-
-
-def readme_article(a: dict, zh: bool) -> str:
-    icon = SOURCE_ICON[a["source"]]
-    why = a["why_zh"] if zh else a["why"]
-    if zh:
-        return f"- {icon} [{a['title']}]({a['url']})：{a['author']}，{article_date(a, zh, month=True)}。{why}"
-    return f"- {icon} [{a['title']}]({a['url']}) — {a['author']}, {article_date(a, zh, month=True)}. {why}"
-
-
 HOSTED_TITLE = "Official broker MCPs (hosted, closed source)"
 HOSTED_TITLE_ZH = "券商官方 MCP（托管、闭源）"
 
@@ -802,11 +792,10 @@ def hosted_home(h: dict) -> str:
 
 
 def readme_hosted(h: dict, layer: str, zh: bool) -> str:
-    """Home page: the name, the order mark and how an order gets placed (or, outside Execution, what it reads).
-    The provider's own pages and the limit are on the layer page."""
-    f = "order_path" if layer == "execution" else "reads"
-    body = end_zh(h[f + "_zh"]) if zh else end(h[f])
-    mark = hosted_orders_badge(h) if layer != "data" else ""
+    """Home page: the name, the order mark and the service's one-line brief.
+    What it reads, how orders are placed, the provider's own pages and the limit are on the layer page."""
+    body = end_zh(h["brief_zh"]) if zh else end(h["brief"])
+    mark = hosted_orders_badge(h)
     sep = "：" if zh else " — "
     return f"- [{h['name']}]({h['url']}){' ' + mark if mark else ''}{sep}{body}"
 
@@ -819,18 +808,22 @@ def render_directory(c: dict, zh: bool = False) -> str:
         nr = counts(c, lid)[0]
         if zh:
             out += [f"### {lay['num']}. {lay['title_zh']}：{lay['tagline_zh']}", "",
-                    f"[全部 {nr} 个仓库，以及每条的限制、核验的 commit 和证据链接 →](layers/{lid}.md)", ""]
+                    f"[全部 {nr} 个仓库，附限制和证据 →](layers/{lid}.md)", ""]
         else:
             out += [f"### {lay['num']}. {lay['title']}: {lay['tagline']}", "",
-                    f"[All {num(nr, 'repository', 'repositories')}, with each one's limit, the commit we checked and the evidence →](layers/{lid}.md)", ""]
+                    f"[All {num(nr, 'repository', 'repositories')}, with limits and evidence →](layers/{lid}.md)", ""]
         for g in lay["group"]:
             picks, more = readme_picks(c, g)
             if not picks:
                 continue
+            shown = {p["id"] for p in picks}
+            rest = next((cat for cid in g["categories"] for cat in lay["category"] if cat["id"] == cid
+                         and any(p["category"] == cid and p["id"] not in shown for p in listed(c["projects"]))), None)
+            target = f"layers/{lid}.md" + (f"#{slug(rest['title'])}" if rest else "")
             out += [f"#### {g['title_zh'] if zh else g['title']}", ""]
             out += [readme_entry(p, zh) for p in picks]
             if more:
-                out.append(f"- [另有 {more} 个 →](layers/{lid}.md)" if zh else f"- [{more} more →](layers/{lid}.md)")
+                out.append(f"- [另有 {more} 个 →]({target})" if zh else f"- [{more} more →]({target})")
             out.append("")
         hosted = [h for h in hosted_in(c, lid) if hosted_home(h) == lid]
         if hosted:
@@ -838,16 +831,16 @@ def render_directory(c: dict, zh: bool = False) -> str:
             out += [readme_hosted(h, lid, zh) for h in hosted]
             out.append("")
         elsewhere = [h for h in hosted_in(c, lid) if hosted_home(h) != lid]
-        if elsewhere:
-            home = names[hosted_home(elsewhere[0])]
+        for hid in dict.fromkeys(hosted_home(h) for h in elsewhere):
+            home = names[hid]
             anchor = slug(f"{home['num']}. {home['title']}: {home['tagline']}")
-            ns = [h["name"] for h in elsewhere]
-            listed_names = "、".join(ns) if zh else (ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1])
+            ns = [h["name"] for h in elsewhere if hosted_home(h) == hid]
             if zh:
-                out += [f"{listed_names} 也能读取账户和行情数据，列在[{home['title_zh']}](#{anchor})。", ""]
+                out += [f"{'、'.join(ns)} 也属于这一层，列在[{home['title_zh']}](#{anchor})。", ""]
             else:
-                out += [f"{listed_names} also {'reads' if len(ns) == 1 else 'read'} account and market data; "
-                        f"{'it is' if len(ns) == 1 else 'they are'} listed under [{home['title']}](#{anchor}).", ""]
+                names_en = ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1]
+                out += [f"{names_en} {'belongs' if len(ns) == 1 else 'belong'} here too and "
+                        f"{'is' if len(ns) == 1 else 'are'} listed under [{home['title']}](#{anchor}).", ""]
     return "\n".join(out).rstrip("\n")
 
 

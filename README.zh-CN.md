@@ -2,7 +2,7 @@
 
 <h3 align="center"><a name="check-a-trading-agent-before-you-trust-it"></a>交易智能体，先核查再信任。</h3>
 
-<p align="center">收录研究市场、做决策和下单的 LLM 交易智能体的仓库、论文和文章；每个仓库都锁定一个 commit 读过，标明许可证、能否下真实订单，以及最主要的一条限制。</p>
+<p align="center">收录研究市场、做决策和下单的 LLM 交易智能体的仓库、论文和文章；每个仓库都在固定的 commit 上读过，标明许可证、能否下真实订单，以及最主要的一条限制。</p>
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
@@ -57,7 +57,7 @@
 
 ## 证据说明了什么
 
-- **论文主打的交易结果，我们一个也没能复现。** 我们读过三个公布了交易结果表的智能体系统（TradingAgents、FinMem、ContestTrade），在我们检查的提交里，三个仓库都没附上复现这张表所需的完整代码和数据。这只反映它们在那几个提交时的状态，不等于没人试过。我们知道的独立重跑只有一次，是 FINSABER 重跑 FinMem，得到的收益低得多（[论文与代码核对](docs/05-claim-audit.md)）。
+- **论文主打的交易结果，我们一个也没能复现。** 我们读过三个公布了交易结果表的智能体系统（TradingAgents、FinMem、ContestTrade），在我们检查的 commit 上，三个仓库都没附上复现这张表所需的完整代码和数据。这只反映它们在那几个 commit 时的状态，不等于没人试过。我们知道的独立重跑只有一次，是 FINSABER 重跑 FinMem，得到的收益低得多（[论文与代码核对](docs/05-claim-audit.md)）。
 - **论文主打的 Sharpe 只靠几个月的数据。** 只有三个月数据时，Sharpe 的标准误约为 2，95% 区间约为 ±4。若观测到的 Sharpe 为 1，要积累约 2.7 年记录，才能在 95% 置信水平上与零区分开；想以 80% 的把握检出真实 Sharpe 为 1，大约要六年（[如何读回测](docs/06-reading-a-backtest.md)）。
 - **比较架构时，很少有人把成本拉平。** TradingAgents 每做一个决策要调用模型 11 次以上，对照组却是规则基线，而不是同一个模型调用一次（[公平评测](docs/04-fair-evaluation.md)）。
 - **几个热门清单几乎不重合。** 四个清单一共链接了 584 个仓库，没有一个仓库是四个清单都收了的（[清单对比](docs/03-lists-compared.md)）。
@@ -81,7 +81,7 @@
 | [5. 应用层](layers/application.md) | 它替用户端到端完成哪些工作？ | 20 | 8 | 10 |
 <!-- /gen:stack -->
 
-下面每个主题最多列五个，每个一行。全部仓库、每个仓库最主要的限制、核验用的 commit，以及每个标记依据的原文行，都在各层的分层页上（英文）。没有智能体接口的通用量化库不在收录范围内，可以看 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)。
+下面每个主题最多列五个项目，各占一行。全部仓库、每个仓库最主要的限制、核验用的 commit，以及每个标记依据的原文行，都在各层的分层页上（英文）。没有智能体接口的通用量化库不在收录范围内，可以看 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)。
 
 **图例：** ⚡ 能下真实订单 · 📝 只能模拟交易 · ⚪ 停更或不再维护 · ❓ 许可证待确认、混合或受限 · 🔬 我们做过深度拆解。完整图例在分层页上。
 
@@ -90,7 +90,7 @@
 
 ### 1. 数据层：智能体看到什么
 
-[全部 22 个仓库，以及每条的限制、核验的 commit 和证据链接 →](layers/data.md)
+[全部 22 个仓库，附限制和证据 →](layers/data.md)
 
 <a name="market-macro-and-crypto-data"></a>
 
@@ -111,7 +111,7 @@
 - [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp)：Unusual Whales 官方 MCP 服务：期权资金流、暗池成交、希腊值敞口、国会议员和内部人交易。
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach)：让编程智能体读取 X、Reddit、小红书、雪球、视频字幕等平台的命令行工具。
 - [OpenCLI](https://github.com/jackwener/OpenCLI)：把网站变成 JSON 命令的浏览器自动化命令行，通过已登录的 Chrome 为智能体取数。
-- [另有 1 个 →](layers/data.md)
+- [另有 1 个 →](layers/data.md#news-and-web-text)
 
 <a name="data-servers-for-agents-mcp"></a>
 
@@ -122,7 +122,7 @@
 - [Massive MCP Server](https://github.com/massive-com/mcp_massive)：Massive（原 Polygon.io）行情 API 的官方 MCP 服务器。
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp)：为 LLM 客户端提供 Yahoo Finance 数据的 MCP 服务器。
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server)：EODHD 的 MCP 服务：88 个工具，覆盖全球日线、分钟线与逐笔行情、基本面、新闻和宏观。
-- [另有 3 个 →](layers/data.md)
+- [另有 3 个 →](layers/data.md#data-servers-for-agents-mcp)
 
 <a name="datasets-and-data-validation"></a>
 
@@ -132,13 +132,13 @@
 - [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) [❓](https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/LICENSE)：FRED/ALFRED 时点数据库：按某一天实际发布的版本查询宏观序列。
 - [pandera](https://github.com/unionai-oss/pandera)：数据框的模式与统计校验：缺 K 线、类型错误、价格越界时立即失败。
 
-IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和行情数据，列在[执行层](#3-execution-layer-how-it-acts)。
+IBKR AI Integration (official MCP)、Robinhood Trading MCP 也属于这一层，列在[执行层](#3-execution-layer-how-it-acts)。
 
 <a name="2-agent-layer-how-it-thinks"></a>
 
 ### 2. Agent 层：智能体如何思考
 
-[全部 12 个仓库，以及每条的限制、核验的 commit 和证据链接 →](layers/agent.md)
+[全部 12 个仓库，附限制和证据 →](layers/agent.md)
 
 <a name="models-and-forecasting-tools"></a>
 
@@ -154,7 +154,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 
 #### 多智能体与单智能体设计
 
-- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md)：论文里那套 LangGraph 多智能体“交易公司”，经过分析和风控辩论给出五级评级（0.7.x 分支）。
+- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md)：论文里那套 LangGraph 多智能体“交易公司”（0.7.x 分支），经过分析和风控辩论给出五级评级；主分支现在是另一个产品：v1 终端投研智能体。
 - [QuantAgent / QuantHarness](https://github.com/Y-Research-SBU/QuantHarness)：LangGraph 多智能体短线技术分析系统。
 - [FinMem](https://github.com/pipiku915/FinMem-LLM-StockTrading) ⚪ [🔬](docs/teardowns/finmem.md)：单个 LLM 交易智能体，带风险画像和三层衰减记忆。
 - [ContestTrade](https://github.com/FinStep-AI/ContestTrade) [🔬](docs/teardowns/contesttrade.md)：多智能体竞赛框架，按预测 Sharpe 分配权重。
@@ -171,7 +171,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 
 ### 3. 执行层：智能体如何下单
 
-[全部 18 个仓库，以及每条的限制、核验的 commit 和证据链接 →](layers/execution.md)
+[全部 18 个仓库，附限制和证据 →](layers/execution.md)
 
 <a name="broker-and-venue-tools-for-agents"></a>
 
@@ -182,7 +182,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 - [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/9daa38cc41d2327467b8dd83cceb06b457074cbc/README.md?plain=1#L245-L258)：让 LLM 客户端查询行情并通过 Alpaca 下单的 MCP 服务器。
 - [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L314-L317)：Kraken 官方命令行与 MCP 服务：实盘下单、出入金，并内置按实时价格成交的模拟引擎。
 - [Polymarket MCP Server](https://github.com/caiovicentino/polymarket-mcp-server) [⚡](https://github.com/caiovicentino/polymarket-mcp-server/blob/c81ac99980b2afab21a2d739614bebc56c6f0532/README.md?plain=1#L184-L195)：提供 45 个 Polymarket 交易与监控工具的 MCP 服务器。
-- [另有 10 个 →](layers/execution.md)
+- [另有 10 个 →](layers/execution.md#broker-and-venue-tools-for-agents)
 
 <a name="trading-engines-and-order-pipelines"></a>
 
@@ -196,14 +196,14 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 
 #### 券商官方 MCP（托管、闭源）
 
-- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：两种模式。Review & Approve：智能体只起草指令，每一笔订单由账户持有人自己提交。Autonomous Trading：智能体在 AI 分区里不经逐单审批直接下单，分区注资上限为净值的 10%（该上限不低于 1,000 美元、不高于 25,000 美元，按所有分区终身累计），可另设单笔金额、每小时下单数和净值下限。
-- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：提供股票、期权和加密资产的交易工具，但只能在单独的 Agentic 账户里、用存进该账户的钱下单。用户可以先审核再执行；智能体被告知不必询问时，可能不经确认直接下单。
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：盈透证券官方托管的 MCP：每笔订单由你自己审批，或者让智能体在有资金上限的 AI 分区里自主交易。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：Robinhood 官方托管的 MCP：只在单独的 Agentic 账户里交易，下单前可以先审核。
 
 <a name="4-harness-layer-how-you-run-test-and-trust-it"></a>
 
 ### 4. Harness 层：如何运行、测试并信任它
 
-[全部 24 个仓库，以及每条的限制、核验的 commit 和证据链接 →](layers/harness.md)
+[全部 24 个仓库，附限制和证据 →](layers/harness.md)
 
 <a name="research-environments-and-bias-control"></a>
 
@@ -216,7 +216,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 
 <a name="simulators-and-paper-trading-gyms"></a>
 
-#### 模拟器与纸面交易环境
+#### 模拟器与模拟交易环境
 
 - [FinRL-Meta](https://github.com/AI4Finance-Foundation/FinRL-Meta) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Meta/blob/fabd0077c1b6cb07d52d6de04315859705884696/README.md?plain=1#L132)：面向金融强化学习的 Gym 式市场环境与基准。
 - [StockAgent](https://github.com/MingyuJ666/Stockagent) [❓](https://github.com/MingyuJ666/Stockagent/tree/e2a9c052b81694067b1dbed4ccf39be9ab7f392c)：LLM 投资者在模拟股票交易所中交易。
@@ -233,7 +233,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 - [PIXIU / FinBen](https://github.com/The-FinAI/PIXIU)：开源金融 LLM FinMA 及 FinBen 评测套件。
 - [DeepFund](https://github.com/HKUSTDial/DeepFund)：实时竞技场：用模型截止日之后的行情评测 LLM 基金经理。
 - [StockBench](https://github.com/ChenYXxxx/stockbench) ⚪：回测基准：LLM 智能体用 2024 年之后的数据连续数月管理 20 只道指成分股组合。
-- [另有 3 个 →](layers/harness.md)
+- [另有 3 个 →](layers/harness.md#benchmarks-arenas-and-forward-records)
 
 <a name="agent-harness-loops-evals-traces-and-state"></a>
 
@@ -244,13 +244,13 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 - [Langfuse](https://github.com/langfuse/langfuse) [❓](https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/LICENSE)：可自托管的平台，为 LLM 应用和智能体提供追踪、提示词管理和评测。
 - [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)：用 Python 从零逐步搭建小型编程智能体 Harness 的教程。
 - [Pi (with Pi Durable)](https://github.com/earendil-works/pi)：极简、可改造的 TypeScript 智能体 Harness；Pi Durable 为每一步做检查点，崩溃后可续跑。
-- [另有 2 个 →](layers/harness.md)
+- [另有 2 个 →](layers/harness.md#agent-harness-loops-evals-traces-and-state)
 
 <a name="5-application-layer-what-you-build-with-it"></a>
 
 ### 5. 应用层：用它做出什么
 
-[全部 20 个仓库，以及每条的限制、核验的 commit 和证据链接 →](layers/application.md)
+[全部 20 个仓库，附限制和证据 →](layers/application.md)
 
 <a name="research-desks-and-reports"></a>
 
@@ -261,7 +261,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 - [Dexter](https://github.com/virattt/dexter) [❓](https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md?plain=1#L190-L192)：自主投研智能体：拆解问题、调用金融数据工具、自查并迭代。
 - [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) [🔬](docs/teardowns/finrobot.md)：股票研究智能体平台：数字由代码算，文字由 LLM 写。
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101)：本地工作台：让 Claude Code、Codex 等智能体用上行情工具和需人工批准的下单流程。
-- [另有 5 个 →](layers/application.md)
+- [另有 5 个 →](layers/application.md#research-desks-and-reports)
 
 <a name="ai-funds-and-portfolio-managers"></a>
 
@@ -306,7 +306,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也能读取账户和
 | [如何读回测](docs/06-reading-a-backtest.md) | 误差范围、记录长度、选择偏差。 |
 | [实验工具](docs/lab.md) | 自己核对说法的命令行工具：Sharpe 误差范围、所需记录长度、评测报告卡。 |
 | [方法论](docs/07-methodology.md) | 目录怎么建，哪些环节由程序检查。 |
-| 深度拆解 | [TradingAgents](docs/teardowns/tradingagents.md) · [FinRobot](docs/teardowns/finrobot.md) · [FinMem](docs/teardowns/finmem.md) · [ContestTrade](docs/teardowns/contesttrade.md) · [FinRL-X](docs/teardowns/finrl-x.md)，每个都对照固定的提交读到了代码层面。 |
+| 深度拆解 | [TradingAgents](docs/teardowns/tradingagents.md) · [FinRobot](docs/teardowns/finrobot.md) · [FinMem](docs/teardowns/finmem.md) · [ContestTrade](docs/teardowns/contesttrade.md) · [FinRL-X](docs/teardowns/finrl-x.md)，每个都对照固定的 commit 读到了代码层面。 |
 | [组件矩阵](docs/components.md) | 16 个常用组件并排比较运行环境、接口、输入输出、密钥和下单权限，附跨层组合的例子。 |
 | [完整目录](docs/catalog/projects.md) · [全部论文](docs/catalog/papers.md) | 总表，带证据等级和更长的说明。 |
 | [方法卡片](docs/cards/index.md) | 程序从论文里抽取的摘要；每个字段都附有程序在原文中找到的引文。 |

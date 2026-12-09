@@ -1899,7 +1899,7 @@ checked = "2026-12-09"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
-summary = "Decoder-only Transformer with mixture-of-experts layers, pre-trained on over 20 billion financial time points, that gives point and quantile forecasts zero-shot for any context and horizon length; ships inference, evaluation and LoRA fine-tuning code."
+summary = "Decoder-only Transformer with mixture-of-experts layers, pre-trained on over 20 billion time points, mostly financial, that gives point and quantile forecasts zero-shot for any context and horizon length; ships inference, evaluation and LoRA fine-tuning code."
 caveat = "Code only: the weights and the paper's test data are on Hugging Face, and setup is a conda environment with CUDA 12.4 PyTorch wheels. The README says the LoRA fine-tuning still needs testing and the model is for research only. A sequence forecaster, not a trading signal."
 sources = [
   { what = "data", url = "https://github.com/vincent05r/FinCast-fts/blob/488b19d1d85fa2b3d4b93469530cefdcf1cc97a4/README.md?plain=1#L32-L34" },

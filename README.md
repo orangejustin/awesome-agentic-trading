@@ -72,14 +72,14 @@ Data, Agent and Execution form the pipeline (see, think, act). The Harness wraps
 | [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 20 | 8 | 10 |
 <!-- /gen:stack -->
 
-Below, each topic shows up to five picks in one line each. Every repository, its main limit, the commit we checked and the lines behind each mark are on the layer pages. General quant libraries with no agent interface are out of scope; [awesome-quant](https://github.com/wilsonfreitas/awesome-quant) covers them.
+Each topic below shows up to five picks, one line each. Every repository, its main limit, the commit we checked and the lines behind each mark are on the layer pages. General quant libraries with no agent interface are out of scope; [awesome-quant](https://github.com/wilsonfreitas/awesome-quant) covers them.
 
 **Legend:** ⚡ can place real orders · 📝 paper trading only · ⚪ dormant or no longer maintained · ❓ license unclear, mixed or restricted · 🔬 our deep dive. The layer pages carry the full legend.
 
 <!-- gen:directory -->
 ### 1. Data layer: what the agent sees
 
-[All 22 repositories, with each one's limit, the commit we checked and the evidence →](layers/data.md)
+[All 22 repositories, with limits and evidence →](layers/data.md)
 
 #### Market, macro and crypto data
 
@@ -96,7 +96,7 @@ Below, each topic shows up to five picks in one line each. Every repository, its
 - [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp) — Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades.
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) — CLI that gives a coding agent read access to X, Reddit, Xiaohongshu, Xueqiu, video subtitles and more.
 - [OpenCLI](https://github.com/jackwener/OpenCLI) — Browser-automation CLI that turns websites into JSON commands for agents, through your logged-in Chrome.
-- [1 more →](layers/data.md)
+- [1 more →](layers/data.md#news-and-web-text)
 
 #### Data servers for agents (MCP)
 
@@ -105,7 +105,7 @@ Below, each topic shows up to five picks in one line each. Every repository, its
 - [Massive MCP Server](https://github.com/massive-com/mcp_massive) — First-party MCP server exposing the Massive (formerly Polygon.io) market-data API.
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — MCP server giving LLM clients Yahoo Finance prices, statements, options and news.
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server) — EODHD's MCP server: 88 tools for global EOD, intraday and tick prices, fundamentals, news and macro.
-- [3 more →](layers/data.md)
+- [3 more →](layers/data.md#data-servers-for-agents-mcp)
 
 #### Datasets and data validation
 
@@ -113,11 +113,11 @@ Below, each topic shows up to five picks in one line each. Every repository, its
 - [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) [❓](https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/LICENSE) — Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day.
 - [pandera](https://github.com/unionai-oss/pandera) — Schema and statistical checks for dataframes: fail fast on missing bars, bad types or out-of-range prices.
 
-IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account and market data; they are listed under [Execution layer](#3-execution-layer-how-it-acts).
+IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
 
 ### 2. Agent layer: how it thinks
 
-[All 12 repositories, with each one's limit, the commit we checked and the evidence →](layers/agent.md)
+[All 12 repositories, with limits and evidence →](layers/agent.md)
 
 #### Models and forecasting tools
 
@@ -129,7 +129,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account a
 
 #### Multi-agent and single-agent designs
 
-- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md) — The paper's LangGraph trading firm: analyst and risk debates that end in five-tier ratings (0.7.x branch)
+- [TradingAgents v0.7 (the paper's LangGraph framework)](https://github.com/TauricResearch/TradingAgents/tree/0.7.x) [🔬](docs/teardowns/tradingagents.md) — The paper's LangGraph trading firm on the 0.7.x branch: analyst and risk debates that end in five-tier ratings; the main branch is now a separate v1 research terminal.
 - [QuantAgent / QuantHarness](https://github.com/Y-Research-SBU/QuantHarness) — LangGraph multi-agent technical-analysis system for short-horizon trading with web UI.
 - [FinMem](https://github.com/pipiku915/FinMem-LLM-StockTrading) ⚪ [🔬](docs/teardowns/finmem.md) — Single LLM trading agent with risk persona and three-layer decaying memory.
 - [ContestTrade](https://github.com/FinStep-AI/ContestTrade) [🔬](docs/teardowns/contesttrade.md) — Multi-agent framework where competing teams build text factors and trades, weighted by predicted Sharpe.
@@ -142,7 +142,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account a
 
 ### 3. Execution layer: how it acts
 
-[All 18 repositories, with each one's limit, the commit we checked and the evidence →](layers/execution.md)
+[All 18 repositories, with limits and evidence →](layers/execution.md)
 
 #### Broker and venue tools for agents
 
@@ -151,7 +151,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account a
 - [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/9daa38cc41d2327467b8dd83cceb06b457074cbc/README.md?plain=1#L245-L258) — MCP server letting LLM clients query market data and place Alpaca orders.
 - [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L314-L317) — Kraken's CLI and MCP server: live orders, funding and a built-in paper engine at live prices.
 - [Polymarket MCP Server](https://github.com/caiovicentino/polymarket-mcp-server) [⚡](https://github.com/caiovicentino/polymarket-mcp-server/blob/c81ac99980b2afab21a2d739614bebc56c6f0532/README.md?plain=1#L184-L195) — MCP server exposing 45 tools for Polymarket discovery, trading and monitoring.
-- [10 more →](layers/execution.md)
+- [10 more →](layers/execution.md#broker-and-venue-tools-for-agents)
 
 #### Trading engines and order pipelines
 
@@ -161,12 +161,12 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account a
 
 #### Official broker MCPs (hosted, closed source)
 
-- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) — Two modes. Review & Approve: the agent only drafts instructions and the account holder submits each order. Autonomous Trading: the agent places orders without per-order approval inside an AI Partition funded with at most 10% of equity (a cap never below $1,000 or above $25,000, lifetime across all partitions), with optional limits on order value, orders per hour and a value floor.
-- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) — Tools for equities, options and crypto, used only in a separate Agentic account and only with money deposited there. The user can review an action first; an agent told not to ask can place trades without confirmation.
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) — Interactive Brokers' hosted MCP: approve each order yourself, or let the agent trade inside a capped AI Partition.
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) — Robinhood's hosted MCP: trades only in a separate Agentic account, with an optional review step.
 
 ### 4. Harness layer: how you run, test and trust it
 
-[All 24 repositories, with each one's limit, the commit we checked and the evidence →](layers/harness.md)
+[All 24 repositories, with limits and evidence →](layers/harness.md)
 
 #### Research environments and bias control
 
@@ -190,7 +190,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account a
 - [PIXIU / FinBen](https://github.com/The-FinAI/PIXIU) — Open financial LLM FinMA with instruction data and FinBen evaluation suite.
 - [DeepFund](https://github.com/HKUSTDial/DeepFund) — Live arena benchmarking LLM fund managers on post-cutoff market data.
 - [StockBench](https://github.com/ChenYXxxx/stockbench) ⚪ — Backtest benchmark: an LLM agent runs a 20-stock Dow portfolio for months on post-2024 data.
-- [3 more →](layers/harness.md)
+- [3 more →](layers/harness.md#benchmarks-arenas-and-forward-records)
 
 #### Agent harness: loops, evals, traces and state
 
@@ -199,11 +199,11 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account a
 - [Langfuse](https://github.com/langfuse/langfuse) [❓](https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/LICENSE) — Self-hostable tracing, prompt management and evals for LLM apps and agents.
 - [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) — Step-by-step tutorial that builds a small coding-agent harness from scratch in Python.
 - [Pi (with Pi Durable)](https://github.com/earendil-works/pi) — Minimal, hackable TypeScript agent harness; Pi Durable checkpoints each step so runs resume after a crash.
-- [2 more →](layers/harness.md)
+- [2 more →](layers/harness.md#agent-harness-loops-evals-traces-and-state)
 
 ### 5. Application layer: what you build with it
 
-[All 20 repositories, with each one's limit, the commit we checked and the evidence →](layers/application.md)
+[All 20 repositories, with limits and evidence →](layers/application.md)
 
 #### Research desks and reports
 
@@ -212,7 +212,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP also read account a
 - [Dexter](https://github.com/virattt/dexter) [❓](https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md?plain=1#L190-L192) — Autonomous research agent that plans, calls financial-data tools, checks its own work and iterates.
 - [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) [🔬](docs/teardowns/finrobot.md) — Equity-research agent platform where code computes figures and LLMs write narrative.
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101) — Local workspace that gives Claude Code, Codex and other agents market tools and an approved order path.
-- [5 more →](layers/application.md)
+- [5 more →](layers/application.md#research-desks-and-reports)
 
 #### AI funds and portfolio managers
 
