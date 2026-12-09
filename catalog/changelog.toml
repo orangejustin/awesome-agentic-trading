@@ -107,3 +107,9 @@ repos = 9
 papers = 3
 summary = "Split the Data layer into topics (news, filings with insider and congress trades, options flow, macro, crypto, datasets) and added the Unusual Whales, CoinGecko, FRED, Financial Modeling Prep and Databento (dbn-go) data servers; added three Agent categories (trade decisions and signals, risk and sizing, forecasting tools) with quant-agent, TradeMemory Protocol, TimeCopilot, FinCast and three papers, moving Kronos into forecasting tools. The README is shorter: one-line pitch, six Start here rows, up to five one-line picks per topic with the limits and evidence on the layer pages, a five-mark legend, the Lab moved to its own page, surveys folded, and no logo or stars badge."
 summary_zh = "数据层按主题拆开（新闻、监管披露与内部人和国会议员交易、期权资金流、宏观、加密货币、数据集），新增 Unusual Whales、CoinGecko、FRED、Financial Modeling Prep 和 Databento（dbn-go）五个数据服务；Agent 层新增买卖决策与信号、风控与仓位、预测工具三个分类，收录 quant-agent、TradeMemory Protocol、TimeCopilot、FinCast 四个仓库和三篇论文，Kronos 移到预测工具下。README 精简：开头一句话介绍，“从这里开始”留六行，每个主题最多列五个、每个一行，限制和证据放到分层页，图例只留五个标记，实验工具移到单独页面，综述折叠，去掉标志和星标徽章。"
+
+[[change]]
+date = "2026-12-09"
+pr = 21
+summary = "Listed five official data MCPs that their providers host (Quiver Quantitative, Dune, Glassnode, CoinMarketCap, Twelve Data) under the Data layer, marked 🏢, and added rule 6 to CONTRIBUTING: a new repository needs 90 days, commits in three different months and one sign of outside use before it is listed; official vendor tools, paper code and evidence repositories are exempt."
+summary_zh = "在数据层列出五个由数据商自己托管的官方 MCP（Quiver Quantitative、Dune、Glassnode、CoinMarketCap、Twelve Data），标 🏢；CONTRIBUTING 新增第 6 条：新仓库要满 90 天、至少三个月份有提交、有一项外部使用的证据，才会收录；官方工具、随论文发布的代码和证据类仓库不受此限。"

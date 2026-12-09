@@ -113,6 +113,14 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 - [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) [❓](https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/LICENSE) — Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day.
 - [pandera](https://github.com/unionai-oss/pandera) — Schema and statistical checks for dataframes: fail fast on missing bars, bad types or out-of-range prices.
 
+#### Official data MCPs (hosted, closed source)
+
+- [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp) — CoinMarketCap's hosted MCP: crypto quotes, market metrics, technical analysis, news and trending narratives, with an API key.
+- [Dune MCP](https://docs.dune.com/docs/agents/mcp) — Dune's hosted MCP: find tables, then write and run DuneSQL over decoded on-chain data, paid for in API credits.
+- [Glassnode MCP Server](https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server) — Glassnode's hosted MCP, in beta: on-chain metrics for crypto assets, with 30 days of history when used without a key.
+- [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/) — Quiver Quantitative's hosted MCP: congressional trades, lobbying, government contracts and Polymarket odds; insider and 13F data on the higher plan.
+- [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server) — Twelve Data's hosted MCP: prices, technical indicators, fundamentals, ETFs, news and filings, signed in with a Twelve Data account.
+
 IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
 
 ### 2. Agent layer: how it thinks
