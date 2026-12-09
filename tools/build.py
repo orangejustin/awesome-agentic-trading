@@ -1330,9 +1330,9 @@ def to_tw(text: str) -> str:
 
 
 LANG_SWITCH = {
-    "en": '<b>English</b> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>',
-    "zh-CN": '<a href="README.md">English</a> | <b>简体中文</b> | <a href="README.zh-TW.md">繁體中文</a>',
-    "zh-TW": '<a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <b>繁體中文</b>',
+    "en": '<b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>',
+    "zh-CN": '<a href="README.md">English</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文</a>',
+    "zh-TW": '<a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b>',
 }
 
 
@@ -1368,14 +1368,71 @@ def inject(text: str, name: str, body: str) -> str:
     return text[: i + len(start)] + body + text[j:]
 
 
+_EN_ANCHOR = re.compile(r'^<a name="[^"]+"></a>\n\n(?=#|<h[1-6])', re.M)
+_HTML_H3 = re.compile(r"^<h3[^>]*>(.*?)</h3>", re.M)
+
+
+def gh_slug(heading: str) -> str:
+    """The anchor GitHub gives a Markdown heading: lower case, punctuation dropped (letters of any script kept)."""
+    h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading.strip().lower())
+    return re.sub(r"[^\w\- ]", "", h).replace(" ", "-")
+
+
+def md_headings(text: str) -> list[tuple[int, str, str]]:
+    """(line index, heading text, GitHub anchor) for every Markdown heading outside code fences, duplicates numbered."""
+    out, seen, fence = [], {}, False
+    for i, line in enumerate(text.split("\n")):
+        if line.startswith("```"):
+            fence = not fence
+        m = None if fence else re.match(r"^(#{1,6})\s+(.+?)\s*#*$", line)
+        if m:
+            s = gh_slug(m.group(2))
+            n = seen.get(s, 0)
+            seen[s] = n + 1
+            out.append((i, m.group(2), s if n == 0 else f"{s}-{n}"))
+    return out
+
+
+def add_en_anchors(en: str, zh: str) -> str:
+    """Put each English heading's anchor above the matching Chinese heading, so #english-slug links work on every page.
+
+    Headings are paired by position (test_same_structure keeps the two pages in step). Existing anchor lines are
+    rebuilt, so the step is idempotent."""
+    zh = _EN_ANCHOR.sub("", zh)
+    zh = re.sub(r'(<h3[^>]*>)<a name="[^"]+"></a>', r"\1", zh)
+    en_h, zh_h = md_headings(en), md_headings(zh)
+    if len(en_h) != len(zh_h):
+        raise SystemExit(f"README.zh-CN.md has {len(zh_h)} headings, README.md has {len(en_h)}; keep the structure the same")
+    lines = zh.split("\n")
+    for (_, _, en_slug), (i, _, zh_slug) in sorted(zip(en_h, zh_h), key=lambda pair: -pair[1][0]):
+        if en_slug != zh_slug:
+            lines[i:i] = [f'<a name="{en_slug}"></a>', ""]
+    zh = "\n".join(lines)
+    # the hero tagline is an HTML <h3>; put its English slug inside it (no extra paragraph) so links written
+    # against the English page still land here. Hand-written <a name> lines right above zh headings are rebuilt.
+    en_t, zh_t = _HTML_H3.search(en), _HTML_H3.search(zh)
+    if en_t and zh_t:
+        en_slug = gh_slug(re.sub(r"<[^>]+>|<!--.*?-->", "", en_t.group(1)))
+        inner = zh_t.start(1)
+        zh = zh[:inner] + f'<a name="{en_slug}"></a>' + zh[inner:]
+    return zh
+
+
 def apply_injections(c: dict, only_check: bool) -> bool:
-    ok = True
+    texts: dict[Path, tuple[str, str]] = {}
     for rel, name, fn in INJECTIONS:
         path = ROOT / rel
         if not path.exists():
             continue
-        old = path.read_text()
-        new = inject(old, name, fn(c))
+        old, cur = texts.get(path, (path.read_text(),) * 2)
+        texts[path] = (old, inject(cur, name, fn(c)))
+    # injected blocks hold headings too, so the English anchors go in after every block is filled
+    zh_path, en_path = ROOT / "README.zh-CN.md", ROOT / "README.md"
+    old, cur = texts.get(zh_path, (zh_path.read_text(),) * 2)
+    en = texts.get(en_path, (None, en_path.read_text()))[1]
+    texts[zh_path] = (old, add_en_anchors(en, cur))
+    ok = True
+    for path, (old, new) in texts.items():
         if new != old:
             if only_check:
                 ok = False

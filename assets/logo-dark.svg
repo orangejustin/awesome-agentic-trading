@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Awesome Agentic Trading logo">
+<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2F2C"/><stop offset="1" stop-color="#222624"/></linearGradient></defs>
+<rect x="6" y="6" width="244" height="244" rx="58" fill="url(#tile)" stroke="#3A403B" stroke-width="2"/>
+<path d="M78 96V176" stroke="#C9D4C6" stroke-width="8" stroke-linecap="round"/>
+<rect x="63" y="112" width="30" height="48" rx="7" fill="#C9D4C6"/>
+<path d="M128 80V146" stroke="#D99A7E" stroke-width="8" stroke-linecap="round"/>
+<rect x="113" y="92" width="30" height="34" rx="7" fill="#D99A7E"/>
+<path d="M178 42V134" stroke="#C9D4C6" stroke-width="8" stroke-linecap="round"/>
+<rect x="163" y="58" width="30" height="60" rx="7" fill="#C9D4C6"/>
+<polyline points="46,216 92,202 138,208 184,182 222,154" fill="none" stroke="#C9D4C6" stroke-opacity=".7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46" cy="216" r="15" fill="#95B9BA" stroke="#2B2F2C" stroke-width="4"/>
+<circle cx="92" cy="202" r="15" fill="#A6A9CB" stroke="#2B2F2C" stroke-width="4"/>
+<circle cx="138" cy="208" r="15" fill="#D3A595" stroke="#2B2F2C" stroke-width="4"/>
+<circle cx="184" cy="182" r="15" fill="#9EB9A2" stroke="#2B2F2C" stroke-width="4"/>
+<circle cx="222" cy="154" r="15" fill="#CBB48C" stroke="#2B2F2C" stroke-width="4"/>
+</svg>
