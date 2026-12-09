@@ -66,11 +66,11 @@ class Catalog(unittest.TestCase):
             [dict(ok, sources=[s for s in ok["sources"] if s["what"] != "limit"])], layers)))
         self.assertTrue(any("must be a list" in e for e in build.check_hosted([dict(ok, layers="data")], layers)))
 
-    def test_hosted_services_show_in_each_of_their_layers(self):
+    def test_hosted_services_show_once_on_home_pages_and_on_each_layer_page(self):
         pages = [(ROOT / n).read_text() for n in ("README.md", "README.zh-CN.md", "README.zh-TW.md")]
         for h in self.c["hosted"]:
             for page in pages:
-                self.assertEqual(page.count(f"- [{h['name']}]({h['url']})"), len(h["layers"]))
+                self.assertEqual(page.count(f"- [{h['name']}]({h['url']})"), 1)
             for lay in h["layers"]:
                 self.assertIn(f"[{h['name']}]({h['url']}) 🏢", (ROOT / "layers" / f"{lay}.md").read_text())
 
@@ -136,6 +136,35 @@ class Catalog(unittest.TestCase):
         pages = {lay["id"]: build.render_layer_page(self.c, lay) for lay in self.c["layers"]}
         for p in build.listed(self.c["projects"]):
             self.assertIn(build.tree_url(p), pages[p["layer"]], p["id"])
+
+    def test_every_category_is_in_one_home_page_group(self):
+        self.assertEqual(build.check_groups(self.c["layers"]), [])
+        lay = dict(self.c["layers"][0])
+        lay["group"] = [dict(g, categories=[]) for g in lay["group"]]
+        self.assertTrue(any("exactly one home-page group" in e for e in build.check_groups([lay])))
+        lay["group"] = lay["group"] + [{"title": "x", "title_zh": "x", "categories": ["agent-multi"]}]
+        self.assertTrue(any("not a category of this layer" in e for e in build.check_groups([lay])))
+
+    def test_home_page_shows_a_few_picks_and_every_layer_page_shows_everything(self):
+        en = (ROOT / "README.md").read_text()
+        for lay in self.c["layers"]:
+            page = (ROOT / "layers" / f"{lay['id']}.md").read_text()
+            for g in lay["group"]:
+                picks, more = build.readme_picks(self.c, g)
+                self.assertLessEqual(len(picks), build.README_PICKS)
+                total = sum(1 for p in build.listed(self.c["projects"]) if p["category"] in g["categories"])
+                self.assertEqual(len(picks) + more, total)
+                for p in picks:
+                    self.assertIn(f"- [{p['name']}]({build.gh(p)})", en)
+            for p in build.listed(self.c["projects"]):
+                if p["layer"] == lay["id"]:
+                    self.assertIn(f"[{build.esc(p['name'])}]({build.gh(p)})", page, p["id"])
+
+    def test_home_page_has_no_stars_badge_or_logo(self):
+        for name in ("README.md", "README.zh-CN.md", "README.zh-TW.md"):
+            text = (ROOT / name).read_text()
+            self.assertNotIn("/stargazers", text, name)
+            self.assertNotIn("assets/logo", text, name)
 
     def test_category_must_belong_to_layer(self):
         p = next(p for p in self.c["projects"] if p.get("layer") == "data")

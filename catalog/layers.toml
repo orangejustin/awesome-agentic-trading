@@ -4,6 +4,7 @@
 #   scope     = what belongs here (and, implicitly, what does not)
 #   failures  = how systems usually go wrong at this layer
 #   gaps      = what the catalog shows nobody does well yet
+# Home-page groups (layer.group) gather small categories under one README heading; every category belongs to exactly one.
 # Builder notes (layer.note) are this list's own recommendations, not claims made by any linked source.
 
 [[layer]]
@@ -85,6 +86,26 @@ gaps = "Almost no agent framework ships a point-in-time store. The MCP data serv
   title = "An installed connector is not a working feed"
   body = "A connector that installs and passes its health check has not yet returned correct data. Pin versions, whitelist read-only tools, keep the raw response and its timestamp, and compare price, time, gaps and latency against a licensed source before trusting it."
 
+  [[layer.group]]
+  title = "Market, macro and crypto data"
+  title_zh = "行情、宏观与加密货币数据"
+  categories = ["data-platforms", "data-macro", "data-crypto"]
+
+  [[layer.group]]
+  title = "News, filings and options flow"
+  title_zh = "新闻、监管披露与期权资金流"
+  categories = ["data-news", "data-filings", "data-options", "data-signals"]
+
+  [[layer.group]]
+  title = "Data servers for agents (MCP)"
+  title_zh = "面向智能体的数据服务（MCP）"
+  categories = ["data-mcp"]
+
+  [[layer.group]]
+  title = "Datasets and data validation"
+  title_zh = "数据集与数据校验"
+  categories = ["data-datasets", "data-quality"]
+
 [[layer]]
 id = "agent"
 num = 2
@@ -141,6 +162,21 @@ gaps = "Architecture comparisons rarely control for spend: a design that makes e
   title = "A forecaster is not an explanation"
   body = "Time-series foundation models predict sequences; they do not explain events. Test one against simple statistical baselines and a random walk on the same data, out of sample, with complete OHLCV and timestamps first."
 
+  [[layer.group]]
+  title = "Models and forecasting tools"
+  title_zh = "模型与预测工具"
+  categories = ["agent-models", "agent-forecast"]
+
+  [[layer.group]]
+  title = "Multi-agent and single-agent designs"
+  title_zh = "多智能体与单智能体设计"
+  categories = ["agent-multi", "agent-memory"]
+
+  [[layer.group]]
+  title = "Decisions, risk and learned policies"
+  title_zh = "买卖决策、风控与学习型策略"
+  categories = ["agent-decision", "agent-risk", "agent-rl"]
+
 [[layer]]
 id = "execution"
 num = 3
@@ -176,6 +212,16 @@ gaps = "No catalogued paper is about execution for LLM agents. Most agent projec
   [[layer.note]]
   title = "Charting access is not order authority"
   body = "Connecting an agent to a charting or data platform does not grant it broker execution. Start every connector read-only, review each tool and session permission, and enable write tools one at a time on a paper account."
+
+  [[layer.group]]
+  title = "Broker and venue tools for agents"
+  title_zh = "券商与交易场所工具"
+  categories = ["exec-brokers"]
+
+  [[layer.group]]
+  title = "Trading engines and order pipelines"
+  title_zh = "交易引擎与下单流程"
+  categories = ["exec-engines", "exec-pipelines"]
 
 [[layer]]
 id = "harness"
@@ -227,6 +273,26 @@ gaps = "No catalogued agentic system's headline trading table can be regenerated
   title = "Prove a P&L with a ledger, not a screenshot"
   body = "A credible record shows when each input was available, the price it could have traded at, fees, realized and unrealized P&L, and drawdown. Screenshots of returns without an account ledger are marketing, however large the number."
 
+  [[layer.group]]
+  title = "Research environments and bias control"
+  title_zh = "研究环境与偏差控制"
+  categories = ["harness-research", "harness-robustness"]
+
+  [[layer.group]]
+  title = "Simulators and paper-trading gyms"
+  title_zh = "模拟器与纸面交易环境"
+  categories = ["harness-sim"]
+
+  [[layer.group]]
+  title = "Benchmarks, arenas and forward records"
+  title_zh = "基准、竞技场与前向记录"
+  categories = ["harness-bench"]
+
+  [[layer.group]]
+  title = "Agent harness: loops, evals, traces and state"
+  title_zh = "Agent Harness：循环、评测、追踪与状态"
+  categories = ["harness-runtime"]
+
 [[layer]]
 id = "application"
 num = 5
@@ -271,3 +337,23 @@ gaps = "Loss analysis is missing: no catalogued application reconciles a real ac
   [[layer.note]]
   title = "Process as well as P&L"
   body = "Practitioner routines (pre-market preparation, written rules, a risk check before every order, a trade journal) translate directly into agent workflows. Review a trading agent on two tracks: did it follow its process, and what did it earn after costs."
+
+  [[layer.group]]
+  title = "Research desks and reports"
+  title_zh = "投研与报告"
+  categories = ["app-research"]
+
+  [[layer.group]]
+  title = "AI funds and portfolio managers"
+  title_zh = "AI 基金与组合管理"
+  categories = ["app-funds"]
+
+  [[layer.group]]
+  title = "Alpha factories (automated quant research)"
+  title_zh = "因子工厂（量化研究自动化）"
+  categories = ["app-alpha"]
+
+  [[layer.group]]
+  title = "Prediction markets"
+  title_zh = "预测市场"
+  categories = ["app-prediction"]

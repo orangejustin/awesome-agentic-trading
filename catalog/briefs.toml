@@ -674,10 +674,10 @@ audience_zh = "需要在 MCP 客户端里从一家付费数据商获得广泛非
 limit_zh = "需要 EODHD 密钥；许多工具要求特定付费套餐；有三个工具会触发邮件报告"
 
 [tradingagents-research]
-tagline = "TradingAgents v1: a terminal research agent with specialist agents, data tools and skills"
+tagline = "TradingAgents v1 on the main branch: a terminal research agent with specialist agents, data tools and skills, not the paper's v0.7 framework (Agent layer)"
 audience = "Analysts who want a finance research agent in the terminal"
 limit = "Most data needs a Tauric key; places no trades; not the paper's framework"
-tagline_zh = "TradingAgents v1：终端里的研究智能体，带专项子智能体、数据工具与技能"
+tagline_zh = "TradingAgents 主分支上的 v1：终端里的研究智能体，带专项子智能体、数据工具与技能，不是论文里的 v0.7 框架（在 Agent 层）"
 audience_zh = "想在终端里使用金融研究智能体的分析人员"
 limit_zh = "多数数据要 Tauric 密钥；不下单；不是论文里的那个框架"
 

@@ -115,7 +115,7 @@ Listed in their primary layer; they also ship working code for this one.
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) — Local workspace that gives Claude Code, Codex and other agents market tools and an approved order path. *Primary: [Application layer](application.md).*
 - [Qlib](https://github.com/microsoft/qlib) — Quant research platform with data layer, ML model zoo and backtest tooling. *Primary: [Harness layer](harness.md).*
 - [TickWire](https://github.com/Mathieu2301/tickwire) — TypeScript market toolkit for coding agents on official exchange and broker APIs: candles, watchers, backtests and guarded paper or live orders. *Primary: [Execution layer](execution.md).*
-- [TradingAgents v1 (research terminal)](https://github.com/TauricResearch/TradingAgents) — TradingAgents v1: a terminal research agent with specialist agents, data tools and skills. *Primary: [Application layer](application.md).*
+- [TradingAgents v1 (research terminal)](https://github.com/TauricResearch/TradingAgents) — TradingAgents v1 on the main branch: a terminal research agent with specialist agents, data tools and skills, not the paper's v0.7 framework (Agent layer) *Primary: [Application layer](application.md).*
 
 ## Papers
 

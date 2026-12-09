@@ -388,11 +388,28 @@ def check_components(c: dict) -> list[str]:
     return errs
 
 
+def check_groups(layers: list[dict]) -> list[str]:
+    """Each category sits in exactly one home-page group of its own layer."""
+    errs = []
+    for l in layers:
+        cats = [c["id"] for c in l["category"]]
+        grouped = [cid for g in l.get("group", []) for cid in g["categories"]]
+        for g in l.get("group", []):
+            if not g.get("title") or not g.get("title_zh"):
+                errs.append(f"layer {l['id']}: a home-page group needs title and title_zh")
+        for cid in cats:
+            if grouped.count(cid) != 1:
+                errs.append(f"layer {l['id']}: category {cid} must be in exactly one home-page group")
+        for cid in set(grouped) - set(cats):
+            errs.append(f"layer {l['id']}: home-page group names {cid}, which is not a category of this layer")
+    return errs
+
+
 def check(papers: list[dict], projects: list[dict], layers: list[dict] | None = None) -> list[str]:
     layers = layers or load_layers()
     layer_ids = {l["id"] for l in layers}
     cat_layer = {cat["id"]: l["id"] for l in layers for cat in l["category"]}
-    errs: list[str] = []
+    errs: list[str] = check_groups(layers)
     for p in projects:
         if p["kind"] == "list":
             continue
@@ -707,27 +724,51 @@ def article_date(a: dict, zh: bool = False, month: bool = False) -> str:
 
 # ---------------------------------------------------------------- README blocks
 
-def readme_entry(p: dict, zh: bool) -> str:
-    """One line on the home page: what it is, its limit, and only the marks that change a decision.
-    The commit, check date and license evidence are on the layer page."""
-    b = p["brief"]
-    tag = end_zh(b["tagline_zh"]) if zh else end(b["tagline"])
-    lim = end_zh(b["limit_zh"]) if zh else end(b["limit"])
+README_PICKS = 5  # entries per home-page group; the rest are on the layer page
+
+
+def readme_marks(p: dict) -> str:
+    """The home page shows five marks only (see README_LEGEND); the layer page shows them all."""
     marks = [orders_badge(p)]
-    if p.get("maintenance") or activity(p) != "active":
-        marks.append(status_badge(p))
-    st = p["license_status"]
-    if st == "none":
-        marks.append(f"❓ {'无许可证' if zh else 'no license'}")
-    elif st != "open":
-        marks.append(f"{LICENSE_MARK[st]}`{p['license']}`")
-    if p.get("general"):
-        marks.append("🧰")
+    mt = p.get("maintenance")
+    if mt:
+        url = source(p, "maintenance")
+        marks.append(f"[⚪]({url})" if url else "⚪")
+    elif activity(p) == "dormant":
+        marks.append("⚪")
+    if p["license_status"] != "open":
+        marks.append(f"[❓]({license_url(p)})")
     if p["read"] == "teardown":
         marks.append(f"[🔬](docs/teardowns/{p['id']}.md)")
-    marks = " ".join(x for x in marks if x)
+    return " ".join(x for x in marks if x)
+
+
+def readme_entry(p: dict, zh: bool) -> str:
+    """One line on the home page: the name, the marks that change a decision, and what it is.
+    The limit, the commit, the check date and the evidence for each mark are on the layer page."""
+    b = p["brief"]
+    tag = end_zh(b["tagline_zh"]) if zh else end(b["tagline"])
+    marks = readme_marks(p)
     sep = "：" if zh else " — "
-    return f"- [{p['name']}]({gh(p)}){' ' + marks if marks else ''}{sep}{tag}{'' if zh else ' '}⚠️ {lim}".rstrip()
+    return f"- [{p['name']}]({gh(p)}){' ' + marks if marks else ''}{sep}{tag}"
+
+
+def readme_picks(c: dict, group: dict) -> tuple[list[dict], int]:
+    """Up to README_PICKS entries for a home-page group, one category at a time so each topic shows,
+    finance-specific before general-purpose tools. Returns the picks and how many were left out."""
+    queues = []
+    for cid in group["categories"]:
+        rows = [p for p in listed(c["projects"]) if p["category"] == cid]
+        rows.sort(key=lambda p: (bool(p.get("general")), -stars_num(p), p["name"].lower()))
+        queues.append(rows)
+    total = sum(len(q) for q in queues)
+    picks: list[dict] = []
+    while len(picks) < README_PICKS and any(queues):
+        for q in queues:
+            if q and len(picks) < README_PICKS:
+                picks.append(q.pop(0))
+    picks.sort(key=lambda p: (bool(p.get("general")), -stars_num(p), p["name"].lower()))
+    return picks, total - len(picks)
 
 
 def readme_paper(p: dict, zh: bool) -> str:
@@ -755,54 +796,58 @@ def hosted_orders_badge(h: dict) -> str:
     return {"live": f"[⚡]({url})", "paper": f"[📝]({url})"}.get(h["orders"], "")
 
 
+def hosted_home(h: dict) -> str:
+    """The one layer whose home-page section lists a hosted service: Execution when it can place orders there."""
+    return "execution" if "execution" in h["layers"] else h["layers"][0]
+
+
 def readme_hosted(h: dict, layer: str, zh: bool) -> str:
-    """Data layer: what it reads. Execution layer: how an order gets placed. Other layers: both."""
-    k = {"data": ("reads",), "execution": ("order_path",)}.get(layer, ("reads", "order_path"))
-    if zh:
-        body = "".join(end_zh(h[f + "_zh"]) for f in k)
-        lim = end_zh(h["limit_zh"])
-    else:
-        body = " ".join(end(h[f]) for f in k)
-        lim = end(h["limit"])
-    marks = " ".join(x for x in ("🏢", hosted_orders_badge(h) if layer != "data" else "") if x)
+    """Home page: the name, the order mark and how an order gets placed (or, outside Execution, what it reads).
+    The provider's own pages and the limit are on the layer page."""
+    f = "order_path" if layer == "execution" else "reads"
+    body = end_zh(h[f + "_zh"]) if zh else end(h[f])
+    mark = hosted_orders_badge(h) if layer != "data" else ""
     sep = "：" if zh else " — "
-    return f"- [{h['name']}]({h['url']}) {marks}{sep}{body}{'' if zh else ' '}⚠️ {lim}"
+    return f"- [{h['name']}]({h['url']}){' ' + mark if mark else ''}{sep}{body}"
 
 
 def render_directory(c: dict, zh: bool = False) -> str:
     out: list[str] = []
+    names = {l["id"]: l for l in c["layers"]}
     for lay in c["layers"]:
         lid = lay["id"]
-        nr, np_, na = counts(c, lid)
+        nr = counts(c, lid)[0]
         if zh:
             out += [f"### {lay['num']}. {lay['title_zh']}：{lay['tagline_zh']}", "",
-                    f"> {lay['question_zh']}", "",
-                    f"**{nr} 个仓库 · {np_} 篇论文 · {na} 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/{lid}.md)", ""]
+                    f"[全部 {nr} 个仓库，以及每条的限制、核验的 commit 和证据链接 →](layers/{lid}.md)", ""]
         else:
             out += [f"### {lay['num']}. {lay['title']}: {lay['tagline']}", "",
-                    f"> {lay['question']}", "",
-                    f"**{num(nr, 'repo')} · {num(np_, 'paper')} · {num(na, 'article')}** · [Layer page: evidence links, check dates, every paper →](layers/{lid}.md)", ""]
-        for cat in lay["category"]:
-            rows = [p for p in listed(c["projects"]) if p["category"] == cat["id"]]
-            if not rows:
+                    f"[All {num(nr, 'repository', 'repositories')}, with each one's limit, the commit we checked and the evidence →](layers/{lid}.md)", ""]
+        for g in lay["group"]:
+            picks, more = readme_picks(c, g)
+            if not picks:
                 continue
-            rows.sort(key=lambda p: (bool(p.get("general")), -stars_num(p), p["name"].lower()))
-            out += [f"#### {cat['title_zh'] if zh else cat['title']}", ""]
-            out += [readme_entry(p, zh) for p in rows]
+            out += [f"#### {g['title_zh'] if zh else g['title']}", ""]
+            out += [readme_entry(p, zh) for p in picks]
+            if more:
+                out.append(f"- [另有 {more} 个 →](layers/{lid}.md)" if zh else f"- [{more} more →](layers/{lid}.md)")
             out.append("")
-        hosted = hosted_in(c, lid)
+        hosted = [h for h in hosted_in(c, lid) if hosted_home(h) == lid]
         if hosted:
             out += [f"#### {HOSTED_TITLE_ZH if zh else HOSTED_TITLE}", ""]
             out += [readme_hosted(h, lid, zh) for h in hosted]
             out.append("")
-        ess = sorted((p for p in c["papers"] if p["layer"] == lid and p.get("essential")), key=lambda p: p["published"])
-        feat = sorted((a for a in c["articles"] if a["layer"] == lid and a.get("featured")),
-                      key=lambda a: a.get("date") or a["checked"])
-        if ess or feat:
-            out += [f"#### {'必读' if zh else 'Essential reading'}", ""]
-            out += [readme_paper(p, zh) for p in ess]
-            out += [readme_article(a, zh) for a in feat]
-            out.append("")
+        elsewhere = [h for h in hosted_in(c, lid) if hosted_home(h) != lid]
+        if elsewhere:
+            home = names[hosted_home(elsewhere[0])]
+            anchor = slug(f"{home['num']}. {home['title']}: {home['tagline']}")
+            ns = [h["name"] for h in elsewhere]
+            listed_names = "、".join(ns) if zh else (ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1])
+            if zh:
+                out += [f"{listed_names} 也能读取账户和行情数据，列在[{home['title_zh']}](#{anchor})。", ""]
+            else:
+                out += [f"{listed_names} also {'reads' if len(ns) == 1 else 'read'} account and market data; "
+                        f"{'it is' if len(ns) == 1 else 'they are'} listed under [{home['title']}](#{anchor}).", ""]
     return "\n".join(out).rstrip("\n")
 
 

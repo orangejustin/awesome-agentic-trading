@@ -116,7 +116,7 @@ read = "abstract"
 summary = "One line: what it does and what it reports."
 ```
 
-Papers marked `essential = true` appear on the home page and need a `summary_zh`. A new essential paper should say, in the pull request, why it matters: what changed after it.
+Papers marked `essential = true` get a ⭐ on their layer page and in the paper list, and need a `summary_zh`. A new essential paper should say, in the pull request, why it matters: what changed after it.
 
 ## Articles and posts
 
