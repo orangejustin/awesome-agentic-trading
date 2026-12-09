@@ -1,5 +1,6 @@
 """Documentation hygiene: every relative link and anchor resolves."""
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -17,7 +18,8 @@ def slug(heading: str) -> str:
 
 def anchors(path: Path) -> set[str]:
     text = FENCE.sub("", path.read_text())
-    return {slug(m.group(1)) for m in re.finditer(r"^#{1,6}\s+(.*)$", text, re.M)}
+    return ({slug(m.group(1)) for m in re.finditer(r"^#{1,6}\s+(.*)$", text, re.M)}
+            | set(re.findall(r'<a name="([^"]+)"></a>', text)))
 
 
 def markdown_files():
@@ -141,7 +143,7 @@ class Bilingual(unittest.TestCase):
     def test_each_home_page_links_to_the_other_near_the_top(self):
         pages = {"README.md": ("English", self.en), "README.zh-CN.md": ("简体中文", self.zh), "README.zh-TW.md": ("繁體中文", self.tw)}
         for name, (label, text) in pages.items():
-            top = "\n".join(text.splitlines()[:8])
+            top = "\n".join(text.splitlines()[:45])  # the language switch closes the hero's link bar
             self.assertIn(f"<b>{label}</b>", top, name)  # the page you are on is shown, not linked
             for other, (other_label, _) in pages.items():
                 if other != name:
@@ -166,6 +168,15 @@ class Bilingual(unittest.TestCase):
         self.assertEqual(blocks(self.en), blocks(self.zh))
         self.assertEqual(rows(self.en), rows(self.zh))
         self.assertEqual((shape(self.zh), blocks(self.zh), rows(self.zh)), (shape(self.tw), blocks(self.tw), rows(self.tw)))
+
+    def test_chinese_pages_carry_every_english_anchor(self):
+        # a link such as README.zh-CN.md#start-here, or one copied from the English page, must land on the same section
+        sys.path.insert(0, str(ROOT / "tools"))
+        from build import md_headings
+        en = {s for _, _, s in md_headings(self.en)}
+        for name, text in (("README.zh-CN.md", self.zh), ("README.zh-TW.md", self.tw)):
+            have = {s for _, _, s in md_headings(text)} | set(re.findall(r'<a name="([^"]+)"></a>', text))
+            self.assertEqual(sorted(en - have), [], name)
 
     def test_same_counts_in_the_headline(self):
         def numbers(text):

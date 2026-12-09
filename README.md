@@ -1,20 +1,40 @@
-<p align="center"><img src="assets/banner.svg" alt="Awesome Agentic Trading" width="100%"></p>
+<p align="center">
+  <a href="#start-here"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" width="112" alt="Awesome Agentic Trading logo: three candlesticks above a rising line with one dot for each of the five layers">
+  </picture></a>
+</p>
 
 <h1 align="center">Awesome Agentic Trading</h1>
 
-<p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a></p>
+<h3 align="center">Check a trading agent before you trust it.</h3>
+
+<p align="center">
+  <b>Repositories, papers and posts on LLM agents that research, decide and trade, sorted into five layers: data, agent, execution, harness and application.</b><br>
+  Each repository is read at a pinned commit and listed with its license, whether it can place real orders, and the one limit you should know.<br>
+  It is a map and a set of checks, not a ranking of what makes money.
+</p>
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/ci.yml"><img src="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml/badge.svg" alt="Source check"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
+  <a href="https://github.com/orangejustin/awesome-agentic-trading/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-agentic-trading?label=stars&color=dfe6da&labelColor=5e5c56" alt="GitHub stars"></a>
+  <a href="https://github.com/orangejustin/awesome-agentic-trading/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-agentic-trading?label=updated&color=dfe6da&labelColor=5e5c56" alt="Last updated"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center">A curated, source-checked guide to building and evaluating <b>LLM-powered trading systems</b>, in five layers:<br><b>Data → Agent → Execution → Harness → Application</b></p>
-
 <p align="center"><sub><!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
+
+<p align="center">
+  <b><a href="#start-here">Start here</a></b> &nbsp;·&nbsp;
+  <b><a href="#the-stack">The stack</a></b> &nbsp;·&nbsp;
+  <b><a href="#directory">Directory</a></b> &nbsp;·&nbsp;
+  <b><a href="#lab">Lab</a></b> &nbsp;·&nbsp;
+  <b><a href="CONTRIBUTING.md">Contribute</a></b>
+  <br>
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a>
+</p>
 
 <table>
   <tr>

@@ -21,10 +21,17 @@ except ImportError:  # imported as tools.make_assets
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 FONT = "Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-INK, PAPER, MUTED, LINE = "#0F172A", "#F8FAFC", "#475569", "#CBD5E1"
+# soft, light palette shared with the logo and badges (warm off-white paper, muted layer colours)
+INK, PAPER, MUTED, LINE = "#2F2E2B", "#FAF9F5", "#6B6760", "#E3DED2"
 # one colour per layer, in stack order
-COLORS = {"data": "#0E7490", "agent": "#4F46E5", "execution": "#B91C1C", "harness": "#047857", "application": "#B45309"}
-TINT = {k: v + "1F" for k, v in COLORS.items()}  # 12% alpha fill
+COLORS = {"data": "#4E8A8C", "agent": "#6B6FA8", "execution": "#B5694F", "harness": "#5E8A64", "application": "#A9823F"}
+def _mix(col: str, base: str = PAPER, share: float = 0.14) -> str:
+    """A solid pale tint of a colour (no alpha), so every SVG renderer shows the same fill."""
+    c1, c2 = (tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for h in (col, base))
+    return "#" + "".join(f"{round(x * share + y * (1 - share)):02X}" for x, y in zip(c1, c2))
+
+
+TINT = {k: _mix(v) for k, v in COLORS.items()}  # 14% of the layer colour over the paper
 
 
 def t(x, y, s, size=13, weight=400, fill=INK, anchor="start", extra=""):
@@ -114,7 +121,7 @@ def ladder(projects: list[dict]) -> str:
     count = {r: sum(1 for p in rows if p["evidence"] == r) for r, *_ in RUNGS}
     other = len(rows) - sum(count.values())
     w, h = 960, 516
-    shades = ["#E0E7FF", "#C7D2FE", "#A5B4FC", "#818CF8", "#4F46E5"]
+    shades = ["#EEF2EC", "#DCE5D8", "#C3D3BD", "#8FAE88", "#5E8A64"]
     b = [f'<rect width="{w}" height="{h}" rx="16" fill="{PAPER}"/>',
          t(36, 44, "The evidence ladder", 22, 700),
          t(36, 66, "How far can someone other than the authors inspect the evidence for a project's headline claim?", 13.5, 400, MUTED)]
@@ -125,7 +132,7 @@ def ladder(projects: list[dict]) -> str:
         y = base - hgt
         dark = i >= 3
         txt = "#FFFFFF" if dark else INK
-        sub = "#E0E7FF" if dark else MUTED
+        sub = "#F1F5EF" if dark else MUTED
         b.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{hgt}" rx="10" fill="{shades[i]}"/>')
         b.append(t(x + 14, y + 30, rung, 22, 800, txt))
         b.append(t(x + 14, y + 52, name if len(name) < 20 else "Replicated / OOS", 13.5, 700, txt))
@@ -147,27 +154,46 @@ def ladder(projects: list[dict]) -> str:
     return svg(w, h, "\n".join(b), "The evidence ladder", "Five rungs from an unchecked claim to a forward record, with the number of catalogued projects at each rung.")
 
 
+def logo(dark: bool = False) -> str:
+    """The logo tile: three candles on a rising line, one dot per layer. Original artwork, no text, reads at 32 px."""
+    tile = ("#2B2F2C", "#222624", "#3A403B") if dark else ("#F6F7F2", "#E7ECE3", "#D3DBCE")
+    ink, down = ("#C9D4C6", "#D99A7E") if dark else ("#3F4A44", "#B5694F")
+    b = [f'<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{tile[0]}"/>'
+         f'<stop offset="1" stop-color="{tile[1]}"/></linearGradient></defs>',
+         f'<rect x="6" y="6" width="244" height="244" rx="58" fill="url(#tile)" stroke="{tile[2]}" stroke-width="2"/>']
+    # candles: (x, wick top, body top, body bottom, wick bottom, colour)
+    for x, wt, bt, bb, wb, col in ((78, 96, 112, 160, 176, ink), (128, 80, 92, 126, 146, down), (178, 42, 58, 118, 134, ink)):
+        b.append(f'<path d="M{x} {wt}V{wb}" stroke="{col}" stroke-width="8" stroke-linecap="round"/>')
+        b.append(f'<rect x="{x - 15}" y="{bt}" width="30" height="{bb - bt}" rx="7" fill="{col}"/>')
+    pts = [(46, 216), (92, 202), (138, 208), (184, 182), (222, 154)]
+    b.append('<polyline points="' + " ".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{ink}" stroke-opacity=".45" '
+             'stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+    for (x, y), k in zip(pts, COLORS):
+        b.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{COLORS[k]}" stroke="{tile[0]}" stroke-width="4"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" '
+            f'aria-label="Awesome Agentic Trading logo">\n' + "\n".join(b) + "\n</svg>\n")
+
+
 def banner(c: dict) -> str:
-    w, h = 1280, 300
+    """Social preview card (1280 x 640): logo, name, tagline and counts on the light palette."""
+    w, h = 1280, 640
     rows = listed(c["projects"])
     teardowns = sum(1 for p in c["projects"] if p["read"] == "teardown")
-    keys = list(COLORS)
-    b = [f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#16294A"/></linearGradient></defs>',
-         f'<rect width="{w}" height="{h}" rx="20" fill="url(#g)"/>',
-         t(64, 118, "Awesome Agentic Trading", 58, 800, "#FFFFFF"),
-         t(64, 166, "Repositories, papers and writing on LLM agents that research, decide and trade.", 22, 400, "#B6C4D8"),
-         t(64, 204, "Data  ·  Agent  ·  Execution  ·  Harness  ·  Application", 17, 600, "#7DD3FC"),
-         t(64, 252, f"{num(len(rows), 'repo')}  ·  {num(len(c['papers']), 'paper')}  ·  {num(len(c['articles']), 'article')}  ·  {num(teardowns, 'deep dive')}  ·  every entry dated, checked and given its limit", 15, 400, "#8EA2BD")]
-    pts = [(1010 + i * 58, 236 - [0, 22, 14, 52, 92][i]) for i in range(5)]
-    b.append('<polyline points="' + " ".join(f"{x},{y}" for x, y in pts) + '" fill="none" stroke="#3B4F72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    for (x, y), k in zip(pts, keys):
-        b.append(f'<circle cx="{x}" cy="{y}" r="12" fill="{COLORS[k]}" stroke="#0B1220" stroke-width="3"/>')
+    tile = logo().split("\n", 1)[1].rsplit("</svg>", 1)[0]
+    b = [f'<rect width="{w}" height="{h}" fill="{PAPER}"/>',
+         f'<g transform="translate(96 192) scale(1)">{tile}</g>',
+         t(400, 280, "Awesome Agentic Trading", 64, 800, INK),
+         t(400, 338, "Check a trading agent before you trust it.", 30, 400, MUTED),
+         t(400, 396, "Data  ·  Agent  ·  Execution  ·  Harness  ·  Application", 22, 600, COLORS["harness"]),
+         t(400, 446, f"{num(len(rows), 'repo')}  ·  {num(len(c['papers']), 'paper')}  ·  {num(len(c['articles']), 'article')}  ·  {num(teardowns, 'deep dive')}", 20, 400, MUTED),
+         f'<path d="M96 560 H{w - 96}" stroke="{LINE}" stroke-width="2"/>',
+         t(96, 600, "github.com/orangejustin/awesome-agentic-trading", 18, 400, MUTED)]
     return svg(w, h, "\n".join(b), "Awesome Agentic Trading", "Repositories, papers and writing on LLM agents that research, decide and trade.")
 
 
 def render_all() -> dict[str, str]:
     c = load_all()
-    return {"banner.svg": banner(c), "stack.svg": stack(c), "stack.zh-CN.svg": stack(c, zh=True), "stack.zh-TW.svg": to_tw(stack(c, zh=True)), "ladder.svg": ladder(c["projects"])}
+    return {"logo.svg": logo(), "logo-dark.svg": logo(dark=True), "banner.svg": banner(c), "stack.svg": stack(c), "stack.zh-CN.svg": stack(c, zh=True), "stack.zh-TW.svg": to_tw(stack(c, zh=True)), "ladder.svg": ladder(c["projects"])}
 
 
 def main(argv=None) -> int:

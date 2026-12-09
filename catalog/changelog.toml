@@ -93,3 +93,9 @@ date = "2026-12-09"
 pr = 16
 summary = "Listed Interactive Brokers' and Robinhood's official MCPs under the Data and Execution layers, marked 🏢 as hosted and closed source, with what each reads and how its orders are approved. Removed What's new from the home page; the change log stays in docs/changelog.md."
 summary_zh = "在数据层和执行层列出盈透证券和 Robinhood 的官方 MCP，标 🏢 表示托管、闭源，写明各自能读什么、订单怎么审批。首页去掉“最近更新”，更新记录仍在 docs/changelog.zh-CN.md。"
+
+[[change]]
+date = "2026-12-09"
+pr = 17
+summary = "Restyled the README in a soft, light palette: a new logo, a short hero with the pitch and one row of badges, and lighter layer diagrams. The Chinese pages now carry the English section anchors, so #english-slug links work on all three."
+summary_zh = "README 换成浅色柔和的配色：新标志，开头改成一句定位加一行徽章，五层图和成熟度阶梯也调浅了。中文页补上英文章节锚点，#english-slug 链接在三个版本里都能用。"
