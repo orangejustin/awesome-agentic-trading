@@ -50,7 +50,8 @@ class Catalog(unittest.TestCase):
         ok = {"id": "x", "name": "X MCP", "provider": "X", "url": "https://x.example/docs", "layers": ["data", "execution"],
               "orders": "live", "checked": "2026-12-09", "reads": "r", "reads_zh": "读", "order_path": "o",
               "order_path_zh": "下单", "limit": "l", "limit_zh": "限", "sources": [
-                  {"what": "data", "url": "https://x.example/docs"}, {"what": "orders", "url": "https://x.example/docs"}]}
+                  {"what": "data", "url": "https://x.example/docs"}, {"what": "orders", "url": "https://x.example/docs"},
+                  {"what": "limit", "url": "https://x.example/docs"}]}
         layers = {"data", "execution"}
         self.assertEqual(build.check_hosted([ok], layers), [])
         self.assertTrue(any("orders source" in e for e in build.check_hosted(
@@ -58,12 +59,18 @@ class Catalog(unittest.TestCase):
         self.assertTrue(any("unknown layer" in e for e in build.check_hosted([dict(ok, layers=["nope"])], layers)))
         self.assertTrue(any("missing limit_zh" in e for e in build.check_hosted([dict(ok, limit_zh="")], layers)))
         self.assertTrue(any("duplicate" in e for e in build.check_hosted([ok, ok], layers)))
+        self.assertTrue(any("url must be https" in e for e in build.check_hosted([dict(ok, url="http://x.example")], layers)))
+        bad_src = [dict(s, url="http://x.example") if s["what"] == "data" else s for s in ok["sources"]]
+        self.assertTrue(any("source url must be https" in e for e in build.check_hosted([dict(ok, sources=bad_src)], layers)))
+        self.assertTrue(any("limit source" in e for e in build.check_hosted(
+            [dict(ok, sources=[s for s in ok["sources"] if s["what"] != "limit"])], layers)))
+        self.assertTrue(any("must be a list" in e for e in build.check_hosted([dict(ok, layers="data")], layers)))
 
     def test_hosted_services_show_in_each_of_their_layers(self):
-        en, zh = (ROOT / "README.md").read_text(), (ROOT / "README.zh-CN.md").read_text()
+        pages = [(ROOT / n).read_text() for n in ("README.md", "README.zh-CN.md", "README.zh-TW.md")]
         for h in self.c["hosted"]:
-            self.assertEqual(en.count(f"- [{h['name']}]({h['url']})"), len(h["layers"]))
-            self.assertEqual(zh.count(f"- [{h['name']}]({h['url']})"), len(h["layers"]))
+            for page in pages:
+                self.assertEqual(page.count(f"- [{h['name']}]({h['url']})"), len(h["layers"]))
             for lay in h["layers"]:
                 self.assertIn(f"[{h['name']}]({h['url']}) 🏢", (ROOT / "layers" / f"{lay}.md").read_text())
 

@@ -104,7 +104,7 @@
 
 - [edgartools](https://github.com/dgunning/edgartools)：把 SEC EDGAR 公告轉成 Python 物件與 DataFrame，並提供面向智慧體的 MCP 服務。⚠️ 僅覆蓋美國 SEC 申報主體；請求須帶聯絡身份並遵守 SEC 限速。
 - [FNSPID](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) [💤](https://github.com/Zdong104/FNSPID_Financial_News_Dataset/blob/4054842ec476953b30ee874d4b7e8eea786a21fa/README.md?plain=1#L3) 🔒 `CC-BY-NC-4.0`：4,775 家標普 500 公司在 1999–2023 年間按時間對齊的新聞與價格資料。⚠️ 資料止於 2023 年；授權條款檔案（CC BY-NC）與 README 說明衝突；已停止維護。
-- [Agent-Reach](https://github.com/Panniantong/Agent-Reach) 🧰：讓程式設計智慧體讀取 X、Reddit、小紅書、雪球、影片字幕等平臺的命令列工具。⚠️ 複用瀏覽器登入 Cookie（建議用備用賬號）；有平臺條款風險；健康檢查透過不等於取數正確。
+- [Agent-Reach](https://github.com/Panniantong/Agent-Reach) 🧰：讓程式設計智慧體讀取 X、Reddit、小紅書、雪球、影片字幕等平臺的命令列工具。⚠️ 複用瀏覽器登入 Cookie（建議用備用帳號）；有平臺條款風險；健康檢查透過不等於取數正確。
 - [OpenCLI](https://github.com/jackwener/OpenCLI) 🧰：把網站變成 JSON 命令的瀏覽器自動化命令列，透過已登入的 Chrome 為智慧體取數。⚠️ 以已登入帳戶的權限執行；網站改版會導致介面卡失效；應只放行唯讀命令。
 - [Trafilatura](https://github.com/adbar/trafilatura) 🧰：從新聞、公告網頁中抽取正文與後設資料（標題、作者、日期）。⚠️ 只負責抽取，不支援登入與 JavaScript 渲染；仍需遵守網站條款。
 
@@ -126,8 +126,8 @@
 
 #### 券商官方 MCP（託管、閉源）
 
-- [Interactive Brokers MCP](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢：一個已授權帳戶的持倉、餘額、未成交訂單、交易歷史、保證金和行情；可透過 Claude、ChatGPT 等平臺的認證聯結器接入，也可在任意 MCP 客戶端裡作為自定義聯結器接入。⚠️ 閉源的託管服務。Autonomous Trading 只開放給透過資格步驟的個人非保證金帳戶；關掉它不會撤銷已掛出的訂單。
-- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢：使用者名稱下全部 Robinhood 帳戶（含賬號），以及持倉、餘額、交易流水、訂單歷史和行情。⚠️ 閉源的託管服務。它能讀全部 Robinhood 帳戶，卻只在 Agentic 帳戶裡交易；需要先有一個狀態良好的個人主帳戶。
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢：一個已授權帳戶的持倉、餘額、未成交訂單、交易歷史、保證金和行情；可透過 Claude、ChatGPT 等平臺的認證聯結器接入，也可在任意 MCP 客戶端裡作為自定義聯結器接入。⚠️ 閉源的託管服務。Autonomous Trading 只開放給通過資格測試的個人非保證金帳戶；關掉它不會撤銷已掛出的訂單。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢：該使用者的全部 Robinhood 帳戶（含帳號），以及持倉、餘額、交易流水、訂單歷史和行情。⚠️ 閉源的託管服務。它能讀全部 Robinhood 帳戶，卻只在 Agentic 帳戶裡交易；需要先有一個狀態良好的個人主帳戶。
 
 #### 必讀
 
@@ -203,8 +203,8 @@
 
 #### 券商官方 MCP（託管、閉源）
 
-- [Interactive Brokers MCP](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：兩種模式。Review & Approve：智慧體只起草指令，每一筆訂單由客戶自己提交。Autonomous Trading：智慧體在 AI 分區裡不經逐單審批直接下單，分區注資上限為淨值的 10%（終身累計 1,000 到 25,000 美元），可另設單筆金額、每小時下單數和淨值下限。⚠️ 閉源的託管服務。Autonomous Trading 只開放給透過資格步驟的個人非保證金帳戶；關掉它不會撤銷已掛出的訂單。
-- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：可交易股票、期權和加密資產，但只能在單獨的 Agentic 帳戶裡、用存進該帳戶的錢下單。使用者可以先審核再執行；智慧體被告知不必詢問時，會不經確認直接下單。⚠️ 閉源的託管服務。它能讀全部 Robinhood 帳戶，卻只在 Agentic 帳戶裡交易；需要先有一個狀態良好的個人主帳戶。
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：兩種模式。Review & Approve：智慧體只起草指令，每一筆訂單由帳戶持有人自己提交。Autonomous Trading：智慧體在 AI 分區裡不經逐單審批直接下單，分區注資上限為淨值的 10%（該上限不低於 1,000 美元、不高於 25,000 美元，按所有分區終身累計），可另設單筆金額、每小時下單數和淨值下限。⚠️ 閉源的託管服務。Autonomous Trading 只開放給通過資格測試的個人非保證金帳戶；關掉它不會撤銷已掛出的訂單。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：提供股票、期權和加密資產的交易工具，但只能在單獨的 Agentic 帳戶裡、用存進該帳戶的錢下單。使用者可以先審核再執行；智慧體被告知不必詢問時，可能不經確認直接下單。⚠️ 閉源的託管服務。它能讀全部 Robinhood 帳戶，卻只在 Agentic 帳戶裡交易；需要先有一個狀態良好的個人主帳戶。
 
 #### 必讀
 

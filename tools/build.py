@@ -290,7 +290,9 @@ def check_hosted(services: list[dict], layer_ids: set[str]) -> list[str]:
         if i in seen:
             errs.append(f"{where}: duplicate")
         seen.add(i)
-        for lay in h.get("layers", []):
+        if not isinstance(h.get("layers", []), list):
+            errs.append(f"{where}: layers must be a list")
+        for lay in (h.get("layers") if isinstance(h.get("layers"), list) else []):
             if lay not in layer_ids:
                 errs.append(f"{where}: unknown layer {lay!r}")
         if h.get("orders") not in ORDERS:
@@ -303,6 +305,8 @@ def check_hosted(services: list[dict], layer_ids: set[str]) -> list[str]:
                 errs.append(f"{where}: unknown source kind {s.get('what')!r}")
             if not str(s.get("url", "")).startswith("https://"):
                 errs.append(f"{where}: source url must be https")
+        if "limit" not in whats:
+            errs.append(f"{where}: needs a limit source")
         if "data" not in whats:
             errs.append(f"{where}: needs a data source for what it reads")
         if h.get("orders") in ("live", "paper") and "orders" not in whats:
@@ -847,10 +851,10 @@ def render_recent(c: dict, zh: bool = False, n: int = 3) -> str:
 GH_PULL = "https://github.com/orangejustin/awesome-agentic-trading/pull/"
 
 
-def change_rows(c: dict, zh: bool = False, n: int | None = None) -> list[str]:
+def change_rows(c: dict, zh: bool = False) -> list[str]:
     changes = sorted(c["changelog"], key=lambda ch: (ch["date"], ch["pr"]), reverse=True)
     out = []
-    for ch in changes[:n]:
+    for ch in changes:
         text = ch["summary_zh"] if zh else ch["summary"]
         out.append(f"- **{ch['date']}** · [#{ch['pr']}]({GH_PULL}{ch['pr']}){'：' if zh else ': '}{text}")
     return out

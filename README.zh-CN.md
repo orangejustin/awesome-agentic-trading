@@ -125,8 +125,8 @@
 
 #### 券商官方 MCP（托管、闭源）
 
-- [Interactive Brokers MCP](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢：一个已授权账户的持仓、余额、未成交订单、交易历史、保证金和行情；可通过 Claude、ChatGPT 等平台的认证连接器接入，也可在任意 MCP 客户端里作为自定义连接器接入。⚠️ 闭源的托管服务。Autonomous Trading 只开放给通过资格步骤的个人非保证金账户；关掉它不会撤销已挂出的订单。
-- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢：用户名下全部 Robinhood 账户（含账号），以及持仓、余额、交易流水、订单历史和行情。⚠️ 闭源的托管服务。它能读全部 Robinhood 账户，却只在 Agentic 账户里交易；需要先有一个状态良好的个人主账户。
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢：一个已授权账户的持仓、余额、未成交订单、交易历史、保证金和行情；可通过 Claude、ChatGPT 等平台的认证连接器接入，也可在任意 MCP 客户端里作为自定义连接器接入。⚠️ 闭源的托管服务。Autonomous Trading 只开放给通过资格测试的个人非保证金账户；关掉它不会撤销已挂出的订单。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢：该用户的全部 Robinhood 账户（含账号），以及持仓、余额、交易流水、订单历史和行情。⚠️ 闭源的托管服务。它能读全部 Robinhood 账户，却只在 Agentic 账户里交易；需要先有一个状态良好的个人主账户。
 
 #### 必读
 
@@ -202,8 +202,8 @@
 
 #### 券商官方 MCP（托管、闭源）
 
-- [Interactive Brokers MCP](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：两种模式。Review & Approve：智能体只起草指令，每一笔订单由客户自己提交。Autonomous Trading：智能体在 AI 分区里不经逐单审批直接下单，分区注资上限为净值的 10%（终身累计 1,000 到 25,000 美元），可另设单笔金额、每小时下单数和净值下限。⚠️ 闭源的托管服务。Autonomous Trading 只开放给通过资格步骤的个人非保证金账户；关掉它不会撤销已挂出的订单。
-- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：可交易股票、期权和加密资产，但只能在单独的 Agentic 账户里、用存进该账户的钱下单。用户可以先审核再执行；智能体被告知不必询问时，会不经确认直接下单。⚠️ 闭源的托管服务。它能读全部 Robinhood 账户，却只在 Agentic 账户里交易；需要先有一个状态良好的个人主账户。
+- [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：两种模式。Review & Approve：智能体只起草指令，每一笔订单由账户持有人自己提交。Autonomous Trading：智能体在 AI 分区里不经逐单审批直接下单，分区注资上限为净值的 10%（该上限不低于 1,000 美元、不高于 25,000 美元，按所有分区终身累计），可另设单笔金额、每小时下单数和净值下限。⚠️ 闭源的托管服务。Autonomous Trading 只开放给通过资格测试的个人非保证金账户；关掉它不会撤销已挂出的订单。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：提供股票、期权和加密资产的交易工具，但只能在单独的 Agentic 账户里、用存进该账户的钱下单。用户可以先审核再执行；智能体被告知不必询问时，可能不经确认直接下单。⚠️ 闭源的托管服务。它能读全部 Robinhood 账户，却只在 Agentic 账户里交易；需要先有一个状态良好的个人主账户。
 
 #### 必读
 
