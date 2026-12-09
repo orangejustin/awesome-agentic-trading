@@ -66,7 +66,7 @@
 <!-- /gen:updated -->
 
 <!-- gen:whatsnew -->
-- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15): Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode), replaced the trade-press IBKR article and timeline source with IBKR's release dated 2026-07-28, and added IBKR's 2026-10-21 autonomous trading launch to the timeline.
+- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15): Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode). Replaced the trade-press IBKR article and timeline source with IBKR's 2026-07-28 release, and added IBKR's 2026-10-21 autonomous trading launch to the timeline.
 - **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14): Simplified the top of the home page to one line on what the list is and one line of counts, moved the update date into What's new, and fixed bold text and links that showed as raw Markdown.
 - **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13): Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry.
 <!-- /gen:whatsnew -->
@@ -364,9 +364,9 @@ python tools/verify.py all                                  # re-resolve every a
 The timeline records events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. The newest three are below.
 
 <!-- gen:recent -->
-- **2026-10** · [Interactive Brokers lets agents trade without per-order approval](https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php): A global broker let connected AI submit orders without approval for each trade, inside a separately funded AI Partition, following the client's instructions and within the broker's funding, account and eligibility limits. Approval moved from each order to limits set in advance.
+- **2026-10** · [Interactive Brokers lets agents trade without per-order approval](https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php): A global broker let connected AI place orders without per-trade approval, inside a separately funded AI Partition, under the client's instructions and the broker's funding, account and eligibility limits. Approval moved from each order to instructions and limits fixed before trading starts.
 - **2026-10** · [Alpaca brings paper trading to ChatGPT](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/): A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders.
-- **2026-07** · [Interactive Brokers opens its MCP server to any client](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php): A global broker let any MCP-compatible agent connect to a client's account once the client authorizes it on the broker's own login screen. Each trade instruction still needs the client's review before it becomes an order.
+- **2026-07** · [Interactive Brokers opens its MCP server to any MCP client](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php): A global broker let any MCP-compatible agent connect to a client's account once the client authorizes it on the broker's own login screen. Each trade instruction still needs the client's review before it becomes an order.
 
 Last checked for new events 2026-12-09.
 <!-- /gen:recent -->

@@ -67,7 +67,7 @@
 <!-- /gen:updated -->
 
 <!-- gen:whatsnew -->
-- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15)：新增 Robinhood 和盈透證券自己寫的智慧體交易頁面（接入方式、逐筆確認，以及盈透有額度上限的自主交易模式）；把引用行業媒體的盈透文章和時間線來源換成盈透 2026-07-28 的官方公告；時間線新增盈透 2026-10-21 推出的自主交易。
+- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15)：新增 Robinhood 和盈透證券關於智慧體交易的官方頁面（接入方式、逐單審批，以及盈透有額度上限的自主交易模式）；把盈透那篇行業媒體報道和時間線來源換成盈透 2026-07-28 的官方公告；時間線新增盈透 2026-10-21 推出的自主交易。
 - **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精簡首頁開頭：一句話說明這份清單，一行數字，更新日期移到“最近更新”裡；修好了顯示成原始 Markdown 的加粗和連結。
 - **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成寫明收錄範圍和最近檢查日期的“時間線”，並新增一條時間線條目。
 <!-- /gen:whatsnew -->
@@ -367,9 +367,9 @@ python tools/verify.py all                                  # 重新核對每個
 這裡記的是改變了大家怎麼搭建、怎麼評判交易智慧體的事件，論文、協議、評測、監管、券商開放都算，不只看下單。下面是最近三條。
 
 <!-- gen:recent -->
-- **2026-10** · [盈透證券允許智慧體不經逐筆確認直接下單](https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php)：全球性券商允許接入的 AI 不經逐筆確認直接下單，範圍限在單獨注資的 AI 分區裡，按客戶事先給的指令執行，並受券商的資金、帳戶和資格限制約束。審批從每一筆訂單前移到事先設定的額度。
+- **2026-10** · [盈透證券允許智慧體不經逐單審批直接下單](https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php)：全球性券商允許接入的 AI 不經逐單審批直接下單，範圍限在單獨注資的 AI 分區裡，按客戶的指令執行，並受券商在資金、帳戶和資格上的限制。審批從每一筆訂單改到交易開始前定好的指令和限制上。
 - **2026-10** · [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/)：券商在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。下單權限按模式分開，實盤外掛不能提交、修改或撤銷訂單。
-- **2026-07** · [盈透證券向任意客戶端開放 MCP 服務](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php)：全球性券商允許任何相容 MCP 的智慧體接入客戶帳戶，前提是客戶在券商自己的登入頁上授權。每條交易指令仍要客戶審核後才會變成訂單。
+- **2026-07** · [盈透證券向任意 MCP 客戶端開放 MCP 服務](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php)：全球性券商允許任何相容 MCP 的智慧體接入客戶帳戶，前提是客戶在券商自己的登入頁上授權。每條交易指令仍要客戶審核後才會變成訂單。
 
 最近一次檢查更新：2026-12-09。
 <!-- /gen:recent -->

@@ -85,5 +85,5 @@ summary_zh = "精简首页开头：一句话说明这份清单，一行数字，
 date = "2026-12-09"
 pr = 15
 articles = 4
-summary = "Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode), replaced the trade-press IBKR article and timeline source with IBKR's release dated 2026-07-28, and added IBKR's 2026-10-21 autonomous trading launch to the timeline."
-summary_zh = "新增 Robinhood 和盈透证券自己写的智能体交易页面（接入方式、逐笔确认，以及盈透有额度上限的自主交易模式）；把引用行业媒体的盈透文章和时间线来源换成盈透 2026-07-28 的官方公告；时间线新增盈透 2026-10-21 推出的自主交易。"
+summary = "Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode). Replaced the trade-press IBKR article and timeline source with IBKR's 2026-07-28 release, and added IBKR's 2026-10-21 autonomous trading launch to the timeline."
+summary_zh = "新增 Robinhood 和盈透证券关于智能体交易的官方页面（接入方式、逐单审批，以及盈透有额度上限的自主交易模式）；把盈透那篇行业媒体报道和时间线来源换成盈透 2026-07-28 的官方公告；时间线新增盈透 2026-10-21 推出的自主交易。"

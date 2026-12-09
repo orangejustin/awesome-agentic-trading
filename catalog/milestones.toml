@@ -113,8 +113,8 @@ link = "https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/"
 
 [[milestone]]
 date = "2026-07-28"
-title = "Interactive Brokers opens its MCP server to any client"
-title_zh = "盈透证券向任意客户端开放 MCP 服务"
+title = "Interactive Brokers opens its MCP server to any MCP client"
+title_zh = "盈透证券向任意 MCP 客户端开放 MCP 服务"
 why = "A global broker let any MCP-compatible agent connect to a client's account once the client authorizes it on the broker's own login screen. Each trade instruction still needs the client's review before it becomes an order."
 why_zh = "全球性券商允许任何兼容 MCP 的智能体接入客户账户，前提是客户在券商自己的登录页上授权。每条交易指令仍要客户审核后才会变成订单。"
 link = "https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php"
@@ -130,7 +130,7 @@ link = "https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-
 [[milestone]]
 date = "2026-10-21"
 title = "Interactive Brokers lets agents trade without per-order approval"
-title_zh = "盈透证券允许智能体不经逐笔确认直接下单"
-why = "A global broker let connected AI submit orders without approval for each trade, inside a separately funded AI Partition, following the client's instructions and within the broker's funding, account and eligibility limits. Approval moved from each order to limits set in advance."
-why_zh = "全球性券商允许接入的 AI 不经逐笔确认直接下单，范围限在单独注资的 AI 分区里，按客户事先给的指令执行，并受券商的资金、账户和资格限制约束。审批从每一笔订单前移到事先设定的额度。"
+title_zh = "盈透证券允许智能体不经逐单审批直接下单"
+why = "A global broker let connected AI place orders without per-trade approval, inside a separately funded AI Partition, under the client's instructions and the broker's funding, account and eligibility limits. Approval moved from each order to instructions and limits fixed before trading starts."
+why_zh = "全球性券商允许接入的 AI 不经逐单审批直接下单，范围限在单独注资的 AI 分区里，按客户的指令执行，并受券商在资金、账户和资格上的限制。审批从每一笔订单改到交易开始前定好的指令和限制上。"
 link = "https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php"

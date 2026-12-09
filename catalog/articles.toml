@@ -296,7 +296,7 @@ author = "Robinhood"
 url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/"
 source = "docs"
 layer = "execution"
-why = "Robinhood's setup page for its Trading MCP. The agent can read every Robinhood account the user holds, account numbers included, but can trade only in a separate Agentic account with money deposited there. The user can review an action first; an agent told not to ask can place trades without confirmation."
+why = "Robinhood's setup page for its Trading MCP. The agent can read every Robinhood account the user holds, account numbers included, but can trade only in a separate Agentic account funded with money deposited there. The user can review each action first; an agent told not to ask can place trades without confirmation."
 checked = "2026-12-09"
 
 [[article]]
@@ -316,7 +316,7 @@ url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-2
 source = "blog"
 date = "2026-07-28"
 layer = "execution"
-why = "Any MCP client (the release names Claude Code, Cursor, Perplexity and Windsurf) can connect to an IBKR account as a custom connector once the client logs in on IBKR's own screen and authorizes one account. Each trade instruction still needs the client's review before it becomes an order."
+why = "Any MCP client (the release names Claude Code, Cursor, Perplexity and Windsurf) can connect to an IBKR account as a custom connector once the account holder logs in on IBKR's own screen and authorizes one account. Each trade instruction still needs the account holder's review before it becomes an order."
 checked = "2026-12-09"
 
 [[article]]
@@ -325,7 +325,7 @@ author = "Interactive Brokers"
 url = "https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133"
 source = "docs"
 layer = "execution"
-why = "IBKR's FAQ for both modes. In Review & Approve the agent only drafts instructions, which expire after 7 days unless the client submits them. Autonomous Trading lets the agent order without approval inside an AI Partition: funding is capped at 10% of equity ($1,000 to $25,000, a lifetime total that losses do not reset), with an optional maximum order value, hourly order-rate limit and value floor below which it may only close positions. It needs an individual non-margin account and 10 approved trades on 3 days or a quiz. Switching it off stops new orders but does not cancel pending ones."
+why = "IBKR's FAQ on its two AI trading modes. In Review & Approve, the agent only drafts instructions; they expire after 7 days unless the client submits them. In Autonomous Trading, the agent orders without approval inside an AI Partition funded with up to 10% of equity ($1,000 to $25,000; a lifetime total that losses do not reset). Optional limits cap order value and hourly order count, and set a value floor below which the agent may only close positions. It needs an individual non-margin account, plus 10 trades through Review & Approve on at least 3 days within two weeks, or a short quiz. Switching it off stops new orders but does not cancel pending ones."
 checked = "2026-12-09"
 
 [[article]]
