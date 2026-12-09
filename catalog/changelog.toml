@@ -80,3 +80,10 @@ date = "2026-12-09"
 pr = 14
 summary = "Simplified the top of the home page to one line on what the list is and one line of counts, moved the update date into What's new, and fixed bold text and links that showed as raw Markdown."
 summary_zh = "精简首页开头：一句话说明这份清单，一行数字，更新日期移到“最近更新”里；修好了显示成原始 Markdown 的加粗和链接。"
+
+[[change]]
+date = "2026-12-09"
+pr = 15
+articles = 4
+summary = "Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode). Replaced the trade-press IBKR article and timeline source with IBKR's 2026-07-28 release, and added IBKR's 2026-10-21 autonomous trading launch to the timeline."
+summary_zh = "新增 Robinhood 和盈透证券关于智能体交易的官方页面（接入方式、逐单审批，以及盈透有额度上限的自主交易模式）；把盈透那篇行业媒体报道和时间线来源换成盈透 2026-07-28 的官方公告；时间线新增盈透 2026-10-21 推出的自主交易。"

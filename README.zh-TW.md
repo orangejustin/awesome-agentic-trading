@@ -15,7 +15,7 @@
 
 <p align="center">搭建和評測 <b>LLM 交易系統</b>用的資料清單，每一條都對照過原始來源，按五層排列：<br><b>資料層 → Agent 層 → 執行層 → Harness 層 → 應用層</b></p>
 
-<p align="center"><sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
 
 <table>
   <tr>
@@ -63,13 +63,13 @@
 ## 最近更新
 
 <!-- gen:updated -->
-**更新於 2026-12-09**，截至當日 30 天內新增 24 個倉庫、17 篇論文、5 篇文章。
+**更新於 2026-12-09**，截至當日 30 天內新增 24 個倉庫、17 篇論文、9 篇文章。
 <!-- /gen:updated -->
 
 <!-- gen:whatsnew -->
+- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15)：新增 Robinhood 和盈透證券關於智慧體交易的官方頁面（接入方式、逐單審批，以及盈透有額度上限的自主交易模式）；把盈透那篇行業媒體報道和時間線來源換成盈透 2026-07-28 的官方公告；時間線新增盈透 2026-10-21 推出的自主交易。
 - **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精簡首頁開頭：一句話說明這份清單，一行數字，更新日期移到“最近更新”裡；修好了顯示成原始 Markdown 的加粗和連結。
 - **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成寫明收錄範圍和最近檢查日期的“時間線”，並新增一條時間線條目。
-- **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平實的中文重寫中文頁面，英文沒有改動。
 <!-- /gen:whatsnew -->
 
 [全部更新記錄 →](docs/changelog.zh-TW.md)
@@ -85,7 +85,7 @@
 |---|---|---|---|---|
 | [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 17 | 6 | 7 |
 | [2. Agent 層](layers/agent.md) | 看到訊號之後，它得出什麼結論，理由是什麼？ | 8 | 22 | 3 |
-| [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 18 | 3 | 10 |
+| [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 18 | 3 | 13 |
 | [4. Harness 層](layers/harness.md) | 結果是真的嗎？一旦失效，我們能及時發現嗎？ | 24 | 30 | 16 |
 | [5. 應用層](layers/application.md) | 它替使用者端到端完成哪些工作？ | 20 | 8 | 10 |
 <!-- /gen:stack -->
@@ -182,7 +182,7 @@
 
 > 決策如何安全地變成成交？
 
-**18 個倉庫 · 3 篇論文 · 10 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/execution.md)
+**18 個倉庫 · 3 篇論文 · 13 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/execution.md)
 
 #### 券商與交易場所工具
 
@@ -367,11 +367,11 @@ python tools/verify.py all                                  # 重新核對每個
 這裡記的是改變了大家怎麼搭建、怎麼評判交易智慧體的事件，論文、協議、評測、監管、券商開放都算，不只看下單。下面是最近三條。
 
 <!-- gen:recent -->
+- **2026-10** · [盈透證券允許智慧體不經逐單審批直接下單](https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php)：全球性券商允許接入的 AI 不經逐單審批直接下單，範圍限在單獨注資的 AI 分區裡，按客戶的指令執行，並受券商在資金、帳戶和資格上的限制。審批從每一筆訂單改到交易開始前定好的指令和限制上。
 - **2026-10** · [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/)：券商在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。下單權限按模式分開，實盤外掛不能提交、修改或撤銷訂單。
-- **2026-07** · [盈透證券向任意客戶端開放 MCP 服務](https://fxnewsgroup.com/forex-news/retail-forex/interactive-brokers-enables-traders-to-connect-their-accounts-to-any-mcp-compatible-ai-application/)：全球性券商向任意相容智慧體開放遠端 MCP 服務，支援 OAuth 授權與撤銷。來源為行業媒體報道。
-- **2026-05** · [Robinhood 向智慧體開放實盤交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/)：大型零售券商透過 MCP 向第三方智慧體開放官方下單通道，配有隔離帳戶、交易預覽和緊急停止。下單權限成了產品功能。
+- **2026-07** · [盈透證券向任意 MCP 客戶端開放 MCP 服務](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php)：全球性券商允許任何相容 MCP 的智慧體接入客戶帳戶，前提是客戶在券商自己的登入頁上授權。每條交易指令仍要客戶審核後才會變成訂單。
 
-最近一次檢查更新：2026-12-08。
+最近一次檢查更新：2026-12-09。
 <!-- /gen:recent -->
 
 [完整時間線：從 FinRL（2020）到今天 →](docs/milestones.zh-TW.md)
