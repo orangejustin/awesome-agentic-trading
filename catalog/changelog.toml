@@ -102,7 +102,7 @@ summary_zh = "README 换成浅色柔和的配色：新标志，开头改成标�
 
 [[change]]
 date = "2026-12-09"
-pr = 18
+pr = 19
 repos = 5
 summary = "Split the Data layer into topics (news, filings and congress trades, options flow, macro, crypto, datasets), added the Unusual Whales, CoinGecko, FRED, Financial Modeling Prep and Databento (dbn-go) data servers, and recorded 2 declined candidates."
 summary_zh = "把数据层按主题拆开（新闻、监管披露与国会议员交易、期权资金流、宏观、加密货币、数据集），新增 Unusual Whales、CoinGecko、FRED、Financial Modeling Prep 和 Databento（dbn-go）五个数据服务，另记下 2 个未收录的候选。"

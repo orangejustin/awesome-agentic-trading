@@ -5,7 +5,7 @@
 
 每个合并的 pull request 一行，最新的在最上面。
 
-- **2026-12-09** · [#18](https://github.com/orangejustin/awesome-agentic-trading/pull/18)：把数据层按主题拆开（新闻、监管披露与国会议员交易、期权资金流、宏观、加密货币、数据集），新增 Unusual Whales、CoinGecko、FRED、Financial Modeling Prep 和 Databento（dbn-go）五个数据服务，另记下 2 个未收录的候选。
+- **2026-12-09** · [#19](https://github.com/orangejustin/awesome-agentic-trading/pull/19)：把数据层按主题拆开（新闻、监管披露与国会议员交易、期权资金流、宏观、加密货币、数据集），新增 Unusual Whales、CoinGecko、FRED、Financial Modeling Prep 和 Databento（dbn-go）五个数据服务，另记下 2 个未收录的候选。
 - **2026-12-09** · [#17](https://github.com/orangejustin/awesome-agentic-trading/pull/17)：README 换成浅色柔和的配色：新标志，开头改成标语、简介和一行徽章，五层图和证据阶梯也调浅了。中文页补上英文章节锚点，#english-slug 链接在三个版本中都能用。
 - **2026-12-09** · [#16](https://github.com/orangejustin/awesome-agentic-trading/pull/16)：在数据层和执行层列出盈透证券和 Robinhood 的官方 MCP，标 🏢 表示托管、闭源，写明各自能读什么、订单怎么审批。首页去掉“最近更新”，更新记录仍在 docs/changelog.zh-CN.md。
 - **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15)：新增 Robinhood 和盈透证券关于智能体交易的官方页面（接入方式、逐单审批，以及盈透有额度上限的自主交易模式）；把盈透那篇行业媒体报道和时间线来源换成盈透 2026-07-28 的官方公告；时间线新增盈透 2026-10-21 推出的自主交易。
