@@ -8,14 +8,12 @@
 
 <h1 align="center">Awesome Agentic Trading</h1>
 
-<a name="check-a-trading-agent-before-you-trust-it"></a>
-
-<h3 align="center">先核查，再把交易交給智慧體。</h3>
+<h3 align="center"><a name="check-a-trading-agent-before-you-trust-it"></a>交易智慧體，先核查再信任。</h3>
 
 <p align="center">
-  <b>收錄用 LLM 智慧體做研究、做決策、下單交易的倉庫、論文和文章，按資料、Agent、執行、Harness、應用五層排列。</b><br>
-  每個倉庫都在一個固定的 commit 上讀過，寫明授權條款、能不能下真實訂單，以及你該知道的那條限制。<br>
-  這是一張地圖和一套核查方法，不是賺錢排行榜。
+  <b>這裡收錄 LLM 交易智慧體的倉庫、論文和文章，從研究市場、做決策到下單都有。</b><br>
+  每個倉庫都鎖定一個 commit 讀過，標明授權條款、能否下真實訂單，以及最主要的一條限制。<br>
+  條目分資料、Agent、執行、Harness、應用五層。這是一張地圖，不是賺錢排行榜。
 </p>
 
 <p align="center">
@@ -24,7 +22,7 @@
   <a href="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml/badge.svg" alt="來源核查"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-agentic-trading?label=stars&color=dfe6da&labelColor=5e5c56" alt="GitHub 星標"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-agentic-trading?label=updated&color=dfe6da&labelColor=5e5c56" alt="最近更新"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="MIT 授權條款"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="授權條款：MIT"></a>
 </p>
 
 <p align="center"><sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>

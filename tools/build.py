@@ -1399,6 +1399,7 @@ def add_en_anchors(en: str, zh: str) -> str:
     Headings are paired by position (test_same_structure keeps the two pages in step). Existing anchor lines are
     rebuilt, so the step is idempotent."""
     zh = _EN_ANCHOR.sub("", zh)
+    zh = re.sub(r'(<h3[^>]*>)<a name="[^"]+"></a>', r"\1", zh)
     en_h, zh_h = md_headings(en), md_headings(zh)
     if len(en_h) != len(zh_h):
         raise SystemExit(f"README.zh-CN.md has {len(zh_h)} headings, README.md has {len(en_h)}; keep the structure the same")
@@ -1407,11 +1408,13 @@ def add_en_anchors(en: str, zh: str) -> str:
         if en_slug != zh_slug:
             lines[i:i] = [f'<a name="{en_slug}"></a>', ""]
     zh = "\n".join(lines)
-    # the hero tagline is an HTML <h3>; GitHub gives it an anchor too, so carry the English one
+    # the hero tagline is an HTML <h3>; put its English slug inside it (no extra paragraph) so links written
+    # against the English page still land here. Hand-written <a name> lines right above zh headings are rebuilt.
     en_t, zh_t = _HTML_H3.search(en), _HTML_H3.search(zh)
     if en_t and zh_t:
         en_slug = gh_slug(re.sub(r"<[^>]+>|<!--.*?-->", "", en_t.group(1)))
-        zh = zh[: zh_t.start()] + f'<a name="{en_slug}"></a>\n\n' + zh[zh_t.start():]
+        inner = zh_t.start(1)
+        zh = zh[:inner] + f'<a name="{en_slug}"></a>' + zh[inner:]
     return zh
 
 

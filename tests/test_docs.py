@@ -143,7 +143,7 @@ class Bilingual(unittest.TestCase):
     def test_each_home_page_links_to_the_other_near_the_top(self):
         pages = {"README.md": ("English", self.en), "README.zh-CN.md": ("简体中文", self.zh), "README.zh-TW.md": ("繁體中文", self.tw)}
         for name, (label, text) in pages.items():
-            top = "\n".join(text.splitlines()[:45])  # the language switch closes the hero's link bar
+            top = "\n".join(text.splitlines()[:40])  # the language switch closes the hero's link bar
             self.assertIn(f"<b>{label}</b>", top, name)  # the page you are on is shown, not linked
             for other, (other_label, _) in pages.items():
                 if other != name:

@@ -97,5 +97,5 @@ summary_zh = "在数据层和执行层列出盈透证券和 Robinhood 的官方 
 [[change]]
 date = "2026-12-09"
 pr = 17
-summary = "Restyled the README in a soft, light palette: a new logo, a short hero with the pitch and one row of badges, and lighter layer diagrams. The Chinese pages now carry the English section anchors, so #english-slug links work on all three."
-summary_zh = "README 换成浅色柔和的配色：新标志，开头改成一句定位加一行徽章，五层图和成熟度阶梯也调浅了。中文页补上英文章节锚点，#english-slug 链接在三个版本里都能用。"
+summary = "Restyled the README in a soft, light palette: a new logo, a short hero with the pitch and one row of badges, and lighter stack and evidence-ladder diagrams. The Chinese pages now carry the English section anchors, so #english-slug links work on all three."
+summary_zh = "README 换成浅色柔和的配色：新标志，开头改成标语、简介和一行徽章，五层图和证据阶梯也调浅了。中文页补上英文章节锚点，#english-slug 链接在三个版本中都能用。"

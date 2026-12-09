@@ -2,7 +2,7 @@
 <title id="t">Awesome Agentic Trading</title>
 <desc id="d">Repositories, papers and writing on LLM agents that research, decide and trade.</desc>
 <rect width="1280" height="640" fill="#FAF9F5"/>
-<g transform="translate(96 192) scale(1)"><defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F7F2"/><stop offset="1" stop-color="#E7ECE3"/></linearGradient></defs>
+<g transform="translate(96 192)"><defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F7F2"/><stop offset="1" stop-color="#E7ECE3"/></linearGradient></defs>
 <rect x="6" y="6" width="244" height="244" rx="58" fill="url(#tile)" stroke="#D3DBCE" stroke-width="2"/>
 <path d="M78 96V176" stroke="#3F4A44" stroke-width="8" stroke-linecap="round"/>
 <rect x="63" y="112" width="30" height="48" rx="7" fill="#3F4A44"/>
@@ -10,14 +10,14 @@
 <rect x="113" y="92" width="30" height="34" rx="7" fill="#B5694F"/>
 <path d="M178 42V134" stroke="#3F4A44" stroke-width="8" stroke-linecap="round"/>
 <rect x="163" y="58" width="30" height="60" rx="7" fill="#3F4A44"/>
-<polyline points="46,216 92,202 138,208 184,182 222,154" fill="none" stroke="#3F4A44" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="46" cy="216" r="10" fill="#4E8A8C" stroke="#F6F7F2" stroke-width="4"/>
-<circle cx="92" cy="202" r="10" fill="#6B6FA8" stroke="#F6F7F2" stroke-width="4"/>
-<circle cx="138" cy="208" r="10" fill="#B5694F" stroke="#F6F7F2" stroke-width="4"/>
-<circle cx="184" cy="182" r="10" fill="#5E8A64" stroke="#F6F7F2" stroke-width="4"/>
-<circle cx="222" cy="154" r="10" fill="#A9823F" stroke="#F6F7F2" stroke-width="4"/>
+<polyline points="46,216 92,202 138,208 184,182 222,154" fill="none" stroke="#3F4A44" stroke-opacity=".7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46" cy="216" r="15" fill="#4E8A8C" stroke="#F6F7F2" stroke-width="4"/>
+<circle cx="92" cy="202" r="15" fill="#6B6FA8" stroke="#F6F7F2" stroke-width="4"/>
+<circle cx="138" cy="208" r="15" fill="#B5694F" stroke="#F6F7F2" stroke-width="4"/>
+<circle cx="184" cy="182" r="15" fill="#5E8A64" stroke="#F6F7F2" stroke-width="4"/>
+<circle cx="222" cy="154" r="15" fill="#A9823F" stroke="#F6F7F2" stroke-width="4"/>
 </g>
-<text x="400" y="280" font-size="64" font-weight="800" fill="#2F2E2B" text-anchor="start" >Awesome Agentic Trading</text>
+<text x="400" y="280" font-size="56" font-weight="800" fill="#2F2E2B" text-anchor="start" >Awesome Agentic Trading</text>
 <text x="400" y="338" font-size="30" font-weight="400" fill="#6B6760" text-anchor="start" >Check a trading agent before you trust it.</text>
 <text x="400" y="396" font-size="22" font-weight="600" fill="#5E8A64" text-anchor="start" >Data  ·  Agent  ·  Execution  ·  Harness  ·  Application</text>
 <text x="400" y="446" font-size="20" font-weight="400" fill="#6B6760" text-anchor="start" >87 repos  ·  76 papers  ·  49 articles  ·  5 deep dives</text>

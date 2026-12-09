@@ -25,11 +25,11 @@
 <text x="478" y="424" font-size="22" font-weight="800" fill="#2F2E2B" text-anchor="middle" >8</text>
 <text x="478" y="442" font-size="11.5" font-weight="400" fill="#6B6760" text-anchor="middle" >catalog projects</text>
 <rect x="576" y="168" width="164" height="228" rx="10" fill="#8FAE88"/>
-<text x="590" y="198" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="start" >L3</text>
-<text x="590" y="220" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="start" >Replicated / OOS</text>
-<text x="590" y="240" font-size="11.5" font-weight="400" fill="#F1F5EF" text-anchor="start" >Someone else reran</text>
-<text x="590" y="255" font-size="11.5" font-weight="400" fill="#F1F5EF" text-anchor="start" >it, or it holds after</text>
-<text x="590" y="270" font-size="11.5" font-weight="400" fill="#F1F5EF" text-anchor="start" >the cutoff.</text>
+<text x="590" y="198" font-size="22" font-weight="800" fill="#2F2E2B" text-anchor="start" >L3</text>
+<text x="590" y="220" font-size="13.5" font-weight="700" fill="#2F2E2B" text-anchor="start" >Replicated / OOS</text>
+<text x="590" y="240" font-size="11.5" font-weight="400" fill="#6B6760" text-anchor="start" >Someone else reran</text>
+<text x="590" y="255" font-size="11.5" font-weight="400" fill="#6B6760" text-anchor="start" >it, or it holds after</text>
+<text x="590" y="270" font-size="11.5" font-weight="400" fill="#6B6760" text-anchor="start" >the cutoff.</text>
 <text x="658" y="424" font-size="22" font-weight="800" fill="#2F2E2B" text-anchor="middle" >0</text>
 <text x="658" y="442" font-size="11.5" font-weight="400" fill="#6B6760" text-anchor="middle" >catalog projects</text>
 <rect x="756" y="122" width="164" height="274" rx="10" fill="#5E8A64"/>

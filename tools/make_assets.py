@@ -130,7 +130,7 @@ def ladder(projects: list[dict]) -> str:
         x = 36 + i * (bw + gap)
         hgt = 90 + i * 46
         y = base - hgt
-        dark = i >= 3
+        dark = i >= 4
         txt = "#FFFFFF" if dark else INK
         sub = "#F1F5EF" if dark else MUTED
         b.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{hgt}" rx="10" fill="{shades[i]}"/>')
@@ -166,10 +166,11 @@ def logo(dark: bool = False) -> str:
         b.append(f'<path d="M{x} {wt}V{wb}" stroke="{col}" stroke-width="8" stroke-linecap="round"/>')
         b.append(f'<rect x="{x - 15}" y="{bt}" width="30" height="{bb - bt}" rx="7" fill="{col}"/>')
     pts = [(46, 216), (92, 202), (138, 208), (184, 182), (222, 154)]
-    b.append('<polyline points="' + " ".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{ink}" stroke-opacity=".45" '
-             'stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+    b.append('<polyline points="' + " ".join(f"{x},{y}" for x, y in pts) + f'" fill="none" stroke="{ink}" stroke-opacity=".7" '
+             'stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')
     for (x, y), k in zip(pts, COLORS):
-        b.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{COLORS[k]}" stroke="{tile[0]}" stroke-width="4"/>')
+        fill = _mix(COLORS[k], "#FFFFFF", 0.6) if dark else COLORS[k]
+        b.append(f'<circle cx="{x}" cy="{y}" r="15" fill="{fill}" stroke="{tile[0]}" stroke-width="4"/>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" '
             f'aria-label="Awesome Agentic Trading logo">\n' + "\n".join(b) + "\n</svg>\n")
 
@@ -181,8 +182,8 @@ def banner(c: dict) -> str:
     teardowns = sum(1 for p in c["projects"] if p["read"] == "teardown")
     tile = logo().split("\n", 1)[1].rsplit("</svg>", 1)[0]
     b = [f'<rect width="{w}" height="{h}" fill="{PAPER}"/>',
-         f'<g transform="translate(96 192) scale(1)">{tile}</g>',
-         t(400, 280, "Awesome Agentic Trading", 64, 800, INK),
+         f'<g transform="translate(96 192)">{tile}</g>',
+         t(400, 280, "Awesome Agentic Trading", 56, 800, INK),
          t(400, 338, "Check a trading agent before you trust it.", 30, 400, MUTED),
          t(400, 396, "Data  ·  Agent  ·  Execution  ·  Harness  ·  Application", 22, 600, COLORS["harness"]),
          t(400, 446, f"{num(len(rows), 'repo')}  ·  {num(len(c['papers']), 'paper')}  ·  {num(len(c['articles']), 'article')}  ·  {num(teardowns, 'deep dive')}", 20, 400, MUTED),

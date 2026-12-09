@@ -10,9 +10,9 @@
 <h3 align="center">Check a trading agent before you trust it.</h3>
 
 <p align="center">
-  <b>Repositories, papers and posts on LLM agents that research, decide and trade, sorted into five layers: data, agent, execution, harness and application.</b><br>
-  Each repository is read at a pinned commit and listed with its license, whether it can place real orders, and the one limit you should know.<br>
-  It is a map and a set of checks, not a ranking of what makes money.
+  <b>Repositories, papers and posts on LLM agents that research markets, decide and place trades.</b><br>
+  Each repository is read at a pinned commit and marked with its license, whether it can send real orders, and its main limit.<br>
+  Entries sit in five layers, from data to application. It is a map, not a ranking of what makes money.
 </p>
 
 <p align="center">
