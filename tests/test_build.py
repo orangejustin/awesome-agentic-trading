@@ -66,6 +66,12 @@ class Catalog(unittest.TestCase):
         self.assertTrue(any("limit source" in e for e in build.check_hosted(
             [dict(ok, sources=[s for s in ok["sources"] if s["what"] != "limit"])], layers)))
         self.assertTrue(any("must be a list" in e for e in build.check_hosted([dict(ok, layers="data")], layers)))
+        data_only = {k: v for k, v in ok.items() if k not in ("order_path", "order_path_zh")}
+        data_only.update(orders="none", layers=["data"], sources=[s for s in ok["sources"] if s["what"] != "orders"])
+        self.assertEqual(build.check_hosted([data_only], layers), [])
+        self.assertTrue(any("missing order_path_zh" in e for e in build.check_hosted([dict(ok, order_path_zh="")], layers)))
+        self.assertTrue(any("only for services that place orders" in e
+                            for e in build.check_hosted([dict(data_only, order_path="o")], layers)))
 
     def test_hosted_services_show_once_on_home_pages_and_on_each_layer_page(self):
         pages = [(ROOT / n).read_text() for n in ("README.md", "README.zh-CN.md", "README.zh-TW.md")]
@@ -74,6 +80,13 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(page.count(f"- [{h['name']}]({h['url']})"), 1)
             for lay in h["layers"]:
                 self.assertIn(f"[{h['name']}]({h['url']}) 🏢", (ROOT / "layers" / f"{lay}.md").read_text())
+
+    def test_hosted_services_sit_under_their_home_layer_heading(self):
+        text = (ROOT / "README.md").read_text()
+        for h in self.c["hosted"]:
+            title = build.HOSTED_README_TITLES[build.hosted_home(h)][0]
+            line = text.index(f"- [{h['name']}]({h['url']})")
+            self.assertEqual(text.rfind("#### ", 0, line), text.index(f"#### {title}"))
 
     def test_home_page_has_no_whats_new(self):
         for name in ("README.md", "README.zh-CN.md", "README.zh-TW.md"):

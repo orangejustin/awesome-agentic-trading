@@ -132,6 +132,16 @@
 - [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) [❓](https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/LICENSE)：FRED/ALFRED 时点数据库：按某一天实际发布的版本查询宏观序列。
 - [pandera](https://github.com/unionai-oss/pandera)：数据框的模式与统计校验：缺 K 线、类型错误、价格越界时立即失败。
 
+<a name="official-data-mcps-hosted-closed-source"></a>
+
+#### 数据商官方 MCP（托管、闭源）
+
+- [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp)：CoinMarketCap 官方托管的 MCP：加密资产报价、市场指标、技术分析、新闻和热门叙事，需要 API key。
+- [Dune MCP](https://docs.dune.com/docs/agents/mcp)：Dune 官方托管的 MCP：查找数据表，对解码后的链上数据编写并运行 DuneSQL，按 API 额度计费。
+- [Glassnode MCP Server](https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server)：Glassnode 官方托管的 MCP（测试版）：加密资产的链上指标，不用 key 时只有 30 天历史。
+- [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/)：Quiver Quantitative 官方托管的 MCP：国会议员交易、游说、政府合同和 Polymarket 赔率；内部人交易和 13F 数据要更高一档的方案。
+- [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server)：Twelve Data 官方托管的 MCP：价格、技术指标、基本面、ETF、新闻和监管文件，用 Twelve Data 账户登录。
+
 IBKR AI Integration (official MCP)、Robinhood Trading MCP 也属于这一层，列在[执行层](#3-execution-layer-how-it-acts)。
 
 <a name="2-agent-layer-how-it-thinks"></a>

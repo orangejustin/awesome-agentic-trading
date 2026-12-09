@@ -273,20 +273,23 @@ def check_changelog(changes: list[dict]) -> list[str]:
 
 
 HOSTED_FIELDS = ("id", "name", "provider", "url", "layers", "orders", "checked", "reads", "reads_zh",
-                 "order_path", "order_path_zh", "brief", "brief_zh", "limit", "limit_zh", "sources")
+                 "brief", "brief_zh", "limit", "limit_zh", "sources")
+HOSTED_ORDER_FIELDS = ("order_path", "order_path_zh")  # needed when the service can place orders
 HOSTED_WHAT = {"data", "orders", "limit"}
 
 
 def check_hosted(services: list[dict], layer_ids: set[str]) -> list[str]:
-    """Official broker MCPs (catalog/hosted.toml): closed services the provider runs, cited from its own pages."""
+    """Official hosted MCPs (catalog/hosted.toml): closed services a broker or data provider runs, cited from its own pages."""
     errs: list[str] = []
     seen: set[str] = set()
     for h in services:
         i = h.get("id", "?")
         where = f"hosted {i}"
-        for k in HOSTED_FIELDS:
+        for k in HOSTED_FIELDS + (HOSTED_ORDER_FIELDS if h.get("orders") in ("live", "paper") else ()):
             if not h.get(k):
                 errs.append(f"{where}: missing {k}")
+        if h.get("orders") == "none" and any(h.get(k) for k in HOSTED_ORDER_FIELDS):
+            errs.append(f"{where}: order_path is only for services that place orders")
         if i in seen:
             errs.append(f"{where}: duplicate")
         seen.add(i)
@@ -773,8 +776,12 @@ def readme_picks(c: dict, group: dict) -> tuple[list[dict], int]:
     return picks, total - len(picks)
 
 
-HOSTED_TITLE = "Official broker MCPs (hosted, closed source)"
-HOSTED_TITLE_ZH = "券商官方 MCP（托管、闭源）"
+HOSTED_TITLE = "Official hosted MCPs (closed source)"  # layer pages: broker and data services together
+# Home page: each layer's own heading, so the two sections get different anchors.
+HOSTED_README_TITLES = {
+    "execution": ("Official broker MCPs (hosted, closed source)", "券商官方 MCP（托管、闭源）"),
+    "data": ("Official data MCPs (hosted, closed source)", "数据商官方 MCP（托管、闭源）"),
+}
 
 
 def hosted_in(c: dict, layer: str) -> list[dict]:
@@ -827,7 +834,8 @@ def render_directory(c: dict, zh: bool = False) -> str:
             out.append("")
         hosted = [h for h in hosted_in(c, lid) if hosted_home(h) == lid]
         if hosted:
-            out += [f"#### {HOSTED_TITLE_ZH if zh else HOSTED_TITLE}", ""]
+            en_t, zh_t = HOSTED_README_TITLES.get(lid, (HOSTED_TITLE, "官方托管 MCP（闭源）"))
+            out += [f"#### {zh_t if zh else en_t}", ""]
             out += [readme_hosted(h, lid, zh) for h in hosted]
             out.append("")
         elsewhere = [h for h in hosted_in(c, lid) if hosted_home(h) != lid]
@@ -953,7 +961,7 @@ def headline(c: dict, zh: bool = False) -> str:
 LEGEND = ("Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from "
           "the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · "
           "🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · "
-          "🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted "
+          "🧰 general-purpose tool applied here · 🏢 official service a broker or data provider runs, hosted and closed source · 📖 read in full · 🗂️ machine-extracted "
           "[method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, "
           "at the commit we checked.")
 
@@ -1011,7 +1019,7 @@ def render_layer_page(c: dict, lay: dict) -> str:
     ]
     hosted = hosted_in(c, lid)
     if hosted:
-        L.append("- [Official broker MCPs (hosted, closed source)](#official-broker-mcps-hosted-closed-source)")
+        L.append(f"- [{HOSTED_TITLE}](#{slug(HOSTED_TITLE)})")
     if cross:
         L.append("- [Also relevant from other layers](#also-relevant-from-other-layers)")
     if any(p.get("watch") for p in rows_all):
@@ -1041,14 +1049,17 @@ def render_layer_page(c: dict, lay: dict) -> str:
         L.append("")
     if hosted:
         L += [f"## {HOSTED_TITLE}", "",
-              "Agent connections a broker runs itself. They have no public repository, so they are not repository "
-              "entries; every fact below is from the provider's own pages, read on the date shown.", "",
+              "Agent connections that a broker or data provider runs itself. Their server code is not public, so they "
+              "are not repository entries; every fact below is from the provider's own pages, read on the date shown.", "",
               "| Service | Provider | Reads | Orders | Checked | Key limit |", "|---|---|---|---|---|---|"]
         for h in hosted:
             refs = {w: " ".join(f"[{n}]({s['url']})" for n, s in enumerate((s for s in h["sources"] if s["what"] == w), 1))
                     for w in HOSTED_WHAT}
-            orders = f"{'⚡ live' if h['orders'] == 'live' else '📝 paper' if h['orders'] == 'paper' else 'none'}: " \
-                     f"{esc(h['order_path'])} {refs['orders']}".rstrip()
+            if h["orders"] in ("live", "paper"):
+                orders = f"{'⚡ live' if h['orders'] == 'live' else '📝 paper'}: " \
+                         f"{esc(h['order_path'])} {refs['orders']}".rstrip()
+            else:
+                orders = "none"
             L.append(f"| [{esc(h['name'])}]({h['url']}) 🏢 | {esc(h['provider'])} | {esc(h['reads'])} {refs['data']} | "
                      f"{orders} | {h['checked']} | {esc(h['limit'])} {refs['limit']} |".replace("  |", " |"))
         L.append("")

@@ -1,10 +1,12 @@
-# Official broker MCPs: agent connections that a broker or exchange runs itself. They have no public repository,
-# so they cannot be repository entries (CONTRIBUTING, "What belongs here"); they are listed here instead, in every
-# layer page named in `layers` (the README lists each once), marked 🏢 (hosted, closed source). Every fact comes from the provider's own pages,
-# cited in `sources` (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
+# Official hosted MCPs: agent connections that a broker, exchange or data provider runs itself. Their server code is
+# not public, so they cannot be repository entries (CONTRIBUTING, "What belongs here"); they are listed here instead, in
+# every layer page named in `layers`, marked 🏢 (hosted, closed source). The README lists each once: broker services under
+# Execution, data services under Data. Every fact comes from the provider's own pages, cited in `sources`
+# (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
 #   reads        what the agent can read through it
-#   order_path   how an order gets placed: who approves it, and what limits apply
-#   brief        one line for the home page (brief_zh too): what it is and how orders get placed
+#   orders       "live" or "paper" when it can place orders, "none" for data services
+#   order_path   only when it places orders: who approves an order, and what limits apply
+#   brief        one line for the home page (brief_zh too): what it is and, for brokers, how orders get placed
 #   limit        the one thing a reader should know before connecting an account
 
 [[service]]
@@ -53,4 +55,102 @@ sources = [
   { what = "orders", url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/" },
   { what = "orders", url = "https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/" },
   { what = "limit", url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/" },
+]
+
+[[service]]
+id = "quiver-mcp"
+brief = "Quiver Quantitative's hosted MCP: congressional trades, lobbying, government contracts and Polymarket odds; insider and 13F data on the higher plan"
+brief_zh = "Quiver Quantitative 官方托管的 MCP：国会议员交易、游说、政府合同和 Polymarket 赔率；内部人交易和 13F 数据要更高一档的方案"
+name = "Quiver Quantitative MCP"
+provider = "Quiver Quantitative"
+url = "https://api.quiverquant.com/mcp-server/"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-09"
+reads = "21 tools: congressional trades and legislation, lobbying, government contracts, patents, insider (Form 4) and institutional (13F) holdings, ownership and executive pay, off-exchange and dark-pool volume, and Polymarket odds and trades."
+reads_zh = "21 个工具：国会议员交易和立法、游说、政府合同、专利、内部人交易（Form 4）和机构持仓（13F）、股东结构和高管薪酬、场外和暗池成交量，以及 Polymarket 赔率和成交。"
+limit = "Paid plans only. Every plan includes the MCP, from $30 a month, but that plan gets 13 of the 21 tools and no insider or 13F data."
+limit_zh = "只有付费方案。每个方案都含 MCP，最低每月 30 美元，但这一档只能用 21 个工具里的 13 个，没有内部人交易和 13F 数据。"
+sources = [
+  { what = "data", url = "https://api.quiverquant.com/mcp-server/" },
+  { what = "data", url = "https://quiverquant.com/mcp-setup/" },
+  { what = "limit", url = "https://api.quiverquant.com/pricing/" },
+]
+
+[[service]]
+id = "dune-mcp"
+brief = "Dune's hosted MCP: find tables, then write and run DuneSQL over decoded on-chain data, paid for in API credits"
+brief_zh = "Dune 官方托管的 MCP：查找数据表，对解码后的链上数据编写并运行 DuneSQL，按 API 额度计费"
+name = "Dune MCP"
+provider = "Dune"
+url = "https://docs.dune.com/docs/agents/mcp"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-09"
+reads = "Dune's warehouse of decoded on-chain data across many blockchains: the agent finds tables, writes and runs DuneSQL queries, reads the results and can build charts and dashboards."
+reads_zh = "Dune 数据仓库里多条链解码后的链上数据：智能体可以查找数据表，编写并运行 DuneSQL 查询，读取结果，还能做图表和看板。"
+limit = "Every query run uses the team's API credits, and Free access after the 14-day trial is view-only with no API access. Some of its tools change or delete saved queries and dashboards, and a key with only the Read scope cannot connect."
+limit_zh = "每次运行查询都消耗团队的 API 额度；14 天试用结束后，免费账户只能查看，没有 API 权限。部分工具会修改或删除已保存的查询和看板，只有读权限的 key 连不上。"
+sources = [
+  { what = "data", url = "https://docs.dune.com/docs/agents/mcp" },
+  { what = "limit", url = "https://docs.dune.com/docs/agents/mcp" },
+  { what = "limit", url = "https://docs.dune.com/learning/how-tos/pricing-faqs" },
+]
+
+[[service]]
+id = "glassnode-mcp"
+brief = "Glassnode's hosted MCP, in beta: on-chain metrics for crypto assets, with 30 days of history when used without a key"
+brief_zh = "Glassnode 官方托管的 MCP（测试版）：加密资产的链上指标，不用 key 时只有 30 天历史"
+name = "Glassnode MCP Server"
+provider = "Glassnode"
+url = "https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-09"
+reads = "Glassnode's lists of assets and metrics, metric descriptions, and single or bulk metric fetches."
+reads_zh = "Glassnode 的资产和指标列表、指标说明，以及单个或批量的指标数据。"
+limit = "In beta, and its tools may change. Without a key each fetch covers at most 30 days; a key removes that limit, and then every request uses API credits."
+limit_zh = "还是测试版，工具可能会变。不用 key 时每次最多取 30 天的数据；用 key 可以去掉这个限制，但每次请求都消耗 API 额度。"
+sources = [
+  { what = "data", url = "https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server" },
+  { what = "limit", url = "https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server" },
+]
+
+[[service]]
+id = "coinmarketcap-mcp"
+brief = "CoinMarketCap's hosted MCP: crypto quotes, market metrics, technical analysis, news and trending narratives, with an API key"
+brief_zh = "CoinMarketCap 官方托管的 MCP：加密资产报价、市场指标、技术分析、新闻和热门叙事，需要 API key"
+name = "CoinMarketCap MCP"
+provider = "CoinMarketCap"
+url = "https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-09"
+reads = "12 tools: coin search, live quotes, global market metrics, technical analysis, coin details, latest news, concept search, trending narratives, derivatives, macro events, and on-chain metrics (still in progress)."
+reads_zh = "12 个工具：币种搜索、实时报价、全市场指标、技术分析、币种资料、最新新闻、概念搜索、热门叙事、衍生品、宏观事件，以及仍在开发的链上指标。"
+limit = "Needs a CoinMarketCap API key sent in a header, and its own docs say the data available is limited for now."
+limit_zh = "需要在请求头里带 CoinMarketCap 的 API key；官方文档也说目前能取的数据有限。"
+sources = [
+  { what = "data", url = "https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp" },
+  { what = "limit", url = "https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp" },
+]
+
+[[service]]
+id = "twelve-data-mcp"
+brief = "Twelve Data's hosted MCP: prices, technical indicators, fundamentals, ETFs, news and filings, signed in with a Twelve Data account"
+brief_zh = "Twelve Data 官方托管的 MCP：价格、技术指标、基本面、ETF、新闻和监管文件，用 Twelve Data 账户登录"
+name = "Twelve Data MCP Server (hosted)"
+provider = "Twelve Data"
+url = "https://twelvedata.com/docs/ai/mcp-server"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-09"
+reads = "Prices, 60+ technical indicators, fundamentals, ETFs and funds, company news, market movers and regulatory filings."
+reads_zh = "价格、60 多种技术指标、基本面、ETF 和基金、公司新闻、涨跌榜和监管文件。"
+limit = "The free Basic plan allows 800 API credits a day and is not licensed for commercial use; paid plans start at $29 a month. The repository for running the server yourself has no license file."
+limit_zh = "免费的 Basic 方案每天 800 个 API 额度，且不能商用；付费方案每月 29 美元起。自己部署用的服务器仓库没有许可证文件。"
+sources = [
+  { what = "data", url = "https://twelvedata.com/docs/ai/mcp-server" },
+  { what = "limit", url = "https://twelvedata.com/pricing.md" },
+  { what = "limit", url = "https://github.com/twelvedata/mcp" },
 ]

@@ -11,12 +11,12 @@
 
 **Open gap.** No catalogued paper is about execution for LLM agents. Most agent projects stop at a decision; the order path, limits and reconciliation are left to you.
 
-18 repos · 3 papers · 13 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
+18 repos · 3 papers · 13 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official service a broker or data provider runs, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
 
 ## Contents
 
 - [Repositories](#repositories)
-- [Official broker MCPs (hosted, closed source)](#official-broker-mcps-hosted-closed-source)
+- [Official hosted MCPs (closed source)](#official-hosted-mcps-closed-source)
 - [Also relevant from other layers](#also-relevant-from-other-layers)
 - [Archived and deprecated](#archived-and-deprecated)
 - [Papers](#papers)
@@ -58,9 +58,9 @@
 |---|---|---|---|---|---|---|---|
 | [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) · [🔬 deep dive](../docs/teardowns/finrl-x.md) | Weight-centric pipeline that backtests target weights and sends them to a broker | Developers building trading systems needing shared backtest-to-broker interfaces | 🟢 active, last commit 2026-09-17 | [`Apache-2.0`](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/LICENSE) | ⚡ live [1](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) | [2026-10-26 @ `4409abe`](https://github.com/AI4Finance-Foundation/FinRL-Trading/tree/4409abe925c904e570be78ebfb5e77ac3491dff8) | RL allocator barely beats equal-weight; both trail QQQ without timing overlay |
 
-## Official broker MCPs (hosted, closed source)
+## Official hosted MCPs (closed source)
 
-Agent connections a broker runs itself. They have no public repository, so they are not repository entries; every fact below is from the provider's own pages, read on the date shown.
+Agent connections that a broker or data provider runs itself. Their server code is not public, so they are not repository entries; every fact below is from the provider's own pages, read on the date shown.
 
 | Service | Provider | Reads | Orders | Checked | Key limit |
 |---|---|---|---|---|---|
