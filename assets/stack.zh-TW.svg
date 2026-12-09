@@ -17,7 +17,7 @@
 <text x="58" y="225" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" >4</text>
 <text x="78" y="225" font-size="14.5" font-weight="700" fill="#2F2E2B" text-anchor="start" >Harness 層：如何執行、測試並信任它</text>
 <text x="908" y="225" font-size="12.5" font-weight="600" fill="#5E8A64" text-anchor="end" >24 個倉庫 · 30 篇論文</text>
-<text x="50" y="482" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start" >回測環境 · 模擬器 · 基準與實時競技場 · 偏差控制 · 智慧體迴圈、評測、追蹤與狀態</text>
+<text x="50" y="482" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start" >回測環境 · 模擬器 · 基準與即時競技場 · 偏差控制 · 智慧體迴圈、評測、追蹤與狀態</text>
 <rect x="60" y="252" width="264" height="168" rx="12" fill="#FFFFFF" stroke="#4E8A8C" stroke-width="1.5"/>
 <rect x="60" y="252" width="264" height="168" rx="12" fill="#E2E9E6"/>
 <circle cx="82" cy="276" r="12" fill="#4E8A8C"/>
@@ -27,7 +27,7 @@
 <text x="76" y="330" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 行情、公告與新聞資料</text>
 <text x="76" y="350" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· MCP 資料服務、資料集</text>
 <text x="76" y="370" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 把文字變成訊號</text>
-<text x="76" y="406" font-size="12" font-weight="600" fill="#4E8A8C" text-anchor="start" >17 個倉庫 · 6 篇論文</text>
+<text x="76" y="406" font-size="12" font-weight="600" fill="#4E8A8C" text-anchor="start" >22 個倉庫 · 6 篇論文</text>
 <rect x="348" y="252" width="264" height="168" rx="12" fill="#FFFFFF" stroke="#6B6FA8" stroke-width="1.5"/>
 <rect x="348" y="252" width="264" height="168" rx="12" fill="#E6E6EA"/>
 <circle cx="370" cy="276" r="12" fill="#6B6FA8"/>
@@ -37,7 +37,7 @@
 <text x="364" y="330" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 金融基礎模型與推理模型</text>
 <text x="364" y="350" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 記憶、反思、辯論</text>
 <text x="364" y="370" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 學習得到的（RL）策略</text>
-<text x="364" y="406" font-size="12" font-weight="600" fill="#6B6FA8" text-anchor="start" >8 個倉庫 · 22 篇論文</text>
+<text x="364" y="406" font-size="12" font-weight="600" fill="#6B6FA8" text-anchor="start" >12 個倉庫 · 25 篇論文</text>
 <rect x="636" y="252" width="264" height="168" rx="12" fill="#FFFFFF" stroke="#B5694F" stroke-width="1.5"/>
 <rect x="636" y="252" width="264" height="168" rx="12" fill="#F0E5DE"/>
 <circle cx="658" cy="276" r="12" fill="#B5694F"/>

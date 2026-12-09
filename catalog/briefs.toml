@@ -2,10 +2,10 @@
 # entry only, then reviewed and partly rewritten by hand. tools/atlas.py check requires one entry per non-list project.
 
 [tradingagents]
-tagline = "The paper's LangGraph trading firm: analyst and risk debates that end in five-tier ratings (0.7.x branch)"
+tagline = "The paper's LangGraph trading firm on the 0.7.x branch: analyst and risk debates that end in five-tier ratings; the main branch is now a separate v1 research terminal"
 audience = "Developers building multi-agent LLM trading decision pipelines"
 limit = "Evaluates decision quality only; no portfolio simulator or paper harness; upstream main is now a different product"
-tagline_zh = "论文里那套 LangGraph 多智能体“交易公司”，经过分析和风控辩论给出五级评级（0.7.x 分支）"
+tagline_zh = "论文里那套 LangGraph 多智能体“交易公司”（0.7.x 分支），经过分析和风控辩论给出五级评级；主分支现在是另一个产品：v1 终端投研智能体"
 audience_zh = "构建多智能体 LLM 交易决策流程的开发者"
 limit_zh = "只评估决策质量，没有组合模拟，也没有论文用的评测框架；上游主分支已经换成另一个产品"
 
@@ -369,6 +369,38 @@ tagline_zh = "面向 K 线（OHLCV）序列的基础模型，已发布权重与�
 audience_zh = "把时序基础模型作为智能体可调用预测工具来测试的研究者"
 limit_zh = "研究级预测；使用前须在样本外与简单基线、随机游走对比"
 
+[quant-agent]
+tagline = "Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits"
+audience = "Builders who want an LLM swing trader with explicit exit and risk rules"
+limit = "Sends Alpaca orders (paper by default); no backtest code in the repo; a note in its own config shows it trailing SPY"
+tagline_zh = "按交易时段定时运行的美股多智能体交易系统，入场止损和股数由代码计算，LLM 的离场决定受代码规则限制"
+audience_zh = "想要一个离场和风控规则都写明白的 LLM 波段交易系统的开发者"
+limit_zh = "通过 Alpaca 下单（默认模拟盘）；仓库里没有回测代码；配置文件里的注释写着它跑输了 SPY"
+
+[tradememory-protocol]
+tagline = "Trade memory plus a pre-trade brake that refuses agent orders breaking your own limits before Alpaca sees them"
+audience = "Developers putting a policy gate between an LLM agent and a broker MCP server"
+limit = "The brake is a preview for Alpaca only, needs the AGPL Mnemox Control engine, and forwards real orders on a live account"
+tagline_zh = "交易记忆加下单前刹车，智能体的订单只要超出你设的限制，就在送到 Alpaca 之前被拦下"
+audience_zh = "要在 LLM 智能体和券商 MCP 服务之间加一道规则关卡的开发者"
+limit_zh = "刹车功能仍是预览版，只支持 Alpaca，依赖 AGPL 许可的 Mnemox Control；接实盘账户时会转发真实订单"
+
+[timecopilot]
+tagline = "LLM agent that cross-validates, picks and explains forecasts from statistical and foundation time-series models"
+audience = "Builders who want a forecasting tool an agent can call, with a baseline check built in"
+limit = "Not finance-specific; several foundation-model weights are noncommercial; needs a tool-use LLM key"
+tagline_zh = "LLM 驱动的预测智能体，在统计模型和时序基础模型之间交叉验证，选出表现最好的一个并解释预测结果"
+audience_zh = "想给智能体配一个可调用、自带基线对比的预测工具的开发者"
+limit_zh = "不是金融专用；有几个基础模型的权重限非商用；需要支持工具调用的 LLM 密钥"
+
+[fincast]
+tagline = "Finance time-series foundation model (mixture-of-experts decoder) with zero-shot point and quantile forecasts"
+audience = "Researchers comparing finance-specific forecasters such as Kronos with general ones"
+limit = "Research-only forecasts; weights live on Hugging Face; the README says fine-tuning is still untested"
+tagline_zh = "金融时序基础模型（混合专家解码器），零样本给出点预测和分位数预测"
+audience_zh = "拿 Kronos 这类金融专用预测模型和通用模型做对比的研究者"
+limit_zh = "仅供研究；权重放在 Hugging Face；README 说微调代码还没测完"
+
 [promptfoo]
 tagline = "Declarative evals and red-teaming for prompts and agents, run in CI"
 audience = "Teams regression-testing an agent's research and decision prompts, including prompt-injection resistance"
@@ -642,10 +674,10 @@ audience_zh = "需要在 MCP 客户端里从一家付费数据商获得广泛非
 limit_zh = "需要 EODHD 密钥；许多工具要求特定付费套餐；有三个工具会触发邮件报告"
 
 [tradingagents-research]
-tagline = "TradingAgents v1: a terminal research agent with specialist agents, data tools and skills"
+tagline = "TradingAgents v1 on the main branch: a terminal research agent with specialist agents, data tools and skills, not the paper's v0.7 framework (Agent layer)"
 audience = "Analysts who want a finance research agent in the terminal"
 limit = "Most data needs a Tauric key; places no trades; not the paper's framework"
-tagline_zh = "TradingAgents v1：终端里的研究智能体，带专项子智能体、数据工具与技能"
+tagline_zh = "TradingAgents 主分支上的 v1：终端里的研究智能体，带专项子智能体、数据工具与技能，不是论文里的 v0.7 框架（在 Agent 层）"
 audience_zh = "想在终端里使用金融研究智能体的分析人员"
 limit_zh = "多数数据要 Tauric 密钥；不下单；不是论文里的那个框架"
 
@@ -720,3 +752,43 @@ limit = "Real orders only when self-hosted with your own Kite Connect keys; the 
 tagline_zh = "Zerodha 官方 Kite MCP 服务器：持仓、行情、下单和 GTT 单，面向印度市场"
 audience_zh = "想把 LLM 智能体接到 Kite 账户的 Zerodha 用户"
 limit_zh = "自建部署才会实盘下单，需自备 Kite Connect 密钥；官方托管服务不含下单工具"
+
+[unusual-whales-mcp]
+tagline = "Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades"
+audience = "Builders who want options flow and positioning data in an agent and already pay for the API"
+limit = "Paid API plans only, no free tier; no streaming through MCP; premium tools off by default"
+tagline_zh = "Unusual Whales 官方 MCP 服务：期权资金流、暗池成交、希腊值敞口、国会议员和内部人交易"
+audience_zh = "想让智能体读取期权资金流和持仓数据、并且已经为 API 付费的开发者"
+limit_zh = "只有付费 API 套餐，没有免费方案；MCP 不提供推送流；高级工具默认关闭"
+
+[coingecko-mcp]
+tagline = "CoinGecko's official MCP server: crypto prices, markets and on-chain DEX data through SDK code the agent writes"
+audience = "Builders adding crypto market and DEX pool data to an agent"
+limit = "Needs a Demo or Pro key; agent-written code runs in a local Deno sandbox; point-in-time not checked"
+tagline_zh = "CoinGecko 官方 MCP 服务：加密货币价格、市场和链上 DEX 数据，由智能体编写 SDK 代码来取数"
+audience_zh = "要给智能体接入加密市场和 DEX 流动性池数据的开发者"
+limit_zh = "需要 Demo 或 Pro 密钥；智能体写的代码在本地 Deno 沙箱里运行；未核查时点正确性"
+
+[fred-mcp-server]
+tagline = "MCP server for the 800,000+ FRED economic series, with ALFRED vintage options"
+audience = "Builders giving an agent macro and rates series"
+limit = "Returns revised values unless vintages are requested; AGPL-3.0; needs a free FRED key"
+tagline_zh = "FRED 的 MCP 服务：80 多万条经济数据序列，可按 ALFRED 历史版本取数"
+audience_zh = "要给智能体提供宏观和利率序列的开发者"
+limit_zh = "不指定历史版本就返回修订后的数值；AGPL-3.0 许可；需要免费的 FRED 密钥"
+
+[fmp-mcp-server]
+tagline = "Community MCP server for Financial Modeling Prep: 267 tools, including insider, Senate and House trades"
+audience = "Builders who want filings, insider and congressional trades plus fundamentals from one keyed source"
+limit = "FMP's free tier is end of day only, with just the latest 25 congressional disclosures; the hosted instance takes your key in the URL"
+tagline_zh = "Financial Modeling Prep 的社区版 MCP 服务：267 个工具，含内部人交易和参众两院议员交易"
+audience_zh = "想从一个带密钥的数据源同时拿到监管披露、内部人和国会议员交易以及基本面的开发者"
+limit_zh = "FMP 免费方案只有日终数据，国会议员披露也只给最新 25 条；托管实例要把密钥放进 URL"
+
+[dbn-go]
+tagline = "Go tools for Databento with two MCP servers: metadata and cost lookups, and market data cached for SQL"
+audience = "Databento customers who want an agent to pull and query tick, quote or bar data"
+limit = "Databento bills per byte fetched (default caps $1 a query, $10 a session); Go binaries; unofficial"
+tagline_zh = "Databento 的 Go 工具集，带两个 MCP 服务：一个查元数据和费用，一个把行情数据缓存到本地供 SQL 查询"
+audience_zh = "用 Databento 付费数据、想让智能体拉取并查询逐笔、报价或 K 线数据的开发者"
+limit_zh = "Databento 按下载的字节数计费（默认单次查询 1 美元、单个会话 10 美元封顶）；Go 二进制程序；非官方项目"

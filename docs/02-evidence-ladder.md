@@ -39,7 +39,7 @@ A forward record nobody else can audit (L4, repro none) and a backtest anyone ca
 ## Where the catalog sits
 
 <!-- gen:ladder-summary -->
-Of the 90 repositories in the [catalog](catalog/projects.md): 3 at L0, 15 at L1, 8 at L2, 0 at L3, 2 at L4, 10 benchmarks or arenas that evaluate other systems, and 52 infrastructure, data or tooling projects with no performance claim. On repro, 0 are graded "full", 7 "partial", 2 "none", and 43 "unverified" (we read the README and code but did not rerun them).
+Of the 99 repositories in the [catalog](catalog/projects.md): 3 at L0, 18 at L1, 8 at L2, 0 at L3, 2 at L4, 10 benchmarks or arenas that evaluate other systems, and 58 infrastructure, data or tooling projects with no performance claim. On repro, 0 are graded "full", 7 "partial", 2 "none", and 46 "unverified" (we read the README and code but did not rerun them).
 <!-- /gen:ladder-summary -->
 
 **None reaches L3 on its own headline claim.** The nearest thing to L3 in the field is a paper, not a project: [FINSABER](https://arxiv.org/abs/2505.07078) reran FinMem and FinAgent on FinMem's own window and on two decades of data and found the reported advantage did not survive (see the [claim audit](05-claim-audit.md)).

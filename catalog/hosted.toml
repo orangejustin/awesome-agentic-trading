@@ -1,13 +1,16 @@
 # Official broker MCPs: agent connections that a broker or exchange runs itself. They have no public repository,
 # so they cannot be repository entries (CONTRIBUTING, "What belongs here"); they are listed here instead, in every
-# layer named in `layers`, marked 🏢 (hosted, closed source). Every fact comes from the provider's own pages,
+# layer page named in `layers` (the README lists each once), marked 🏢 (hosted, closed source). Every fact comes from the provider's own pages,
 # cited in `sources` (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
 #   reads        what the agent can read through it
 #   order_path   how an order gets placed: who approves it, and what limits apply
+#   brief        one line for the home page (brief_zh too): what it is and how orders get placed
 #   limit        the one thing a reader should know before connecting an account
 
 [[service]]
 id = "ibkr-mcp"
+brief = "Interactive Brokers' hosted MCP: approve each order yourself, or let the agent trade inside a capped AI Partition"
+brief_zh = "盈透证券官方托管的 MCP：每笔订单由你自己审批，或者让智能体在有资金上限的 AI 分区里自主交易"
 name = "IBKR AI Integration (official MCP)"
 provider = "Interactive Brokers"
 url = "https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133"
@@ -31,6 +34,8 @@ sources = [
 
 [[service]]
 id = "robinhood-trading-mcp"
+brief = "Robinhood's hosted MCP: trades only in a separate Agentic account, with an optional review step"
+brief_zh = "Robinhood 官方托管的 MCP：只在单独的 Agentic 账户里交易，下单前可以先审核"
 name = "Robinhood Trading MCP"
 provider = "Robinhood"
 url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/"

@@ -113,3 +113,38 @@ note = "Checked 2026-12-08 at 1747cc1: reinforcement-learning trading platform (
 repo = "Xtra-Computing/CryptoTrade"
 reason = "stale"
 note = "Checked 2026-12-08 at 210da73: code for an LLM crypto trading agent paper, no commits since 2024-11-30; also CC BY-NC-SA 4.0, a noncommercial license."
+
+[[excluded]]
+repo = "benstaf/FinRL_DeepSeek"
+reason = "stale"
+note = "Checked 2026-12-09 at 5c21a92: code for the FinRL-DeepSeek paper (MIT; the paper stays listed), no commits since 2025-04-08. The copy its README points to, AI4Finance-Foundation/FinRL_DeepSeek (checked at c10455c), has none since 2025-06-09."
+
+[[excluded]]
+repo = "DulyHao/AlphaForge"
+reason = "quant-library"
+note = "Checked 2026-12-09 at d0cfc27: formulaic alpha-factor mining with neural networks on Qlib, no LLM component and no license file; no commits since 2024-09-01. The paper stays listed."
+
+[[excluded]]
+repo = "BerkinChen/AlphaSAGE"
+reason = "quant-library"
+note = "Checked 2026-12-09 at 517467a: alpha-factor mining with generative flow networks, no LLM component; the root LICENSE file is empty although the README badge says MIT."
+
+[[excluded]]
+repo = "asavinov/intelligent-trading-bot"
+reason = "quant-library"
+note = "Checked 2026-12-09 at f9044f4: machine-learning signal and trading bot (MIT) with no LLM component."
+
+[[excluded]]
+repo = "amazon-science/chronos-forecasting"
+reason = "duplicate"
+note = "Checked 2026-12-09 at e92ce1f: general time-series foundation models (Apache-2.0). Agents reach Chronos through the listed TimeCopilot, which runs it among its forecasters; Kronos and FinCast cover finance-specific forecasting."
+
+[[excluded]]
+repo = "erikmaday/unusual-whales-mcp"
+reason = "duplicate"
+note = "Checked 2026-12-09 at a27ee14: community MCP server for the Unusual Whales API (MIT). The same data job is covered by the listed official Unusual Whales MCP, which names this repository as its inspiration."
+
+[[excluded]]
+repo = "Nasdaq/data-link-python"
+reason = "stale"
+note = "Checked 2026-12-09 at 431094f: Python client for the Nasdaq Data Link API (MIT) with no agent interface and no commits since 2022-08-29."

@@ -27,7 +27,7 @@
 <text x="76" y="330" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 行情、公告与新闻数据</text>
 <text x="76" y="350" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· MCP 数据服务、数据集</text>
 <text x="76" y="370" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 把文本变成信号</text>
-<text x="76" y="406" font-size="12" font-weight="600" fill="#4E8A8C" text-anchor="start" >17 个仓库 · 6 篇论文</text>
+<text x="76" y="406" font-size="12" font-weight="600" fill="#4E8A8C" text-anchor="start" >22 个仓库 · 6 篇论文</text>
 <rect x="348" y="252" width="264" height="168" rx="12" fill="#FFFFFF" stroke="#6B6FA8" stroke-width="1.5"/>
 <rect x="348" y="252" width="264" height="168" rx="12" fill="#E6E6EA"/>
 <circle cx="370" cy="276" r="12" fill="#6B6FA8"/>
@@ -37,7 +37,7 @@
 <text x="364" y="330" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 金融基础模型与推理模型</text>
 <text x="364" y="350" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 记忆、反思、辩论</text>
 <text x="364" y="370" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 学习得到的（RL）策略</text>
-<text x="364" y="406" font-size="12" font-weight="600" fill="#6B6FA8" text-anchor="start" >8 个仓库 · 22 篇论文</text>
+<text x="364" y="406" font-size="12" font-weight="600" fill="#6B6FA8" text-anchor="start" >12 个仓库 · 25 篇论文</text>
 <rect x="636" y="252" width="264" height="168" rx="12" fill="#FFFFFF" stroke="#B5694F" stroke-width="1.5"/>
 <rect x="636" y="252" width="264" height="168" rx="12" fill="#F0E5DE"/>
 <circle cx="658" cy="276" r="12" fill="#B5694F"/>

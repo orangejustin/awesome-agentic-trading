@@ -76,7 +76,9 @@ Listed in their primary layer; they also ship working code for this one.
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) — Local workspace that gives Claude Code, Codex and other agents market tools and an approved order path. *Primary: [Application layer](application.md).*
 - [Oracle3](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent) — Prediction-market agent toolkit for Kalshi and Polymarket with paper and live execution. *Primary: [Application layer](application.md).*
 - [polymarket-paper-trader](https://github.com/agent-next/polymarket-paper-trader) — Paper-trading gym for agents on live Polymarket order books with MCP server. *Primary: [Harness layer](harness.md).*
+- [quant-agent](https://github.com/yebof/quant-agent) — Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits. *Primary: [Agent layer](agent.md).*
 - [QuantDinger](https://github.com/OpenByteInc/QuantDinger) — Self-hosted AI research, backtest and live-trading backend with an agent gateway and MCP server. *Primary: [Application layer](application.md).*
+- [TradeMemory Protocol](https://github.com/mnemox-ai/tradememory-protocol) — Trade memory plus a pre-trade brake that refuses agent orders breaking your own limits before Alpaca sees them. *Primary: [Agent layer](agent.md).*
 - [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — Personal trading-agent stack (CLI, MCP, web): research, backtests with run cards and validation, paper accounts and a reconciling live runner. *Primary: [Application layer](application.md).*
 
 ## Archived and deprecated

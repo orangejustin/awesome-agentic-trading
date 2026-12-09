@@ -49,7 +49,7 @@ class Catalog(unittest.TestCase):
     def test_hosted_service_rules(self):
         ok = {"id": "x", "name": "X MCP", "provider": "X", "url": "https://x.example/docs", "layers": ["data", "execution"],
               "orders": "live", "checked": "2026-12-09", "reads": "r", "reads_zh": "读", "order_path": "o",
-              "order_path_zh": "下单", "limit": "l", "limit_zh": "限", "sources": [
+              "order_path_zh": "下单", "brief": "b", "brief_zh": "简", "limit": "l", "limit_zh": "限", "sources": [
                   {"what": "data", "url": "https://x.example/docs"}, {"what": "orders", "url": "https://x.example/docs"},
                   {"what": "limit", "url": "https://x.example/docs"}]}
         layers = {"data", "execution"}
@@ -58,6 +58,7 @@ class Catalog(unittest.TestCase):
             [dict(ok, sources=[{"what": "data", "url": "https://x.example/docs"}])], layers)))
         self.assertTrue(any("unknown layer" in e for e in build.check_hosted([dict(ok, layers=["nope"])], layers)))
         self.assertTrue(any("missing limit_zh" in e for e in build.check_hosted([dict(ok, limit_zh="")], layers)))
+        self.assertTrue(any("missing brief_zh" in e for e in build.check_hosted([dict(ok, brief_zh="")], layers)))
         self.assertTrue(any("duplicate" in e for e in build.check_hosted([ok, ok], layers)))
         self.assertTrue(any("url must be https" in e for e in build.check_hosted([dict(ok, url="http://x.example")], layers)))
         bad_src = [dict(s, url="http://x.example") if s["what"] == "data" else s for s in ok["sources"]]
@@ -66,11 +67,11 @@ class Catalog(unittest.TestCase):
             [dict(ok, sources=[s for s in ok["sources"] if s["what"] != "limit"])], layers)))
         self.assertTrue(any("must be a list" in e for e in build.check_hosted([dict(ok, layers="data")], layers)))
 
-    def test_hosted_services_show_in_each_of_their_layers(self):
+    def test_hosted_services_show_once_on_home_pages_and_on_each_layer_page(self):
         pages = [(ROOT / n).read_text() for n in ("README.md", "README.zh-CN.md", "README.zh-TW.md")]
         for h in self.c["hosted"]:
             for page in pages:
-                self.assertEqual(page.count(f"- [{h['name']}]({h['url']})"), len(h["layers"]))
+                self.assertEqual(page.count(f"- [{h['name']}]({h['url']})"), 1)
             for lay in h["layers"]:
                 self.assertIn(f"[{h['name']}]({h['url']}) 🏢", (ROOT / "layers" / f"{lay}.md").read_text())
 
@@ -136,6 +137,51 @@ class Catalog(unittest.TestCase):
         pages = {lay["id"]: build.render_layer_page(self.c, lay) for lay in self.c["layers"]}
         for p in build.listed(self.c["projects"]):
             self.assertIn(build.tree_url(p), pages[p["layer"]], p["id"])
+
+    def test_every_category_is_in_one_home_page_group(self):
+        self.assertEqual(build.check_groups(self.c["layers"]), [])
+        lay = dict(self.c["layers"][0])
+        lay["group"] = [dict(g, categories=[]) for g in lay["group"]]
+        self.assertTrue(any("exactly one home-page group" in e for e in build.check_groups([lay])))
+        lay["group"] = lay["group"] + [{"title": "x", "title_zh": "x", "categories": ["agent-multi"]}]
+        self.assertTrue(any("not a category of this layer" in e for e in build.check_groups([lay])))
+
+    def test_home_page_shows_a_few_picks_and_every_layer_page_shows_everything(self):
+        en = (ROOT / "README.md").read_text()
+        zh = (ROOT / "README.zh-CN.md").read_text()
+        for lay in self.c["layers"]:
+            page = (ROOT / "layers" / f"{lay['id']}.md").read_text()
+            for g in lay["group"]:
+                picks, more = build.readme_picks(self.c, g)
+                self.assertLessEqual(len(picks), build.README_PICKS)
+                total = sum(1 for p in build.listed(self.c["projects"]) if p["category"] in g["categories"])
+                self.assertEqual(len(picks) + more, total)
+                for p in picks:
+                    self.assertIn(f"- [{p['name']}]({build.gh(p)})", en)
+                if more:
+                    self.assertIn(f"- [{more} more →](layers/{lay['id']}.md", en)
+                    self.assertIn(f"- [另有 {more} 个 →](layers/{lay['id']}.md", zh)
+            for p in build.listed(self.c["projects"]):
+                if p["layer"] == lay["id"]:
+                    self.assertIn(f"[{build.esc(p['name'])}]({build.gh(p)})", page, p["id"])
+
+    def test_home_page_marks(self):
+        p = self.entry(orders="none", license_status="restricted", license_file="LICENSE", maintenance=None,
+                       checked="2026-12-09", last_commit="2026-12-01", read="readme")
+        self.assertEqual(build.readme_marks(p), f"[❓]({build.license_url(p)})")
+        slowing = dict(p, license_status="open", last_commit="2026-06-01")
+        self.assertEqual(build.readme_marks(slowing), "")
+        dormant = dict(slowing, last_commit="2025-01-01")
+        self.assertEqual(build.readme_marks(dormant), "⚪")
+        quiet = dict(slowing, maintenance="unmaintained",
+                     sources=[{"what": "maintenance", "url": "https://github.com/o/r/blob/x/README.md#L1"}])
+        self.assertEqual(build.readme_marks(quiet), "[⚪](https://github.com/o/r/blob/x/README.md#L1)")
+
+    def test_home_page_has_no_stars_badge_or_logo(self):
+        for name in ("README.md", "README.zh-CN.md", "README.zh-TW.md"):
+            text = (ROOT / name).read_text()
+            self.assertNotIn("/stargazers", text, name)
+            self.assertNotIn("assets/logo", text, name)
 
     def test_category_must_belong_to_layer(self):
         p = next(p for p in self.c["projects"] if p.get("layer") == "data")
