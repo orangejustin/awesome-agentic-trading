@@ -1777,7 +1777,7 @@ repo = "shiyu-coder/Kronos"
 paper = "2508.02739"
 kind = "model"
 layer = "agent"
-category = "agent-models"
+category = "agent-forecast"
 orders = "none"
 license = "MIT"
 license_status = "open"
@@ -1790,6 +1790,123 @@ repro = "unverified"
 read = "readme"
 summary = "Decoder-only foundation models pre-trained on tokenized OHLCV candlestick sequences from 45+ exchanges, with released checkpoints and fine-tuning scripts."
 caveat = "Forecasts are research-grade; the README demo is a 24-hour BTC/USDT forecast, not a validated edge. A sequence forecaster, not an explanation of events."
+
+[[project]]
+id = "quant-agent"
+name = "quant-agent"
+repo = "yebof/quant-agent"
+paper = "2610.30557"
+kind = "framework"
+layer = "agent"
+category = "agent-decision"
+also = ["execution"]
+orders = "live"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-10-23"
+last_sha = "8508d3901baca04b5c88f81a664a66135cabdf01"
+checked = "2026-12-09"
+evidence = "L1"
+repro = "unverified"
+read = "readme"
+summary = "Scheduled multi-agent LLM system for US equities: technical, macro, news and filing agents feed a portfolio manager whose targets a deterministic constructor turns into orders, with ATR-based stops, risk/reward-weighted sizing, an automatic 15% trim at a 30% gain, trailing stops and a 3% daily-loss circuit breaker. Hard risk rules and an LLM risk manager check every buy before it reaches Alpaca."
+caveat = "Runs six sessions per US trading day against Alpaca, paper by default; one config flag sends real orders. Needs Alpaca, FRED and LLM keys. There is no backtest: prompt changes are judged by replaying stored decisions, and a note in its own config records NAV +5.4% against SPY +15.0% from April 8 to September 21."
+sources = [
+  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11" },
+  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/pipeline.py#L357-L361" },
+  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/execution/broker.py#L1214" },
+  { what = "notes", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/pipeline.py#L2582-L2585" },
+  { what = "notes", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/README.md?plain=1#L136-L144" },
+  { what = "keys", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/README.md?plain=1#L174-L178" },
+  { what = "limit", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/scripts/replay_decision.py#L4-L8" },
+  { what = "limit", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L75-L76" },
+]
+
+[[project]]
+id = "tradememory-protocol"
+name = "TradeMemory Protocol"
+repo = "mnemox-ai/tradememory-protocol"
+kind = "tool"
+layer = "agent"
+category = "agent-risk"
+also = ["execution"]
+orders = "live"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-10-09"
+last_sha = "cb599bd3614560435670a7afaee44d1bb62ec507"
+checked = "2026-12-09"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Local MCP memory and pre-trade brake for trading agents. It syncs fills (Hyperliquid, Alpaca, MT5), puts losing trades from similar conditions in front of the agent before an order, and with the proxy extra sits between the agent and Alpaca's MCP server, refusing orders that break a policy you set: symbol list, notional and position limits, entries without a stop, new orders after a daily-loss or drawdown limit."
+caveat = "The brake is a preview that wraps only Alpaca's MCP server, needs Python 3.12+ and Mnemox Control (AGPL-3.0, commercial license available), and refuses rather than evaluates options, order replacement, stop-limit and trailing orders. Allowed orders go to the Alpaca account you configure (paper unless started with --live); its real-broker test is one paper-account session on 2026-10-01."
+sources = [
+  { what = "orders", url = "https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/cli.py#L80-L93" },
+  { what = "orders", url = "https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/server.py#L70" },
+  { what = "notes", url = "https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/README.md?plain=1#L94-L105" },
+  { what = "limit", url = "https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/README.md?plain=1#L107" },
+  { what = "limit", url = "https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/pyproject.toml#L32-L36" },
+  { what = "license", url = "https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/README.md?plain=1#L239" },
+]
+
+[[project]]
+id = "timecopilot"
+name = "TimeCopilot"
+repo = "TimeCopilot/timecopilot"
+paper = "2509.00616"
+kind = "framework"
+layer = "agent"
+category = "agent-forecast"
+orders = "none"
+general = true
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-06"
+last_sha = "829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2"
+checked = "2026-12-09"
+evidence = "L1"
+repro = "unverified"
+read = "readme"
+summary = "LLM forecasting agent: it computes time-series features, cross-validates a pool of statistical, machine-learning and foundation models (Chronos, Moirai, TimesFM, TimeGPT and others), picks one, checks it against a seasonal-naive baseline and answers questions about the forecast in natural language."
+caveat = "General-purpose, with no market data or trading logic. The default pool is statistical models plus Prophet; foundation models are opt-in, and several of their weights carry noncommercial terms (among them Tabby, TabPFN and TimeH2O). Needs a key for an LLM with tool use (OpenAI by default)."
+sources = [
+  { what = "notes", url = "https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2/README.md?plain=1#L18" },
+  { what = "limit", url = "https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2/timecopilot/agent.py#L53-L66" },
+  { what = "limit", url = "https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2/docs/model-hub.md?plain=1#L57-L62" },
+  { what = "keys", url = "https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2/README.md?plain=1#L98-L108" },
+  { what = "keys", url = "https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2/README.md?plain=1#L250" },
+]
+
+[[project]]
+id = "fincast"
+name = "FinCast"
+repo = "vincent05r/FinCast-fts"
+paper = "2508.19609"
+kind = "model"
+layer = "agent"
+category = "agent-forecast"
+orders = "none"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-06-22"
+last_sha = "488b19d1d85fa2b3d4b93469530cefdcf1cc97a4"
+checked = "2026-12-09"
+evidence = "L1"
+repro = "unverified"
+read = "readme"
+summary = "Decoder-only Transformer with mixture-of-experts layers, pre-trained on over 20 billion financial time points, that gives point and quantile forecasts zero-shot for any context and horizon length; ships inference, evaluation and LoRA fine-tuning code."
+caveat = "Code only: the weights and the paper's test data are on Hugging Face, and setup is a conda environment with CUDA 12.4 PyTorch wheels. The README says the LoRA fine-tuning still needs testing and the model is for research only. A sequence forecaster, not a trading signal."
+sources = [
+  { what = "data", url = "https://github.com/vincent05r/FinCast-fts/blob/488b19d1d85fa2b3d4b93469530cefdcf1cc97a4/README.md?plain=1#L32-L34" },
+  { what = "install", url = "https://github.com/vincent05r/FinCast-fts/blob/488b19d1d85fa2b3d4b93469530cefdcf1cc97a4/dep_install.sh#L25-L29" },
+  { what = "limit", url = "https://github.com/vincent05r/FinCast-fts/blob/488b19d1d85fa2b3d4b93469530cefdcf1cc97a4/README.md?plain=1#L69-L72" },
+  { what = "limit", url = "https://github.com/vincent05r/FinCast-fts/blob/488b19d1d85fa2b3d4b93469530cefdcf1cc97a4/README.md?plain=1#L80-L87" },
+]
 
 [[project]]
 id = "promptfoo"

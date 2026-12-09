@@ -25,7 +25,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="授權條款：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->91 個倉庫（77 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 79 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
 
 <p align="center">
   <b><a href="#從這裡開始">從這裡開始</a></b> &nbsp;·&nbsp;
@@ -95,7 +95,7 @@
 | 層 | 回答的問題 | 倉庫 | 論文 | 文章 |
 |---|---|---|---|---|
 | [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 17 | 6 | 7 |
-| [2. Agent 層](layers/agent.md) | 看到訊號之後，它得出什麼結論，理由是什麼？ | 8 | 22 | 3 |
+| [2. Agent 層](layers/agent.md) | 看到訊號之後，它得出什麼結論，理由是什麼？ | 12 | 25 | 3 |
 | [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 18 | 3 | 13 |
 | [4. Harness 層](layers/harness.md) | 結果是真的嗎？一旦失效，我們能及時發現嗎？ | 24 | 30 | 16 |
 | [5. 應用層](layers/application.md) | 它替使用者端到端完成哪些工作？ | 20 | 8 | 10 |
@@ -185,7 +185,7 @@
 
 > 看到訊號之後，它得出什麼結論，理由是什麼？
 
-**8 個倉庫 · 22 篇論文 · 3 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/agent.md)
+**12 個倉庫 · 25 篇論文 · 3 篇文章** · [分層頁：證據連結、核驗日期、全部論文（英文）→](layers/agent.md)
 
 <a name="finance-foundation-and-reasoning-models"></a>
 
@@ -193,7 +193,6 @@
 
 - [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT)：開源金融 LLM 專案，含資料管道與 LoRA 微調方案。⚠️ 模型與資料專案，未核對交易表現。
 - [Qwen DianJin](https://github.com/aliyun/qwen-dianjin)：阿里雲金融推理模型、資料與基準合集。⚠️ 研究合集，不是交易系統；各子專案的文件和授權條款相互獨立。
-- [Kronos](https://github.com/shiyu-coder/Kronos) 🟡：面向 K 線（OHLCV）序列的基礎模型，已釋出權重與微調指令碼。⚠️ 研究級預測；使用前須在樣本外與簡單基線、隨機遊走對比。
 
 <a name="multi-agent-decision-architectures"></a>
 
@@ -214,6 +213,26 @@
 #### 強化學習與學習型策略
 
 - [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55)：面向股票交易環境的深度強化學習庫與教程。⚠️ 偏教學的強化學習環境，Alpaca 實盤只有基礎支援；生產環境請用 FinRL-X。
+
+<a name="decision-and-signals"></a>
+
+#### 買賣決策與訊號
+
+- [quant-agent](https://github.com/yebof/quant-agent) [⚡](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11)：按交易時段定時執行的美股多智慧體交易系統，止損、減倉和倉位都由程式碼計算，不交給 LLM。⚠️ 透過 Alpaca 下單（預設模擬盤）；沒有回測；配置檔案裡的註釋寫著它跑輸了 SPY。
+
+<a name="risk-and-sizing"></a>
+
+#### 風控與倉位
+
+- [TradeMemory Protocol](https://github.com/mnemox-ai/tradememory-protocol) [⚡](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/cli.py#L80-L93)：交易記憶加下單前剎車，智慧體的訂單只要超出你設的限額，就在送到 Alpaca 之前被攔下。⚠️ 剎車功能仍是預覽版，只支援 Alpaca，依賴 AGPL 授權的 Mnemox Control；接實盤帳戶時會轉發真實訂單。
+
+<a name="forecasting-tools"></a>
+
+#### 預測工具
+
+- [FinCast](https://github.com/vincent05r/FinCast-fts) 🟡：金融時序基礎模型（混合專家解碼器），零樣本給出點預測和分位數預測。⚠️ 僅供研究；權重放在 Hugging Face；README 說微調程式碼還沒測完。
+- [Kronos](https://github.com/shiyu-coder/Kronos) 🟡：面向 K 線（OHLCV）序列的基礎模型，已釋出權重與微調指令碼。⚠️ 研究級預測；使用前須在樣本外與簡單基線、隨機遊走對比。
+- [TimeCopilot](https://github.com/TimeCopilot/timecopilot) 🧰：LLM 驅動的預測智慧體，在統計模型和時序基礎模型之間交叉驗證，選出表現最好的一個並解釋預測結果。⚠️ 不是金融專用；有幾個基礎模型的權重限非商用；需要支援工具呼叫的 LLM 金鑰。
 
 <a name="essential-reading-1"></a>
 

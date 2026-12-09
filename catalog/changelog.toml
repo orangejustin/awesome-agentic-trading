@@ -99,3 +99,11 @@ date = "2026-12-09"
 pr = 17
 summary = "Restyled the README in a soft, light palette: a new logo, a short hero with the pitch and one row of badges, and lighter stack and evidence-ladder diagrams. The Chinese pages now carry the English section anchors, so #english-slug links work on all three."
 summary_zh = "README 换成浅色柔和的配色：新标志，开头改成标语、简介和一行徽章，五层图和证据阶梯也调浅了。中文页补上英文章节锚点，#english-slug 链接在三个版本中都能用。"
+
+[[change]]
+date = "2026-12-09"
+pr = 18
+repos = 4
+papers = 3
+summary = "Split three new Agent categories out (Decision and signals, Risk and sizing, Forecasting tools), moved Kronos into Forecasting tools, and added quant-agent, TradeMemory Protocol, TimeCopilot and FinCast with three papers."
+summary_zh = "Agent 层新增三个分类（买卖决策与信号、风控与仓位、预测工具），Kronos 移到预测工具下，并新增 quant-agent、TradeMemory Protocol、TimeCopilot、FinCast 四个仓库和三篇论文。"

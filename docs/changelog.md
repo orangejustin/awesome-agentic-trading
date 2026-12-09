@@ -5,6 +5,7 @@
 
 One line per merged pull request, newest first.
 
+- **2026-12-09** · [#18](https://github.com/orangejustin/awesome-agentic-trading/pull/18): Split three new Agent categories out (Decision and signals, Risk and sizing, Forecasting tools), moved Kronos into Forecasting tools, and added quant-agent, TradeMemory Protocol, TimeCopilot and FinCast with three papers.
 - **2026-12-09** · [#17](https://github.com/orangejustin/awesome-agentic-trading/pull/17): Restyled the README in a soft, light palette: a new logo, a short hero with the pitch and one row of badges, and lighter stack and evidence-ladder diagrams. The Chinese pages now carry the English section anchors, so #english-slug links work on all three.
 - **2026-12-09** · [#16](https://github.com/orangejustin/awesome-agentic-trading/pull/16): Listed Interactive Brokers' and Robinhood's official MCPs under the Data and Execution layers, marked 🏢 as hosted and closed source, with what each reads and how its orders are approved. Removed What's new from the home page; the change log stays in docs/changelog.md.
 - **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15): Added Robinhood's and Interactive Brokers' own pages on agent trading (setup, per-order approval and IBKR's capped autonomous mode). Replaced the trade-press IBKR article and timeline source with IBKR's 2026-07-28 release, and added IBKR's 2026-10-21 autonomous trading launch to the timeline.

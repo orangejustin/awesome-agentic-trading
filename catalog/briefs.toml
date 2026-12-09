@@ -369,6 +369,38 @@ tagline_zh = "面向 K 线（OHLCV）序列的基础模型，已发布权重与�
 audience_zh = "把时序基础模型作为智能体可调用预测工具来测试的研究者"
 limit_zh = "研究级预测；使用前须在样本外与简单基线、随机游走对比"
 
+[quant-agent]
+tagline = "Scheduled multi-agent US-equity trader whose stops, trims and position sizes are computed in code, not by the LLM"
+audience = "Builders who want an LLM swing trader with explicit exit and risk rules"
+limit = "Sends Alpaca orders (paper by default); no backtest; a note in its own config shows it trailing SPY"
+tagline_zh = "按交易时段定时运行的美股多智能体交易系统，止损、减仓和仓位都由代码计算，不交给 LLM"
+audience_zh = "想要一个买卖和风控规则都写明白的 LLM 波段交易系统的开发者"
+limit_zh = "通过 Alpaca 下单（默认模拟盘）；没有回测；配置文件里的注释写着它跑输了 SPY"
+
+[tradememory-protocol]
+tagline = "Trade memory plus a pre-trade brake that refuses agent orders breaking your own limits before Alpaca sees them"
+audience = "Developers putting a policy gate between an LLM agent and a broker MCP server"
+limit = "The brake is a preview for Alpaca only, needs the AGPL Mnemox Control engine, and forwards real orders on a live account"
+tagline_zh = "交易记忆加下单前刹车，智能体的订单只要超出你设的限额，就在送到 Alpaca 之前被拦下"
+audience_zh = "要在 LLM 智能体和券商 MCP 服务之间加一道规则关卡的开发者"
+limit_zh = "刹车功能仍是预览版，只支持 Alpaca，依赖 AGPL 许可的 Mnemox Control；接实盘账户时会转发真实订单"
+
+[timecopilot]
+tagline = "LLM agent that cross-validates, picks and explains forecasts from statistical and foundation time-series models"
+audience = "Builders who want a forecasting tool an agent can call, with a baseline check built in"
+limit = "Not finance-specific; several foundation-model weights are noncommercial; needs a tool-use LLM key"
+tagline_zh = "LLM 驱动的预测智能体，在统计模型和时序基础模型之间交叉验证，选出表现最好的一个并解释预测结果"
+audience_zh = "想给智能体配一个可调用、自带基线对比的预测工具的开发者"
+limit_zh = "不是金融专用；有几个基础模型的权重限非商用；需要支持工具调用的 LLM 密钥"
+
+[fincast]
+tagline = "Finance time-series foundation model (mixture-of-experts decoder) with zero-shot point and quantile forecasts"
+audience = "Researchers comparing finance-specific forecasters such as Kronos with general ones"
+limit = "Research-only forecasts; weights live on Hugging Face; the README says fine-tuning is still untested"
+tagline_zh = "金融时序基础模型（混合专家解码器），零样本给出点预测和分位数预测"
+audience_zh = "拿 Kronos 这类金融专用预测模型和通用模型做对比的研究者"
+limit_zh = "仅供研究；权重放在 Hugging Face；README 说微调代码还没测完"
+
 [promptfoo]
 tagline = "Declarative evals and red-teaming for prompts and agents, run in CI"
 audience = "Teams regression-testing an agent's research and decision prompts, including prompt-injection resistance"
