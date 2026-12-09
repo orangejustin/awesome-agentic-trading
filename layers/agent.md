@@ -5,13 +5,13 @@
 
 > **Given the signals, what is the call, and how is it argued?**
 
-**Scope.** Finance LLMs and reasoning models, single agents with memory and reflection, multi-agent decision architectures, and learned (reinforcement-learning) policies.
+**Scope.** Finance LLMs and reasoning models, single agents with memory and reflection, multi-agent decision architectures, learned (reinforcement-learning) policies, agents that turn signals into buy, sell or exit calls by stated rules, guards that size and cap positions, and forecasting models an agent calls as a tool.
 
 **Where it usually breaks:** debate as theatre: the same model arguing with itself; conclusions driven by the persona prompt; no baseline against a single call to the same model; position size left to the model.
 
 **Open gap.** Architecture comparisons rarely control for spend: a design that makes eleven model calls per decision is usually compared with rule-based baselines, not with one call to the same model at the same budget.
 
-8 repos · 22 papers · 3 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
+12 repos · 25 papers · 3 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
 
 ## Contents
 
@@ -30,7 +30,6 @@
 |---|---|---|---|---|---|---|---|
 | [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT) | Open financial LLM project with data pipelines and LoRA fine-tuning recipes | Researchers fine-tuning LLMs for finance NLP tasks | 🟢 active, last commit 2026-11-18 | [`MIT`](https://github.com/AI4Finance-Foundation/FinGPT/blob/464916bdf91afaaecb5a504aee1b2a66bc444653/LICENSE) | none | [2026-12-06 @ `464916b`](https://github.com/AI4Finance-Foundation/FinGPT/tree/464916bdf91afaaecb5a504aee1b2a66bc444653) | A model and data project; no trading-performance claim checked |
 | [Qwen DianJin](https://github.com/aliyun/qwen-dianjin) | Alibaba Cloud hub for finance reasoning models, datasets and benchmarks | Researchers evaluating or building LLMs for financial tasks | 🟢 active, last commit 2026-11-09 | [`MIT + Apache-2.0 sub-projects`](https://github.com/aliyun/qwen-dianjin/blob/a626b083c1c3ff776a88c3c684ec0e186e622c62/LICENSE) | none | [2026-11-10 @ `a626b08`](https://github.com/aliyun/qwen-dianjin/tree/a626b083c1c3ff776a88c3c684ec0e186e622c62) | A research hub, not a trading system; sub-projects have separate READMEs and licenses |
-| [Kronos](https://github.com/shiyu-coder/Kronos) | Foundation model for candlestick (OHLCV) sequences, with released checkpoints and fine-tuning scripts | Researchers testing time-series foundation models as a forecasting tool an agent can call | 🟡 slowing, last commit 2026-04-13 | [`MIT`](https://github.com/shiyu-coder/Kronos/blob/67b630e67f6a18c9e9be918d9b4337c960db1e9a/LICENSE) | none | [2026-10-26 @ `67b630e`](https://github.com/shiyu-coder/Kronos/tree/67b630e67f6a18c9e9be918d9b4337c960db1e9a) | Research-grade forecasts; compare out of sample against simple baselines and a random walk before use |
 
 ### Multi-agent decision architectures
 
@@ -51,6 +50,26 @@
 | Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
 |---|---|---|---|---|---|---|---|
 | [FinRL](https://github.com/AI4Finance-Foundation/FinRL) | Deep reinforcement learning library and tutorials for stock trading environments | Researchers applying deep RL to portfolio trading simulations | 🟢 active, last commit 2026-11-27 | [`MIT`](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/LICENSE) | ⚡ live [1](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55) | [2026-12-06 @ `d08e638`](https://github.com/AI4Finance-Foundation/FinRL/tree/d08e638dc7cafd374a631d48573ad354b37687ad) | Teaching-oriented RL environments with basic Alpaca live trading; FinRL-X is the production successor |
+
+### Trade decisions and signals
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [quant-agent](https://github.com/yebof/quant-agent) | Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits | Builders who want an LLM swing trader with explicit exit and risk rules | 🟢 active, last commit 2026-10-23 | [`MIT`](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/LICENSE) | ⚡ live [1](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11) [2](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/pipeline.py#L357-L361) [3](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/execution/broker.py#L1214) | [2026-12-09 @ `8508d39`](https://github.com/yebof/quant-agent/tree/8508d3901baca04b5c88f81a664a66135cabdf01) | Sends Alpaca orders (paper by default); no backtest code in the repo; a note in its own config shows it trailing SPY |
+
+### Risk and sizing
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [TradeMemory Protocol](https://github.com/mnemox-ai/tradememory-protocol) | Trade memory plus a pre-trade brake that refuses agent orders breaking your own limits before Alpaca sees them | Developers putting a policy gate between an LLM agent and a broker MCP server | 🟢 active, last commit 2026-10-09 | [`MIT`](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/LICENSE) | ⚡ live [1](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/cli.py#L80-L93) [2](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/server.py#L70) | [2026-12-09 @ `cb599bd`](https://github.com/mnemox-ai/tradememory-protocol/tree/cb599bd3614560435670a7afaee44d1bb62ec507) | The brake is a preview for Alpaca only, needs the AGPL Mnemox Control engine, and forwards real orders on a live account |
+
+### Forecasting tools
+
+| Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
+|---|---|---|---|---|---|---|---|
+| [FinCast](https://github.com/vincent05r/FinCast-fts) | Finance time-series foundation model (mixture-of-experts decoder) with zero-shot point and quantile forecasts | Researchers comparing finance-specific forecasters such as Kronos with general ones | 🟡 slowing, last commit 2026-06-22 | [`Apache-2.0`](https://github.com/vincent05r/FinCast-fts/blob/488b19d1d85fa2b3d4b93469530cefdcf1cc97a4/LICENSE) | none | [2026-12-09 @ `488b19d`](https://github.com/vincent05r/FinCast-fts/tree/488b19d1d85fa2b3d4b93469530cefdcf1cc97a4) | Research-only forecasts; weights live on Hugging Face; the README says fine-tuning is still untested |
+| [Kronos](https://github.com/shiyu-coder/Kronos) | Foundation model for candlestick (OHLCV) sequences, with released checkpoints and fine-tuning scripts | Researchers testing time-series foundation models as a forecasting tool an agent can call | 🟡 slowing, last commit 2026-04-13 | [`MIT`](https://github.com/shiyu-coder/Kronos/blob/67b630e67f6a18c9e9be918d9b4337c960db1e9a/LICENSE) | none | [2026-10-26 @ `67b630e`](https://github.com/shiyu-coder/Kronos/tree/67b630e67f6a18c9e9be918d9b4337c960db1e9a) | Research-grade forecasts; compare out of sample against simple baselines and a random walk before use |
+| [TimeCopilot](https://github.com/TimeCopilot/timecopilot) 🧰 | LLM agent that cross-validates, picks and explains forecasts from statistical and foundation time-series models | Builders who want a forecasting tool an agent can call, with a baseline check built in | 🟢 active, last commit 2026-12-06 | [`MIT`](https://github.com/TimeCopilot/timecopilot/blob/829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2/LICENSE) | none | [2026-12-09 @ `829a129`](https://github.com/TimeCopilot/timecopilot/tree/829a1293bf3fe9db6b6d5d3a09fa47cf8c5da0a2) | Not finance-specific; several foundation-model weights are noncommercial; needs a tool-use LLM key |
 
 ## Also relevant from other layers
 
@@ -77,7 +96,6 @@ Repositories that exist and are often cited but do not yet hold the system's cod
 | [PIXIU: A Large Language Model, Instruction Data and Evaluation Benchmark for Finance](https://arxiv.org/abs/2306.05443) | Qianqian Xie et al., 2023 | 🗂️ [card](../docs/cards/2306.05443.md) | PIXIU: LLaMA fine-tuned on 136K financial instructions, plus a five-task evaluation benchmark. |
 | [Fino1: On the Transferability of Reasoning-Enhanced LLMs and Reinforcement Learning to Finance](https://arxiv.org/abs/2502.08127) | Lingfei Qian et al., 2025 | 🗂️ [card](../docs/cards/2502.08127.md) | Fino1: finance chain-of-thought corpus and a comparison of RL methods for financial reasoning. |
 | [Fin-R1: A Large Language Model for Financial Reasoning through Reinforcement Learning](https://arxiv.org/abs/2503.16252) | Zhaowei Liu et al., 2025 | 🗂️ [card](../docs/cards/2503.16252.md) | Fin-R1: 7B financial reasoning model trained in two stages (distilled reasoning data, then RL). |
-| [Kronos: A Foundation Model for the Language of Financial Markets](https://arxiv.org/abs/2508.02739) | Yu Shi et al., 2025 | 🔖 abstract | Tokenizer plus autoregressive Transformer pre-trained on over 12 billion K-line records from 45 exchanges, for price forecasting, volatility and synthetic-data tasks. |
 | [Trading-R1: Financial Trading with LLM Reasoning via Reinforcement Learning](https://arxiv.org/abs/2509.11420) | Yijia Xiao et al., 2025 | 🗂️ [card](../docs/cards/2509.11420.md) | Trading-R1: reasoning model trained with supervised fine-tuning, then RL on a three-stage easy-to-hard curriculum; 100k-sample corpus, 18 months, 14 equities; tested on six equities/ETFs. Its GitHub repo holds only a README. |
 
 ### Multi-agent decision architectures
@@ -110,6 +128,20 @@ Repositories that exist and are often cited but do not yet hold the system's cod
 | [FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance](https://arxiv.org/abs/2011.09607) | Xiao-Yang Liu et al., 2020 | 🗂️ [card](../docs/cards/2011.09607.md) | FinRL: deep-RL library for automated stock trading with tutorials; the starting point of the FinRL family. |
 | [FinRL-DeepSeek: LLM-Infused Risk-Sensitive Reinforcement Learning for Trading Agents](https://arxiv.org/abs/2502.07393) | Mostapha Benhenda, 2025 | 🗂️ [card](../docs/cards/2502.07393.md) | FinRL-DeepSeek: adds LLM-derived news risk and recommendation signals to a CVaR-PPO agent, tested on the Nasdaq-100. |
 | [AlphaQuanter: An End-to-End Tool-Augmented Agentic Reinforcement Learning Framework for Stock Trading](https://arxiv.org/abs/2510.14264) | Zheye Deng et al., 2025 | 🗂️ [card](../docs/cards/2510.14264.md) | AlphaQuanter: single agent trained with RL to choose which tools to call, replacing a fixed multi-agent pipeline. |
+
+### Trade decisions and signals
+
+| Paper | Authors, year | Read | Takeaway |
+|---|---|---|---|
+| [Governed Self-Evolution for Autonomous Investing: A Multi-Agent LLM System with an Invariant Core](https://arxiv.org/abs/2610.30557) | Yebo Feng et al., 2026 | 🔖 abstract | Multi-agent LLM investing system that acts on live web data and improves from its outcomes while a fixed core of safeguards stays out of reach of that self-editing; the code is quant-agent. |
+
+### Forecasting tools
+
+| Paper | Authors, year | Read | Takeaway |
+|---|---|---|---|
+| [Kronos: A Foundation Model for the Language of Financial Markets](https://arxiv.org/abs/2508.02739) | Yu Shi et al., 2025 | 🔖 abstract | Tokenizer plus autoregressive Transformer pre-trained on over 12 billion K-line records from 45 exchanges, for price forecasting, volatility and synthetic-data tasks. |
+| [FinCast: A Foundation Model for Financial Time-Series Forecasting](https://arxiv.org/abs/2508.19609) | Zhuohang Zhu et al., 2025 | 🔖 abstract | Foundation model for financial time-series forecasting, trained on large-scale financial data across domains and sampling frequencies; reports robust zero-shot performance ahead of state-of-the-art methods. |
+| [TimeCopilot](https://arxiv.org/abs/2509.00616) | Azul Garza et al., 2025 | 🔖 abstract | Open-source agentic forecasting framework that puts time-series foundation models and LLMs behind one interface: feature analysis, model selection, cross-validation, forecasts and natural-language explanations. |
 
 ## Articles and posts
 

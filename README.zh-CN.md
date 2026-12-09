@@ -1,10 +1,3 @@
-<p align="center">
-  <a href="#从这里开始"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo.svg" width="112" alt="Awesome Agentic Trading 标志：三根 K 线，下面一条上升的线，五个圆点对应五层">
-  </picture></a>
-</p>
-
 <h1 align="center">Awesome Agentic Trading</h1>
 
 <h3 align="center"><a name="check-a-trading-agent-before-you-trust-it"></a>交易智能体，先核查再信任。</h3>
@@ -19,12 +12,11 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/ci.yml"><img src="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml/badge.svg" alt="来源核查"></a>
-  <a href="https://github.com/orangejustin/awesome-agentic-trading/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-agentic-trading?label=stars&color=dfe6da&labelColor=5e5c56" alt="GitHub 星标"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-agentic-trading?label=updated&color=dfe6da&labelColor=5e5c56" alt="最近更新"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="许可证：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->92 个仓库（78 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 49 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline --> · <a href="#收录原则">条目怎么核查</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->96 个仓库（82 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 79 篇论文 · 49 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline --> · <a href="#收录原则">条目怎么核查</a></sub></p>
 
 <p align="center">
   <b><a href="#从这里开始">从这里开始</a></b> &nbsp;·&nbsp;
@@ -94,7 +86,7 @@
 | 层 | 回答的问题 | 仓库 | 论文 | 文章 |
 |---|---|---|---|---|
 | [1. 数据层](layers/data.md) | 智能体知道什么？什么时候知道的？ | 22 | 6 | 7 |
-| [2. Agent 层](layers/agent.md) | 看到信号之后，它得出什么结论，理由是什么？ | 8 | 22 | 3 |
+| [2. Agent 层](layers/agent.md) | 看到信号之后，它得出什么结论，理由是什么？ | 12 | 25 | 3 |
 | [3. 执行层](layers/execution.md) | 决策如何安全地变成成交？ | 18 | 3 | 13 |
 | [4. Harness 层](layers/harness.md) | 结果是真的吗？一旦失效，我们能及时发现吗？ | 24 | 30 | 16 |
 | [5. 应用层](layers/application.md) | 它替用户端到端完成哪些工作？ | 20 | 8 | 10 |
@@ -131,7 +123,7 @@
 #### 行情与基本面数据
 
 - [OpenBB](https://github.com/openbq-org/OpenBB)：面向 Python 与 AI 智能体的开放金融数据集成平台。⚠️ 只管取数，时点正确性需自己保证。
-- [dbn-go (Databento MCP servers)](https://github.com/NimbleMarkets/dbn-go)：Databento 的 Go 工具集，带两个 MCP 服务：一个查元数据和费用，一个把行情数据缓存到本地供 SQL 查询。⚠️ Databento 按取数字节计费（默认单次查询 1 美元、单个会话 10 美元封顶）；Go 二进制程序；非官方项目。
+- [dbn-go (Databento MCP servers)](https://github.com/NimbleMarkets/dbn-go)：Databento 的 Go 工具集，带两个 MCP 服务：一个查元数据和费用，一个把行情数据缓存到本地供 SQL 查询。⚠️ Databento 按下载的字节数计费（默认单次查询 1 美元、单个会话 10 美元封顶）；Go 二进制程序；非官方项目。
 - [AKShare](https://github.com/akfamily/akshare) 🧰：把中国及全球公开行情、宏观与新闻数据取成 pandas，附面向 LLM 的 llms.txt。⚠️ 抓取型接口会随网站改版失效；给的是当前数据，不是时点数据；MCP 和 HTTP 接口由独立的 AKTools 项目提供。
 
 <a name="news-and-web-text"></a>
@@ -147,13 +139,13 @@
 #### 监管披露、内部人与国会议员交易
 
 - [edgartools](https://github.com/dgunning/edgartools)：把 SEC EDGAR 公告转成 Python 对象与 DataFrame，并提供面向智能体的 MCP 服务。⚠️ 仅覆盖美国 SEC 申报主体；请求须带联系身份并遵守 SEC 限速。
-- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server)：Financial Modeling Prep 的社区版 MCP 服务：267 个工具，含内部人交易和参众两院议员交易。⚠️ FMP 免费档只有日终数据，也没有国会议员交易；托管实例要把密钥放进 URL。
+- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server)：Financial Modeling Prep 的社区版 MCP 服务：267 个工具，含内部人交易和参众两院议员交易。⚠️ FMP 免费方案只有日终数据，国会议员披露也只给最新 25 条；托管实例要把密钥放进 URL。
 
 <a name="options-flow-and-positioning"></a>
 
 #### 期权资金流与持仓
 
-- [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp)：Unusual Whales 官方 MCP 服务：期权资金流、暗池成交、希腊值敞口、国会议员和内部人交易。⚠️ 只有付费 API 套餐（每月 99 美元起，没有免费档）；MCP 不提供推送流；高级工具默认关闭。
+- [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp)：Unusual Whales 官方 MCP 服务：期权资金流、暗池成交、希腊值敞口、国会议员和内部人交易。⚠️ 只有付费 API 套餐，没有免费方案；MCP 不提供推送流；高级工具默认关闭。
 
 <a name="macro-and-rates"></a>
 
@@ -165,7 +157,7 @@
 
 #### 加密货币与链上数据
 
-- [CoinGecko MCP Server](https://github.com/coingecko/coingecko-typescript)：CoinGecko 官方 MCP 服务：加密货币价格、市场和链上 DEX 数据，由智能体编写 SDK 代码来取数。⚠️ 需要 Demo 或 Pro 密钥；智能体写的代码在本地 Deno 沙箱里运行；不保证时点数据。
+- [CoinGecko MCP Server](https://github.com/coingecko/coingecko-typescript)：CoinGecko 官方 MCP 服务：加密货币价格、市场和链上 DEX 数据，由智能体编写 SDK 代码来取数。⚠️ 需要 Demo 或 Pro 密钥；智能体写的代码在本地 Deno 沙箱里运行；未核查时点正确性。
 
 <a name="data-servers-for-agents-mcp"></a>
 
@@ -214,7 +206,7 @@
 
 > 看到信号之后，它得出什么结论，理由是什么？
 
-**8 个仓库 · 22 篇论文 · 3 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/agent.md)
+**12 个仓库 · 25 篇论文 · 3 篇文章** · [分层页：证据链接、核验日期、全部论文（英文）→](layers/agent.md)
 
 <a name="finance-foundation-and-reasoning-models"></a>
 
@@ -222,7 +214,6 @@
 
 - [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT)：开源金融 LLM 项目，含数据管道与 LoRA 微调方案。⚠️ 模型与数据项目，未核对交易表现。
 - [Qwen DianJin](https://github.com/aliyun/qwen-dianjin)：阿里云金融推理模型、数据与基准合集。⚠️ 研究合集，不是交易系统；各子项目的文档和许可证相互独立。
-- [Kronos](https://github.com/shiyu-coder/Kronos) 🟡：面向 K 线（OHLCV）序列的基础模型，已发布权重与微调脚本。⚠️ 研究级预测；使用前须在样本外与简单基线、随机游走对比。
 
 <a name="multi-agent-decision-architectures"></a>
 
@@ -243,6 +234,26 @@
 #### 强化学习与学习型策略
 
 - [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55)：面向股票交易环境的深度强化学习库与教程。⚠️ 偏教学的强化学习环境，Alpaca 实盘只有基础支持；生产环境请用 FinRL-X。
+
+<a name="trade-decisions-and-signals"></a>
+
+#### 买卖决策与信号
+
+- [quant-agent](https://github.com/yebof/quant-agent) [⚡](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11)：按交易时段定时运行的美股多智能体交易系统，入场止损和股数由代码计算，LLM 的离场决定受代码规则限制。⚠️ 通过 Alpaca 下单（默认模拟盘）；仓库里没有回测代码；配置文件里的注释写着它跑输了 SPY。
+
+<a name="risk-and-sizing"></a>
+
+#### 风控与仓位
+
+- [TradeMemory Protocol](https://github.com/mnemox-ai/tradememory-protocol) [⚡](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/cli.py#L80-L93)：交易记忆加下单前刹车，智能体的订单只要超出你设的限制，就在送到 Alpaca 之前被拦下。⚠️ 刹车功能仍是预览版，只支持 Alpaca，依赖 AGPL 许可的 Mnemox Control；接实盘账户时会转发真实订单。
+
+<a name="forecasting-tools"></a>
+
+#### 预测工具
+
+- [FinCast](https://github.com/vincent05r/FinCast-fts) 🟡：金融时序基础模型（混合专家解码器），零样本给出点预测和分位数预测。⚠️ 仅供研究；权重放在 Hugging Face；README 说微调代码还没测完。
+- [Kronos](https://github.com/shiyu-coder/Kronos) 🟡：面向 K 线（OHLCV）序列的基础模型，已发布权重与微调脚本。⚠️ 研究级预测；使用前须在样本外与简单基线、随机游走对比。
+- [TimeCopilot](https://github.com/TimeCopilot/timecopilot) 🧰：LLM 驱动的预测智能体，在统计模型和时序基础模型之间交叉验证，选出表现最好的一个并解释预测结果。⚠️ 不是金融专用；有几个基础模型的权重限非商用；需要支持工具调用的 LLM 密钥。
 
 <a name="essential-reading-1"></a>
 

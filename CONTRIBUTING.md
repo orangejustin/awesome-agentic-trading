@@ -23,7 +23,7 @@ In scope: public repositories and published work where an LLM or agent researche
 
 | Layer | Belongs here when its main job is… |
 |---|---|
-| [1. Data](layers/data.md) | getting market, filing, news or social data to an agent, or turning text into signals |
+| [1. Data](layers/data.md) | getting market, filing, news, social, options flow, macro or crypto data to an agent, or turning text into signals |
 | [2. Agent](layers/agent.md) | how a decision is made: models, memory, multi-agent designs, learned policies |
 | [3. Execution](layers/execution.md) | turning a decision into orders: broker and venue tools, engines, weight-to-order pipelines |
 | [4. Harness](layers/harness.md) | running, testing and trusting agents: backtests, simulators, benchmarks, bias control, loops, evals, traces, durable state |

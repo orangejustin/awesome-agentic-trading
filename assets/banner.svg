@@ -20,7 +20,7 @@
 <text x="400" y="280" font-size="56" font-weight="800" fill="#2F2E2B" text-anchor="start" >Awesome Agentic Trading</text>
 <text x="400" y="338" font-size="30" font-weight="400" fill="#6B6760" text-anchor="start" >Check a trading agent before you trust it.</text>
 <text x="400" y="396" font-size="22" font-weight="600" fill="#5E8A64" text-anchor="start" >Data  ·  Agent  ·  Execution  ·  Harness  ·  Application</text>
-<text x="400" y="446" font-size="20" font-weight="400" fill="#6B6760" text-anchor="start" >92 repos  ·  76 papers  ·  49 articles  ·  5 deep dives</text>
+<text x="400" y="446" font-size="20" font-weight="400" fill="#6B6760" text-anchor="start" >96 repos  ·  79 papers  ·  49 articles  ·  5 deep dives</text>
 <path d="M96 560 H1184" stroke="#E3DED2" stroke-width="2"/>
 <text x="96" y="600" font-size="18" font-weight="400" fill="#6B6760" text-anchor="start" >github.com/orangejustin/awesome-agentic-trading</text>
 </svg>

@@ -94,7 +94,7 @@ tagline = "how it thinks"
 tagline_zh = "智能体如何思考"
 question = "Given the signals, what is the call, and how is it argued?"
 question_zh = "看到信号之后，它得出什么结论，理由是什么？"
-scope = "Finance LLMs and reasoning models, single agents with memory and reflection, multi-agent decision architectures, and learned (reinforcement-learning) policies."
+scope = "Finance LLMs and reasoning models, single agents with memory and reflection, multi-agent decision architectures, learned (reinforcement-learning) policies, agents that turn signals into buy, sell or exit calls by stated rules, guards that size and cap positions, and forecasting models an agent calls as a tool."
 failures = ["debate as theatre: the same model arguing with itself", "conclusions driven by the persona prompt", "no baseline against a single call to the same model", "position size left to the model"]
 gaps = "Architecture comparisons rarely control for spend: a design that makes eleven model calls per decision is usually compared with rule-based baselines, not with one call to the same model at the same budget."
 
@@ -117,6 +117,21 @@ gaps = "Architecture comparisons rarely control for spend: a design that makes e
   id = "agent-rl"
   title = "Reinforcement learning and learned policies"
   title_zh = "强化学习与学习型策略"
+
+  [[layer.category]]
+  id = "agent-decision"
+  title = "Trade decisions and signals"
+  title_zh = "买卖决策与信号"
+
+  [[layer.category]]
+  id = "agent-risk"
+  title = "Risk and sizing"
+  title_zh = "风控与仓位"
+
+  [[layer.category]]
+  id = "agent-forecast"
+  title = "Forecasting tools"
+  title_zh = "预测工具"
 
   [[layer.note]]
   title = "Compare architectures at the same budget"

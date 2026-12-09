@@ -1,10 +1,3 @@
-<p align="center">
-  <a href="#start-here"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo.svg" width="112" alt="Awesome Agentic Trading logo: three candlesticks above a rising line with one dot for each of the five layers">
-  </picture></a>
-</p>
-
 <h1 align="center">Awesome Agentic Trading</h1>
 
 <h3 align="center">Check a trading agent before you trust it.</h3>
@@ -19,12 +12,11 @@
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/ci.yml"><img src="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml"><img src="https://github.com/orangejustin/awesome-agentic-trading/actions/workflows/verify.yml/badge.svg" alt="Source check"></a>
-  <a href="https://github.com/orangejustin/awesome-agentic-trading/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/awesome-agentic-trading?label=stars&color=dfe6da&labelColor=5e5c56" alt="GitHub stars"></a>
   <a href="https://github.com/orangejustin/awesome-agentic-trading/commits/main"><img src="https://img.shields.io/github/last-commit/orangejustin/awesome-agentic-trading?label=updated&color=dfe6da&labelColor=5e5c56" alt="Last updated"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->92 repositories (78 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->96 repositories (82 open source · 7 mixed or restricted license · 7 license unclear) · 79 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
 
 <p align="center">
   <b><a href="#start-here">Start here</a></b> &nbsp;·&nbsp;
@@ -88,7 +80,7 @@ Data, Agent and Execution form the pipeline (see, think, act). The Harness wraps
 | Layer | The question it answers | Repos | Papers | Articles |
 |---|---|---|---|---|
 | [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 22 | 6 | 7 |
-| [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 8 | 22 | 3 |
+| [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 12 | 25 | 3 |
 | [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 18 | 3 | 13 |
 | [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 24 | 30 | 16 |
 | [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 20 | 8 | 10 |
@@ -129,11 +121,11 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 #### Filings, insider and congress trades
 
 - [edgartools](https://github.com/dgunning/edgartools) — SEC EDGAR filings as typed Python objects and DataFrames, with an MCP server for agents. ⚠️ US SEC filers only; requests need a contact identity and respect SEC rate limits.
-- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server) — Community MCP server for Financial Modeling Prep: 267 tools, including insider, Senate and House trades. ⚠️ FMP's free tier is end of day only, with no congressional trades; the hosted instance takes your key in the URL.
+- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server) — Community MCP server for Financial Modeling Prep: 267 tools, including insider, Senate and House trades. ⚠️ FMP's free tier is end of day only, with just the latest 25 congressional disclosures; the hosted instance takes your key in the URL.
 
 #### Options flow and positioning
 
-- [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp) — Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades. ⚠️ Paid API plans only (from $99 a month, no free tier); no streaming through MCP; premium tools off by default.
+- [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp) — Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades. ⚠️ Paid API plans only, no free tier; no streaming through MCP; premium tools off by default.
 
 #### Macro and rates
 
@@ -141,7 +133,7 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 #### Crypto and on-chain
 
-- [CoinGecko MCP Server](https://github.com/coingecko/coingecko-typescript) — CoinGecko's official MCP server: crypto prices, markets and on-chain DEX data through SDK code the agent writes. ⚠️ Needs a Demo or Pro key; agent-written code runs in a local Deno sandbox; not point-in-time.
+- [CoinGecko MCP Server](https://github.com/coingecko/coingecko-typescript) — CoinGecko's official MCP server: crypto prices, markets and on-chain DEX data through SDK code the agent writes. ⚠️ Needs a Demo or Pro key; agent-written code runs in a local Deno sandbox; point-in-time not checked.
 
 #### Data servers for agents (MCP)
 
@@ -178,13 +170,12 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 
 > Given the signals, what is the call, and how is it argued?
 
-**8 repos · 22 papers · 3 articles** · [Layer page: evidence links, check dates, every paper →](layers/agent.md)
+**12 repos · 25 papers · 3 articles** · [Layer page: evidence links, check dates, every paper →](layers/agent.md)
 
 #### Finance foundation and reasoning models
 
 - [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT) — Open financial LLM project with data pipelines and LoRA fine-tuning recipes. ⚠️ A model and data project; no trading-performance claim checked.
 - [Qwen DianJin](https://github.com/aliyun/qwen-dianjin) — Alibaba Cloud hub for finance reasoning models, datasets and benchmarks. ⚠️ A research hub, not a trading system; sub-projects have separate READMEs and licenses.
-- [Kronos](https://github.com/shiyu-coder/Kronos) 🟡 — Foundation model for candlestick (OHLCV) sequences, with released checkpoints and fine-tuning scripts. ⚠️ Research-grade forecasts; compare out of sample against simple baselines and a random walk before use.
 
 #### Multi-agent decision architectures
 
@@ -199,6 +190,20 @@ Every listed repository, by layer. One line each: what it is, then ⚠️ the li
 #### Reinforcement learning and learned policies
 
 - [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55) — Deep reinforcement learning library and tutorials for stock trading environments. ⚠️ Teaching-oriented RL environments with basic Alpaca live trading; FinRL-X is the production successor.
+
+#### Trade decisions and signals
+
+- [quant-agent](https://github.com/yebof/quant-agent) [⚡](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11) — Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits. ⚠️ Sends Alpaca orders (paper by default); no backtest code in the repo; a note in its own config shows it trailing SPY.
+
+#### Risk and sizing
+
+- [TradeMemory Protocol](https://github.com/mnemox-ai/tradememory-protocol) [⚡](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/cli.py#L80-L93) — Trade memory plus a pre-trade brake that refuses agent orders breaking your own limits before Alpaca sees them. ⚠️ The brake is a preview for Alpaca only, needs the AGPL Mnemox Control engine, and forwards real orders on a live account.
+
+#### Forecasting tools
+
+- [FinCast](https://github.com/vincent05r/FinCast-fts) 🟡 — Finance time-series foundation model (mixture-of-experts decoder) with zero-shot point and quantile forecasts. ⚠️ Research-only forecasts; weights live on Hugging Face; the README says fine-tuning is still untested.
+- [Kronos](https://github.com/shiyu-coder/Kronos) 🟡 — Foundation model for candlestick (OHLCV) sequences, with released checkpoints and fine-tuning scripts. ⚠️ Research-grade forecasts; compare out of sample against simple baselines and a random walk before use.
+- [TimeCopilot](https://github.com/TimeCopilot/timecopilot) 🧰 — LLM agent that cross-validates, picks and explains forecasts from statistical and foundation time-series models. ⚠️ Not finance-specific; several foundation-model weights are noncommercial; needs a tool-use LLM key.
 
 #### Essential reading
 

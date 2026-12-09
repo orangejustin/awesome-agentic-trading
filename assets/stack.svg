@@ -37,7 +37,7 @@
 <text x="364" y="330" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· Finance LLMs and reasoners</text>
 <text x="364" y="350" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· Memory, reflection, debate</text>
 <text x="364" y="370" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· Learned (RL) policies</text>
-<text x="364" y="406" font-size="12" font-weight="600" fill="#6B6FA8" text-anchor="start" >8 repos · 22 papers</text>
+<text x="364" y="406" font-size="12" font-weight="600" fill="#6B6FA8" text-anchor="start" >12 repos · 25 papers</text>
 <rect x="636" y="252" width="264" height="168" rx="12" fill="#FFFFFF" stroke="#B5694F" stroke-width="1.5"/>
 <rect x="636" y="252" width="264" height="168" rx="12" fill="#F0E5DE"/>
 <circle cx="658" cy="276" r="12" fill="#B5694F"/>
