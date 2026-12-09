@@ -11,11 +11,12 @@
 
 **Open gap.** Almost no agent framework ships a point-in-time store. The MCP data servers listed here serve current data; none was checked for point-in-time guarantees, so none should feed a backtest unaudited.
 
-17 repos · 6 papers · 7 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
+17 repos · 6 papers · 7 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official broker service, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
 
 ## Contents
 
 - [Repositories](#repositories)
+- [Official broker MCPs (hosted, closed source)](#official-broker-mcps-hosted-closed-source)
 - [Also relevant from other layers](#also-relevant-from-other-layers)
 - [Papers](#papers)
 - [Articles and posts](#articles-and-posts)
@@ -59,6 +60,15 @@
 |---|---|---|---|---|---|---|---|
 | [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) | Point-in-time FRED/ALFRED store: query a macro series exactly as it was published on a given day | Builders backtesting macro-driven agents who need first-release, not revised, data | 🟢 active, last commit 2026-10-12 | 🧩 [`MIT code; bundled ALFRED data under FRED terms`](https://github.com/Nadimul96/macro-time-machine/blob/cfd4fad55210da244f0ad67d40bfcc3b701bb3be/LICENSE) (mixed) | none | [2026-12-06 @ `cfd4fad`](https://github.com/Nadimul96/macro-time-machine/tree/cfd4fad55210da244f0ad67d40bfcc3b701bb3be) | Four macro series, day-level timing only; bundled ALFRED data vs FRED terms on caching unresolved |
 | [pandera](https://github.com/unionai-oss/pandera) 🧰 | Schema and statistical checks for dataframes: fail fast on missing bars, bad types or out-of-range prices | Developers putting a data gate in front of an agent's prices, fundamentals and signals | 🟢 active, last commit 2026-12-05 | [`MIT`](https://github.com/unionai-oss/pandera/blob/80afecc4c0938e52411630d2a39de7552960ab5f/LICENSE.txt) | none | [2026-12-06 @ `80afecc`](https://github.com/unionai-oss/pandera/tree/80afecc4c0938e52411630d2a39de7552960ab5f) | Checks structure and values only; it cannot detect look-ahead, survivorship or stale data by itself |
+
+## Official broker MCPs (hosted, closed source)
+
+Agent connections a broker runs itself. They have no public repository, so they are not repository entries; every fact below is from the provider's own pages, read on the date shown.
+
+| Service | Provider | Reads | Orders | Checked | Key limit |
+|---|---|---|---|---|---|
+| [Interactive Brokers MCP](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 | Interactive Brokers | Positions, balances, open orders, trade history, margin and market data for one authorized account, through certified connectors (Claude, ChatGPT and others) or any MCP client as a custom connector. [1](https://www.interactivebrokers.com/en/general/about/mediaRelations/6-1-26.php) [2](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php) | ⚡ live: Two modes. Review & Approve: the agent only drafts instructions and the client submits each order. Autonomous Trading: the agent orders without approval inside an AI Partition capped at 10% of equity ($1,000 to $25,000 lifetime), with optional limits on order value, orders per hour and a value floor. [1](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [2](https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php) | 2026-12-09 | Closed, hosted service. Autonomous Trading is only for individual non-margin accounts that pass a qualification step, and switching it off does not cancel pending orders. [1](https://www.interactivebrokers.com/en/trading/ai-integrations.php) |
+| [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 | Robinhood | All of the user's Robinhood accounts, account numbers included, with positions, balances, transactions, order history and market data. [1](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) | ⚡ live: Equities, options and crypto, only in a separate Agentic account and only with money deposited there. The user can review an action first; an agent told not to ask places trades without confirmation. [1](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [2](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 2026-12-09 | Closed, hosted service. It reads every Robinhood account while trading only in the Agentic one, and needs a primary individual account in good standing. [1](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) |
 
 ## Also relevant from other layers
 

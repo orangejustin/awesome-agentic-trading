@@ -46,25 +46,32 @@ class Catalog(unittest.TestCase):
         self.assertTrue(any("positive whole number" in e for e in build.check_changelog([dict(ok, repos=True)])))
         self.assertTrue(build.check_changelog([]))
 
-    def test_recent_totals_count_back_from_the_newest_change_not_today(self):
-        c = {"changelog": [
-            {"date": "2026-01-01", "pr": 1, "repos": 5},
-            {"date": "2026-02-20", "pr": 2, "repos": 2, "papers": 1},
-            {"date": "2026-03-01", "pr": 3, "articles": 4},
-        ]}
-        newest, t = build.recent_totals(c)
-        self.assertEqual(newest, "2026-03-01")
-        self.assertEqual(t, {"repos": 2, "papers": 1, "articles": 4})
+    def test_hosted_service_rules(self):
+        ok = {"id": "x", "name": "X MCP", "provider": "X", "url": "https://x.example/docs", "layers": ["data", "execution"],
+              "orders": "live", "checked": "2026-12-09", "reads": "r", "reads_zh": "读", "order_path": "o",
+              "order_path_zh": "下单", "limit": "l", "limit_zh": "限", "sources": [
+                  {"what": "data", "url": "https://x.example/docs"}, {"what": "orders", "url": "https://x.example/docs"}]}
+        layers = {"data", "execution"}
+        self.assertEqual(build.check_hosted([ok], layers), [])
+        self.assertTrue(any("orders source" in e for e in build.check_hosted(
+            [dict(ok, sources=[{"what": "data", "url": "https://x.example/docs"}])], layers)))
+        self.assertTrue(any("unknown layer" in e for e in build.check_hosted([dict(ok, layers=["nope"])], layers)))
+        self.assertTrue(any("missing limit_zh" in e for e in build.check_hosted([dict(ok, limit_zh="")], layers)))
+        self.assertTrue(any("duplicate" in e for e in build.check_hosted([ok, ok], layers)))
 
-    def test_updated_line_joins_counts_and_plurals(self):
-        def line(*changes, zh=False):
-            return build.render_updated({"changelog": list(changes)}, zh=zh)
-        base = {"date": "2026-03-01", "pr": 1}
-        self.assertEqual(line(base), "**Updated 2026-03-01**.")
-        self.assertIn(": 1 repository added", line(dict(base, repos=1)))
-        self.assertIn(": 2 repositories and 1 paper added", line(dict(base, repos=2, papers=1)))
-        self.assertIn(": 2 repositories, 1 paper and 3 articles added", line(dict(base, repos=2, papers=1, articles=3)))
-        self.assertIn("截至当日 30 天内新增 2 个仓库、1 篇论文", line(dict(base, repos=2, papers=1), zh=True))
+    def test_hosted_services_show_in_each_of_their_layers(self):
+        en, zh = (ROOT / "README.md").read_text(), (ROOT / "README.zh-CN.md").read_text()
+        for h in self.c["hosted"]:
+            self.assertEqual(en.count(f"- [{h['name']}]({h['url']})"), len(h["layers"]))
+            self.assertEqual(zh.count(f"- [{h['name']}]({h['url']})"), len(h["layers"]))
+            for lay in h["layers"]:
+                self.assertIn(f"[{h['name']}]({h['url']}) 🏢", (ROOT / "layers" / f"{lay}.md").read_text())
+
+    def test_home_page_has_no_whats_new(self):
+        for name in ("README.md", "README.zh-CN.md", "README.zh-TW.md"):
+            text = (ROOT / name).read_text()
+            self.assertNotIn("gen:whatsnew", text)
+            self.assertNotIn("gen:updated", text)
 
     def test_markdown_inside_html_blocks_is_caught(self):
         bad = ("<!-- gen:x -->**Bold** and [a link](#x)<!-- /gen:x -->\n\n"
@@ -232,8 +239,9 @@ class Evidence(unittest.TestCase):
             cited |= {s["url"] for s in m.get("sources", [])} | {g["url"] for g in m.get("integrations", []) if g.get("url")}
         for r in self.c["recipes"]:
             cited |= {x["url"] for x in r.get("links", [])}
+        cited |= {s["url"] for h in self.c["hosted"] for s in h.get("sources", [])}
         self.assertEqual(urls, cited)
-        self.assertEqual({k for k, _, _ in links}, {"source", "component", "integration", "recipe"})
+        self.assertEqual({k for k, _, _ in links}, {"source", "component", "integration", "recipe", "hosted"})
 
 
 class Wording(unittest.TestCase):

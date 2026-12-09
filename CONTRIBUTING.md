@@ -8,6 +8,7 @@ Thank you for helping. Three things help most: a project, paper or post that bel
 
 - [What belongs here](#what-belongs-here)
 - [Repositories](#repositories)
+- [Official broker MCPs](#official-broker-mcps)
 - [Papers](#papers)
 - [Articles and posts](#articles-and-posts)
 - [Components and recipes](#components-and-recipes)
@@ -28,7 +29,7 @@ In scope: public repositories and published work where an LLM or agent researche
 | [4. Harness](layers/harness.md) | running, testing and trusting agents: backtests, simulators, benchmarks, bias control, loops, evals, traces, durable state |
 | [5. Application](layers/application.md) | an end-to-end job for a user: research desks, funds, alpha factories, prediction-market bots |
 
-Out of scope: general quant libraries with no agent interface (send them to [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)), closed products without an open repository, signal or course selling, affiliate links. General-purpose agent tooling (evals, tracing, harnesses) is in only when it does a harness job a trading-agent builder needs; it is marked 🧰.
+Out of scope: general quant libraries with no agent interface (send them to [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)), closed products without an open repository (except official broker MCPs, below), signal or course selling, affiliate links. General-purpose agent tooling (evals, tracing, harnesses) is in only when it does a harness job a trading-agent builder needs; it is marked 🧰.
 
 Stars, return claims and follower counts are never a reason to include something.
 
@@ -92,6 +93,10 @@ limit_zh = "…"
 
 Write in your own words, keep lines short, and add no fact the project does not state. If you cannot write the Chinese lines, leave a note in the pull request and a maintainer will.
 
+## Official broker MCPs
+
+A broker or exchange's own agent connection (an MCP server it runs) has no repository to check, so it is not a repository entry. It goes in [`catalog/hosted.toml`](catalog/hosted.toml) and shows, marked 🏢, under every layer it serves. Admitted when the provider runs it, documents it on its own pages, and it is open to the public. Each block says what the agent can read, how an order gets placed (per-order approval, or autonomous within preset limits) and one limit, in English and Chinese, each cited to the provider's pages. Third-party wrappers of the same service stay ordinary repository entries.
+
 ## Papers
 
 A paper is in when it is about LLM or agentic trading, or is the paper of a listed repository. Link the arXiv abstract page (or the publisher's page), never a copied PDF. Record what you actually read: `full`, `partial`, `abstract`, or `card` (a machine-extracted [method card](docs/cards/index.md)). Collected is not read, and the label must say which.
@@ -153,7 +158,7 @@ Open an issue with the page, the line and a source we can check (a commit, a fil
    ```
 
 3. Fill in the pull request template. CI runs the same checks plus a privacy lint.
-4. Maintainers add one line per merged pull request to [`catalog/changelog.toml`](catalog/changelog.toml) (what a reader would notice, plus how many repositories, papers and articles it added). It feeds the home page's *What's new* and [docs/changelog.md](docs/changelog.md).
+4. Maintainers add one line per merged pull request to [`catalog/changelog.toml`](catalog/changelog.toml) (what a reader would notice, plus how many repositories, papers and articles it added). It feeds [docs/changelog.md](docs/changelog.md); the home page does not show it.
 
 Commit messages carry no AI attribution trailers (`Co-Authored-By: Claude …`, `Claude-Session: …`). Run `git config core.hooksPath .githooks` once per clone and the `commit-msg` hook removes them. CI rejects any commit that still has one.
 

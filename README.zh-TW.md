@@ -32,7 +32,6 @@
 ## 目錄
 
 - [從這裡開始](#從這裡開始)
-- [最近更新](#最近更新)
 - [五層結構](#五層結構)
 - [證據說明了什麼](#證據說明了什麼)
 - [專案目錄](#專案目錄)：[資料層](#1-資料層智慧體看到什麼) · [Agent 層](#2-agent-層智慧體如何思考) · [執行層](#3-執行層智慧體如何下單) · [Harness 層](#4-harness-層如何執行測試並信任它) · [應用層](#5-應用層用它做出什麼)
@@ -59,20 +58,6 @@
 | 評測或壓力測試交易智慧體 | [DeepFund](https://github.com/HKUSTDial/DeepFund)、[Live Trade Bench](https://github.com/ulab-uiuc/live-trade-bench)、[TradeTrap](https://github.com/Yanlewen/TradeTrap) | Harness 層 |
 | 看真實的前向記錄，不論好壞 | [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot)（公開了自己“未測出優勢”的結論）、[LLM Trading Lab](https://github.com/LuckyOne7777/LLM-Trading-Lab) | Harness 層 |
 | 判斷別人給你看的回測是否可信 | [如何讀回測](docs/06-reading-a-backtest.md)（英文）與[評測工具](#實驗工具) | Harness 層 |
-
-## 最近更新
-
-<!-- gen:updated -->
-**更新於 2026-12-09**，截至當日 30 天內新增 24 個倉庫、17 篇論文、9 篇文章。
-<!-- /gen:updated -->
-
-<!-- gen:whatsnew -->
-- **2026-12-09** · [#15](https://github.com/orangejustin/awesome-agentic-trading/pull/15)：新增 Robinhood 和盈透證券關於智慧體交易的官方頁面（接入方式、逐單審批，以及盈透有額度上限的自主交易模式）；把盈透那篇行業媒體報道和時間線來源換成盈透 2026-07-28 的官方公告；時間線新增盈透 2026-10-21 推出的自主交易。
-- **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精簡首頁開頭：一句話說明這份清單，一行數字，更新日期移到“最近更新”裡；修好了顯示成原始 Markdown 的加粗和連結。
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成寫明收錄範圍和最近檢查日期的“時間線”，並新增一條時間線條目。
-<!-- /gen:whatsnew -->
-
-[全部更新記錄 →](docs/changelog.zh-TW.md)
 
 ## 五層結構
 
@@ -101,7 +86,7 @@
 
 收錄的全部倉庫，按層排列，每個一行：先說它是什麼，⚠️ 後面是最可能影響你取捨的那條限制。核驗用的提交、核驗日期和授權條款依據，都在各自的分層頁上。
 
-**圖例：** ⚡ 能下真實訂單 · 📝 只能模擬交易（這兩個標記都連結到倉庫裡寫明這一點的那幾行）· 🟡 放緩（最近一次提交距核驗日超過 90 天）· ⚪ 停更（超過一年）· 💤 作者宣告不再維護 · 🧩 開源核心帶專有部分 · 🔒 原始碼公開但使用受限 · ❓ 授權待確認 · 🧰 拿來用在這一環節的通用工具 · 🔬 我們做過深度拆解。沒有標記，表示專案活躍、採用開源授權條款。同一類別裡，金融專用專案排前面，通用工具（🧰）排後面；兩組各按我們記錄的 GitHub Star 數排序。Star 只反映熱度，不代表質量。
+**圖例：** ⚡ 能下真實訂單 · 📝 只能模擬交易（這兩個標記都連結到倉庫裡寫明這一點的那幾行）· 🟡 放緩（最近一次提交距核驗日超過 90 天）· ⚪ 停更（超過一年）· 💤 作者宣告不再維護 · 🧩 開源核心帶專有部分 · 🔒 原始碼公開但使用受限 · ❓ 授權待確認 · 🧰 拿來用在這一環節的通用工具 · 🏢 券商官方的託管服務，閉源（與倉庫分開列出）· 🔬 我們做過深度拆解。沒有標記，表示專案活躍、採用開源授權條款。同一類別裡，金融專用專案排前面，通用工具（🧰）排後面；兩組各按我們記錄的 GitHub Star 數排序。Star 只反映熱度，不代表質量。
 
 <!-- gen:directory -->
 ### 1. 資料層：智慧體看到什麼
@@ -138,6 +123,11 @@
 
 - [macro-time-machine (pitfred)](https://github.com/Nadimul96/macro-time-machine) 🧩 `MIT code; bundled ALFRED data under FRED terms`：FRED/ALFRED 時點資料庫：按某一天實際釋出的版本查詢宏觀序列。⚠️ 只有 4 個宏觀序列，時間精度到日；倉庫自帶 ALFRED 資料，與 FRED 關於快取的條款是否相符，還沒釐清。
 - [pandera](https://github.com/unionai-oss/pandera) 🧰：資料框的模式與統計校驗：缺 K 線、型別錯誤、價格越界時立即失敗。⚠️ 只檢查結構與取值，無法單獨發現前視偏差、倖存者偏差或資料過期。
+
+#### 券商官方 MCP（託管、閉源）
+
+- [Interactive Brokers MCP](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢：一個已授權帳戶的持倉、餘額、未成交訂單、交易歷史、保證金和行情；可透過 Claude、ChatGPT 等平臺的認證聯結器接入，也可在任意 MCP 客戶端裡作為自定義聯結器接入。⚠️ 閉源的託管服務。Autonomous Trading 只開放給透過資格步驟的個人非保證金帳戶；關掉它不會撤銷已掛出的訂單。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢：使用者名稱下全部 Robinhood 帳戶（含賬號），以及持倉、餘額、交易流水、訂單歷史和行情。⚠️ 閉源的託管服務。它能讀全部 Robinhood 帳戶，卻只在 Agentic 帳戶裡交易；需要先有一個狀態良好的個人主帳戶。
 
 #### 必讀
 
@@ -210,6 +200,11 @@
 #### 從目標權重到訂單
 
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) [🔬](docs/teardowns/finrl-x.md)：圍繞目標權重的流水線：既能回測目標權重，也能把它們發給券商下單。⚠️ RL 倉位配置只比等權略好；不加擇時，兩者都跑不贏 QQQ。
+
+#### 券商官方 MCP（託管、閉源）
+
+- [Interactive Brokers MCP](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) 🏢 [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：兩種模式。Review & Approve：智慧體只起草指令，每一筆訂單由客戶自己提交。Autonomous Trading：智慧體在 AI 分區裡不經逐單審批直接下單，分區注資上限為淨值的 10%（終身累計 1,000 到 25,000 美元），可另設單筆金額、每小時下單數和淨值下限。⚠️ 閉源的託管服務。Autonomous Trading 只開放給透過資格步驟的個人非保證金帳戶；關掉它不會撤銷已掛出的訂單。
+- [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) 🏢 [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：可交易股票、期權和加密資產，但只能在單獨的 Agentic 帳戶裡、用存進該帳戶的錢下單。使用者可以先審核再執行；智慧體被告知不必詢問時，會不經確認直接下單。⚠️ 閉源的託管服務。它能讀全部 Robinhood 帳戶，卻只在 Agentic 帳戶裡交易；需要先有一個狀態良好的個人主帳戶。
 
 #### 必讀
 

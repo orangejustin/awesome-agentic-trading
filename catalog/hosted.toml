@@ -1,0 +1,50 @@
+# Official broker MCPs: agent connections that a broker or exchange runs itself. They have no public repository,
+# so they cannot be repository entries (CONTRIBUTING, "What belongs here"); they are listed here instead, in every
+# layer named in `layers`, marked 🏢 (hosted, closed source). Every fact comes from the provider's own pages,
+# cited in `sources` (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
+#   reads        what the agent can read through it
+#   order_path   how an order gets placed: who approves it, and what limits apply
+#   limit        the one thing a reader should know before connecting an account
+
+[[service]]
+id = "ibkr-mcp"
+name = "Interactive Brokers MCP"
+provider = "Interactive Brokers"
+url = "https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133"
+layers = ["data", "execution"]
+orders = "live"
+checked = "2026-12-09"
+reads = "Positions, balances, open orders, trade history, margin and market data for one authorized account, through certified connectors (Claude, ChatGPT and others) or any MCP client as a custom connector."
+reads_zh = "一个已授权账户的持仓、余额、未成交订单、交易历史、保证金和行情；可通过 Claude、ChatGPT 等平台的认证连接器接入，也可在任意 MCP 客户端里作为自定义连接器接入。"
+order_path = "Two modes. Review & Approve: the agent only drafts instructions and the client submits each order. Autonomous Trading: the agent orders without approval inside an AI Partition capped at 10% of equity ($1,000 to $25,000 lifetime), with optional limits on order value, orders per hour and a value floor."
+order_path_zh = "两种模式。Review & Approve：智能体只起草指令，每一笔订单由客户自己提交。Autonomous Trading：智能体在 AI 分区里不经逐单审批直接下单，分区注资上限为净值的 10%（终身累计 1,000 到 25,000 美元），可另设单笔金额、每小时下单数和净值下限。"
+limit = "Closed, hosted service. Autonomous Trading is only for individual non-margin accounts that pass a qualification step, and switching it off does not cancel pending orders."
+limit_zh = "闭源的托管服务。Autonomous Trading 只开放给通过资格步骤的个人非保证金账户；关掉它不会撤销已挂出的订单。"
+sources = [
+  { what = "data", url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/6-1-26.php" },
+  { what = "data", url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php" },
+  { what = "orders", url = "https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133" },
+  { what = "orders", url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/10-21-26.php" },
+  { what = "limit", url = "https://www.interactivebrokers.com/en/trading/ai-integrations.php" },
+]
+
+[[service]]
+id = "robinhood-trading-mcp"
+name = "Robinhood Trading MCP"
+provider = "Robinhood"
+url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/"
+layers = ["data", "execution"]
+orders = "live"
+checked = "2026-12-09"
+reads = "All of the user's Robinhood accounts, account numbers included, with positions, balances, transactions, order history and market data."
+reads_zh = "用户名下全部 Robinhood 账户（含账号），以及持仓、余额、交易流水、订单历史和行情。"
+order_path = "Equities, options and crypto, only in a separate Agentic account and only with money deposited there. The user can review an action first; an agent told not to ask places trades without confirmation."
+order_path_zh = "可交易股票、期权和加密资产，但只能在单独的 Agentic 账户里、用存进该账户的钱下单。用户可以先审核再执行；智能体被告知不必询问时，会不经确认直接下单。"
+limit = "Closed, hosted service. It reads every Robinhood account while trading only in the Agentic one, and needs a primary individual account in good standing."
+limit_zh = "闭源的托管服务。它能读全部 Robinhood 账户，却只在 Agentic 账户里交易；需要先有一个状态良好的个人主账户。"
+sources = [
+  { what = "data", url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/" },
+  { what = "orders", url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/" },
+  { what = "orders", url = "https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/" },
+  { what = "limit", url = "https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/" },
+]
