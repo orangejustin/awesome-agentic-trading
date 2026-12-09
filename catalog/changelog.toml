@@ -111,5 +111,5 @@ summary_zh = "数据层按主题拆开（新闻、监管披露与内部人和国
 [[change]]
 date = "2026-12-09"
 pr = 21
-summary = "Listed five official data MCPs that their providers host (Quiver Quantitative, Dune, Glassnode, CoinMarketCap, Twelve Data) under the Data layer, marked 🏢, and added rule 6 to CONTRIBUTING: a repository needs 90 days, three active months and outside use before it is listed."
-summary_zh = "在数据层列出五个由数据商自己托管的官方 MCP（Quiver Quantitative、Dune、Glassnode、CoinMarketCap、Twelve Data），标 🏢；CONTRIBUTING 新增第 6 条：仓库要满 90 天、三个月份有提交、有外部使用，才会收录。"
+summary = "Listed five official data MCPs that their providers host (Quiver Quantitative, Dune, Glassnode, CoinMarketCap, Twelve Data) under the Data layer, marked 🏢, and added rule 6 to CONTRIBUTING: a new repository needs 90 days, commits in three different months and one sign of outside use before it is listed; official vendor tools, paper code and evidence repositories are exempt."
+summary_zh = "在数据层列出五个由数据商自己托管的官方 MCP（Quiver Quantitative、Dune、Glassnode、CoinMarketCap、Twelve Data），标 🏢；CONTRIBUTING 新增第 6 条：新仓库要满 90 天、至少三个月份有提交、有一项外部使用的证据，才会收录；官方工具、随论文发布的代码和证据类仓库不受此限。"

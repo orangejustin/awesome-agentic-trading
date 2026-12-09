@@ -60,7 +60,7 @@
 
 ## Official hosted MCPs (closed source)
 
-Agent connections that a broker or data provider runs itself. Their server code is not public, so they are not repository entries; every fact below is from the provider's own pages, read on the date shown.
+Agent connections that a broker or data provider runs itself. They are listed as services, not as repositories; every fact below is from the provider's own pages, read on the date shown.
 
 | Service | Provider | Reads | Orders | Checked | Key limit |
 |---|---|---|---|---|---|

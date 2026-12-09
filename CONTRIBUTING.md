@@ -29,7 +29,7 @@ In scope: public repositories and published work where an LLM or agent researche
 | [4. Harness](layers/harness.md) | running, testing and trusting agents: backtests, simulators, benchmarks, bias control, loops, evals, traces, durable state |
 | [5. Application](layers/application.md) | an end-to-end job for a user: research desks, funds, alpha factories, prediction-market bots |
 
-Out of scope: general quant libraries with no agent interface (send them to [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)), closed products without an open repository (except official hosted MCPs from brokers and data providers, below), signal or course selling, affiliate links. General-purpose agent tooling (evals, tracing, harnesses) is in only when it does a harness job a trading-agent builder needs; it is marked 🧰.
+Out of scope: general quant libraries with no agent interface (send them to [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)), closed products without an open repository (except official hosted MCPs from brokers, exchanges and data providers, below), signal or course selling, affiliate links. General-purpose agent tooling (evals, tracing, harnesses) is in only when it does a harness job a trading-agent builder needs; it is marked 🧰.
 
 Stars, return claims and follower counts are never a reason to include something.
 
@@ -42,7 +42,7 @@ Stars, return claims and follower counts are never a reason to include something
 3. A **license, read as text** from the root license file, not inferred from a badge. A repository without one is allowed but is marked ❓ (license unclear), and the home page counts it separately from open-source entries.
 4. A **distinct use**: not a near-duplicate of an entry already listed. Forks are listed only when the original is abandoned; otherwise the fork is named in the original's limit line.
 5. One **concrete limit**: setup needs, data or API keys, simulation-only behaviour, order authority, an unusual license, unverified claims.
-6. **A record, not a launch.** When it is read, the repository is at least 90 days old, has commits in at least three different months, and shows one sign of use by someone other than its authors: a project that depends on it, an independent write-up or integration, a citation, or issues and pull requests from outside. A client for a hosted or paid service also needs that service to have been public for six months. Official tools from a broker, exchange, data vendor or lab, code released with a paper, and evidence repositories (replications, negative results) are exempt. A self-submission is not the sign of use, and stars never count.
+6. **A record, not a launch.** When it is read, the repository is at least 90 days old, has commits in at least three different months, and shows one sign of use by someone other than its authors: a project that depends on it, an independent write-up or integration, a citation, or issues and pull requests from outside. A client for a hosted or paid service also needs that service to have been public for six months. Official tools from a broker, exchange, data provider or lab, code released with a paper, and evidence repositories (replications, negative results) are exempt. A self-submission is not the sign of use, and stars never count.
 
 A candidate that passes 1 to 5 but not 6 is not declined: it gets a date to look at it again.
 
@@ -98,7 +98,7 @@ Write in your own words, keep lines short, and add no fact the project does not 
 
 ## Official hosted MCPs
 
-A broker's, exchange's or data provider's own agent connection (an MCP server it runs, with no public server code) has no repository to check, so it is not a repository entry. It goes in [`catalog/hosted.toml`](catalog/hosted.toml) and shows, marked 🏢, on the page of every layer it serves; the README lists it once, broker services under Execution and data services under Data. Admitted when the provider runs it, documents it on its own pages, and it is open to the public. Each block says what the agent can read, a one-line brief for the README and one limit, in English and Chinese, each cited to the provider's pages. A service that can place orders also says how an order gets placed (per-order approval, or autonomous within preset limits). Third-party wrappers of the same service stay ordinary repository entries.
+A broker's, exchange's or data provider's own agent connection (an MCP server it runs) is listed as that service, not as code, so it is not a repository entry, even when the provider also publishes code for running it yourself. It goes in [`catalog/hosted.toml`](catalog/hosted.toml) and shows, marked 🏢, on the page of every layer it serves; the README lists it once, broker services under Execution and data services under Data. Admitted when the provider runs it, documents it on its own pages, and it is open to the public. Each block says what the agent can read, a one-line brief for the README and one limit, in English and Chinese, each cited to the provider's pages. A service that can place orders also says how an order gets placed (per-order approval, or autonomous within preset limits). Third-party wrappers of the same service stay ordinary repository entries.
 
 ## Papers
 

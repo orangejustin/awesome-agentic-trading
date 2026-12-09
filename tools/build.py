@@ -777,6 +777,7 @@ def readme_picks(c: dict, group: dict) -> tuple[list[dict], int]:
 
 
 HOSTED_TITLE = "Official hosted MCPs (closed source)"  # layer pages: broker and data services together
+HOSTED_TITLE_ZH = "官方托管 MCP（闭源）"
 # Home page: each layer's own heading, so the two sections get different anchors.
 HOSTED_README_TITLES = {
     "execution": ("Official broker MCPs (hosted, closed source)", "券商官方 MCP（托管、闭源）"),
@@ -794,8 +795,8 @@ def hosted_orders_badge(h: dict) -> str:
 
 
 def hosted_home(h: dict) -> str:
-    """The one layer whose home-page section lists a hosted service: Execution when it can place orders there."""
-    return "execution" if "execution" in h["layers"] else h["layers"][0]
+    """The one layer whose home-page section lists a hosted service: Execution, else Data, else its first layer."""
+    return next((lay for lay in ("execution", "data") if lay in h["layers"]), h["layers"][0])
 
 
 def readme_hosted(h: dict, layer: str, zh: bool) -> str:
@@ -834,7 +835,7 @@ def render_directory(c: dict, zh: bool = False) -> str:
             out.append("")
         hosted = [h for h in hosted_in(c, lid) if hosted_home(h) == lid]
         if hosted:
-            en_t, zh_t = HOSTED_README_TITLES.get(lid, (HOSTED_TITLE, "官方托管 MCP（闭源）"))
+            en_t, zh_t = HOSTED_README_TITLES.get(lid, (HOSTED_TITLE, HOSTED_TITLE_ZH))
             out += [f"#### {zh_t if zh else en_t}", ""]
             out += [readme_hosted(h, lid, zh) for h in hosted]
             out.append("")
@@ -1049,8 +1050,8 @@ def render_layer_page(c: dict, lay: dict) -> str:
         L.append("")
     if hosted:
         L += [f"## {HOSTED_TITLE}", "",
-              "Agent connections that a broker or data provider runs itself. Their server code is not public, so they "
-              "are not repository entries; every fact below is from the provider's own pages, read on the date shown.", "",
+              "Agent connections that a broker or data provider runs itself. They are listed as services, not as "
+              "repositories; every fact below is from the provider's own pages, read on the date shown.", "",
               "| Service | Provider | Reads | Orders | Checked | Key limit |", "|---|---|---|---|---|---|"]
         for h in hosted:
             refs = {w: " ".join(f"[{n}]({s['url']})" for n, s in enumerate((s for s in h["sources"] if s["what"] == w), 1))
