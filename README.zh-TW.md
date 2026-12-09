@@ -13,9 +13,9 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
 </p>
 
-> 搭建和評測 **LLM 交易系統**用的資料清單，每一條都對照過原始來源，按五層排列：**資料層 → Agent 層 → 執行層 → Harness 層 → 應用層**。
->
-> <sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub>
+<p align="center">搭建和評測 <b>LLM 交易系統</b>用的資料清單，每一條都對照過原始來源，按五層排列：<br><b>資料層 → Agent 層 → 執行層 → Harness 層 → 應用層</b></p>
+
+<p align="center"><sub><!-- gen:headline -->87 個倉庫（73 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 76 篇論文 · 46 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
 
 <table>
   <tr>
@@ -68,7 +68,7 @@
 
 <!-- gen:whatsnew -->
 - **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精簡首頁開頭：一句話說明這份清單，一行數字，更新日期移到“最近更新”裡；修好了顯示成原始 Markdown 的加粗和連結。
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成寫明收錄範圍和檢查日期的“時間線”，並新增一條時間線條目。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首頁：新增“最近更新”和完整的更新記錄頁，縮短開頭，把“里程碑”改成寫明收錄範圍和最近檢查日期的“時間線”，並新增一條時間線條目。
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平實的中文重寫中文頁面，英文沒有改動。
 <!-- /gen:whatsnew -->
 

@@ -12,9 +12,9 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
 </p>
 
-> 搭建和评测 **LLM 交易系统**用的资料清单，每一条都对照过原始来源，按五层排列：**数据层 → Agent 层 → 执行层 → Harness 层 → 应用层**。
->
-> <sub><!-- gen:headline -->87 个仓库（73 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline --> · <a href="#收录原则">条目怎么核查</a></sub>
+<p align="center">搭建和评测 <b>LLM 交易系统</b>用的资料清单，每一条都对照过原始来源，按五层排列：<br><b>数据层 → Agent 层 → 执行层 → Harness 层 → 应用层</b></p>
+
+<p align="center"><sub><!-- gen:headline -->87 个仓库（73 个开源 · 7 个混合或受限许可 · 7 个许可待确认）· 76 篇论文 · 46 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline --> · <a href="#收录原则">条目怎么核查</a></sub></p>
 
 <table>
   <tr>
@@ -67,7 +67,7 @@
 
 <!-- gen:whatsnew -->
 - **2026-12-09** · [#14](https://github.com/orangejustin/awesome-agentic-trading/pull/14)：精简首页开头：一句话说明这份清单，一行数字，更新日期移到“最近更新”里；修好了显示成原始 Markdown 的加粗和链接。
-- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成写明收录范围和检查日期的“时间线”，并新增一条时间线条目。
+- **2026-12-08** · [#13](https://github.com/orangejustin/awesome-agentic-trading/pull/13)：重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成写明收录范围和最近检查日期的“时间线”，并新增一条时间线条目。
 - **2026-12-08** · [#12](https://github.com/orangejustin/awesome-agentic-trading/pull/12)：用平实的中文重写中文页面，英文没有改动。
 <!-- /gen:whatsnew -->
 

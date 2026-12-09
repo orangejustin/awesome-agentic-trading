@@ -73,7 +73,7 @@ summary_zh = "用平实的中文重写中文页面，英文没有改动。"
 date = "2026-12-08"
 pr = 13
 summary = "Reorganized the home page: added What's new and a change log page, shortened the intro, and turned the milestones into a timeline with its scope and the date it was last checked. Added one timeline entry."
-summary_zh = "重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成写明收录范围和检查日期的“时间线”，并新增一条时间线条目。"
+summary_zh = "重排首页：新增“最近更新”和完整的更新记录页，缩短开头，把“里程碑”改成写明收录范围和最近检查日期的“时间线”，并新增一条时间线条目。"
 
 [[change]]
 date = "2026-12-09"

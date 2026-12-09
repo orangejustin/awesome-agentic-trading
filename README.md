@@ -12,9 +12,9 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
 </p>
 
-> A curated, source-checked guide to building and evaluating **LLM-powered trading systems**, in five layers: **Data → Agent → Execution → Harness → Application**.
->
-> <sub><!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub>
+<p align="center">A curated, source-checked guide to building and evaluating <b>LLM-powered trading systems</b>, in five layers:<br><b>Data → Agent → Execution → Harness → Application</b></p>
+
+<p align="center"><sub><!-- gen:headline -->87 repositories (73 open source · 7 mixed or restricted license · 7 license unclear) · 76 papers · 46 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
 
 <table>
   <tr>

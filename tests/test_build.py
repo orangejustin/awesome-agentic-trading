@@ -72,7 +72,8 @@ class Catalog(unittest.TestCase):
         self.assertEqual([n for n, _ in build.markdown_in_html(bad)], [1, 4])
         good = ("<!-- gen:x -->\n**Bold** and [a link](#x)\n<!-- /gen:x -->\n\n"
                 "> <sub><!-- gen:y -->87<!-- /gen:y --> · <a href=\"#x\">x</a></sub>\n\n"
-                "```\n<p>**not checked in code**</p>\n```\n")
+                "```\n<p>**not checked in code**</p>\n```\n"
+                "<!--\n**hidden in a comment**\n-->\n")
         self.assertEqual(build.markdown_in_html(good), [])
 
     def test_no_page_prints_raw_markdown(self):

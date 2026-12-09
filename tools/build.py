@@ -152,7 +152,7 @@ def markdown_in_html(text: str) -> list[tuple[int, str]]:
         if mode is None:
             m = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
             if fence:
-                if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line[m.end():].strip():
                     fence = None
                 prev_blank = False
                 continue
@@ -164,7 +164,8 @@ def markdown_in_html(text: str) -> list[tuple[int, str]]:
             elif HTML6.match(line) or (prev_blank and HTML7.match(line)):
                 mode = "block"
         if mode == "comment":
-            visible = re.sub(r"<!--.*?(-->|$)", "", line)
+            # hide the comment itself, including the part carried over from the lines above
+            visible = re.sub(r"<!--.*?(-->|$)", "", line if line.lstrip().startswith("<!--") else "<!--" + line)
             if MARKDOWN.search(visible):
                 out.append((n, raw))
             if "-->" in line:
