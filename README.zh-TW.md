@@ -143,7 +143,7 @@
 - [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/)：Quiver Quantitative 官方託管的 MCP：國會議員交易、遊說、政府合約和 Polymarket 賠率；內部人交易和 13F 資料要更高一檔的方案。
 - [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server)：Twelve Data 官方託管的 MCP：價格、技術指標、基本面、ETF、新聞和監管文件，用 Twelve Data 帳戶登入。
 
-IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，列在[執行層](#3-execution-layer-how-it-acts)。
+IBKR AI Integration (official MCP)、OursMeme Perpetual DEX MCP、Robinhood Trading MCP 也屬於這一層，列在[執行層](#3-execution-layer-how-it-acts)。
 
 <a name="2-agent-layer-how-it-thinks"></a>
 
@@ -208,6 +208,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 #### 券商官方 MCP（託管、閉源）
 
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：盈透證券官方託管的 MCP：每筆訂單由你自己審批，或者讓智慧體在有資金上限的 AI 分區裡自主交易。
+- [OursMeme Perpetual DEX MCP](https://ours.meme/agent.md) [📝](https://ours.meme/baw.md?lang=en)：OursMeme 官方託管的 BNB Chain 永續合約 DEX MCP（測試網）：提供行情資料，以及透過會話金鑰或 Binance Agentic Wallet 免交私鑰執行受限下單。
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：Robinhood 官方託管的 MCP：只在單獨的 Agentic 帳戶裡交易，下單前可以先審核。
 
 <a name="4-harness-layer-how-you-run-test-and-trust-it"></a>
