@@ -154,3 +154,26 @@ sources = [
   { what = "limit", url = "https://twelvedata.com/pricing.md" },
   { what = "limit", url = "https://github.com/twelvedata/mcp/tree/debf61a496cd132d8f5745fb21878010b1cb2700" },
 ]
+
+[[service]]
+id = "oursmeme-mcp"
+brief = "OursMeme's hosted BNB Chain perpetual DEX MCP (testnet): market data and bounded non-custodial order execution via session keys or Binance Agentic Wallet"
+brief_zh = "OursMeme 官方托管的 BNB Chain 永续合约 DEX MCP（测试网）：提供行情数据，以及通过会话密钥或 Binance Agentic Wallet 免交私钥执行受限下单"
+name = "OursMeme Perpetual DEX MCP"
+provider = "OursMeme"
+url = "https://ours.meme/agent.md"
+layers = ["data", "execution"]
+orders = "paper"
+checked = "2026-12-10"
+reads = "48 tools on /api/mcp (and 50 tools on /api/baw/mcp): perpetual market lists, live Pyth-quoted BTC/ETH/BNB/Gold (XAU) prices, open interest, funding rates, positions, balances, and protocol summary endpoints."
+reads_zh = "通用端 /api/mcp 提供 48 个工具（币安 BAW 端 /api/baw/mcp 提供 50 个工具）：可读取永续市场列表、Pyth 实时报价的 BTC/ETH/BNB/黄金（XAU）价格、持仓量、资金费率、仓位、余额与协议汇总数据。"
+order_path = "Two non-custodial paths on BNB Chain Testnet without passing raw private keys: bounded delegated session authorization with explicit spending/contract scopes, or Binance Agentic Wallet (BAW) with dynamic whitelist verification and preview-confirm-execute flow."
+order_path_zh = "在 BNB Chain 测试网上提供两条免交裸私钥路径：带明确额度与合约白名单范围的受限会话授权，或经 Binance Agentic Wallet（BAW）结合动态白名单校验与预览确认流程下单。"
+limit = "Currently deployed on BNB Chain Testnet (chainId 97), not mainnet; market creation on-chain requires pool deposit plus a 100 USDC creation fee, and hosted Streamable HTTP endpoints depend on OursMeme API availability."
+limit_zh = "当前仅部署在 BNB Chain 测试网（chainId 97），尚未上线主网；链上创建新永续合约市场需存入底池并支付 100 USDC 创建费，托管的 Streamable HTTP 端点依赖 OursMeme 服务端可用性。"
+sources = [
+  { what = "data", url = "https://ours.meme/agent.md" },
+  { what = "data", url = "https://ours.meme/llms.txt" },
+  { what = "orders", url = "https://ours.meme/baw.md?lang=en" },
+  { what = "limit", url = "https://ours.meme/llms.txt" },
+]
