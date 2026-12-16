@@ -401,7 +401,8 @@ def main(argv: list[str] | None = None) -> int:
         (d / "report.json").write_text(json.dumps({"when": when, "findings": found}, indent=1) + "\n")
     for f in found:
         if f["level"] != "ok":
-            print(f"{f['level'].upper():12} {f['kind']:9} {f['id']}: {f['message']}")
+            extra = f" (catalog {f['catalog']}, live {f['live']})" if "catalog" in f and "live" in f else ""
+            print(f"{f['level'].upper():12} {f['kind']:9} {f['id']}: {f['message']}{extra}")
     fails = sum(1 for f in found if f["level"] == "fail")
     rech = sum(1 for f in found if f["level"] == "recheck")
     print(f"{len(found)} checks: {fails} failures, {rech} to re-check")
