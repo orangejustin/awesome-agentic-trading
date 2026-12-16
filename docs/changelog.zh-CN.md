@@ -5,6 +5,7 @@
 
 每个合并的 pull request 一行，最新的在最上面。
 
+- **2026-12-16** · [#23](https://github.com/orangejustin/awesome-agentic-trading/pull/23)：把《Governed Self-Evolution for Autonomous Investing》的首版日期改为 arXiv 记录的 2026 年 10 月 22 日，每周来源核验重新通过；核验日志里每条结果旁边现在会写出目录值和线上值。
 - **2026-12-09** · [#21](https://github.com/orangejustin/awesome-agentic-trading/pull/21)：在数据层列出五个由数据商自己托管的官方 MCP（Quiver Quantitative、Dune、Glassnode、CoinMarketCap、Twelve Data），标 🏢；CONTRIBUTING 新增第 6 条：新仓库要满 90 天、至少三个月份有提交、有一项外部使用的证据，才会收录；官方工具、随论文发布的代码和证据类仓库不受此限。
 - **2026-12-09** · [#20](https://github.com/orangejustin/awesome-agentic-trading/pull/20)：数据层按主题拆开（新闻、监管披露与内部人和国会议员交易、期权资金流、宏观、加密货币、数据集），新增 Unusual Whales、CoinGecko、FRED、Financial Modeling Prep 和 Databento（dbn-go）五个数据服务；Agent 层新增买卖决策与信号、风控与仓位、预测工具三个分类，收录 quant-agent、TradeMemory Protocol、TimeCopilot、FinCast 四个仓库和三篇论文，Kronos 移到预测工具下。README 精简：开头一句话介绍，“从这里开始”留六行，每个主题最多列五个、每个一行，限制和证据放到分层页，图例只留五个标记，实验工具移到单独页面，综述折叠，去掉标志和星标徽章。
 - **2026-12-09** · [#17](https://github.com/orangejustin/awesome-agentic-trading/pull/17)：README 换成浅色柔和的配色：新标志，开头改成标语、简介和一行徽章，五层图和证据阶梯也调浅了。中文页补上英文章节锚点，#english-slug 链接在三个版本中都能用。
