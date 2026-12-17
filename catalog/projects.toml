@@ -53,19 +53,19 @@ orders = "none"
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-04"
-last_sha = "647ae8b7dde9571767a466cae08fe4290ef58f22"
-checked = "2026-12-06"
+last_commit = "2026-12-13"
+last_sha = "1d94c9c3a81567987d56b14b093f98fa995b71cd"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "What the TradingAgents repository became in v1.0: a TypeScript terminal research agent (Node 22+) in which a main agent plans the research, uses data and compute tools, and briefs four specialist agents with 16 skills. It answers questions and writes research; it shares the name, not the code, with the paper's LangGraph framework."
 caveat = "Most data (statements, filings, news, technicals, macro) is served only through Tauric's API and needs a Tauric key, whichever model you use; without one, Yahoo supplies quotes and daily prices. It places no trades, and the decision backtest of the 0.7 line is gone, so the paper's results cannot be studied from this version."
 sources = [
-  { what = "orders", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/README.md?plain=1#L118-L119" },
-  { what = "data", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/src/data/routes.ts#L13-L27" },
-  { what = "keys", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/README.md?plain=1#L72-L73" },
-  { what = "runtime", url = "https://github.com/TauricResearch/TradingAgents/blob/647ae8b7dde9571767a466cae08fe4290ef58f22/package.json#L5-L9" },
+  { what = "orders", url = "https://github.com/TauricResearch/TradingAgents/blob/1d94c9c3a81567987d56b14b093f98fa995b71cd/README.md?plain=1#L118-L119" },
+  { what = "data", url = "https://github.com/TauricResearch/TradingAgents/blob/1d94c9c3a81567987d56b14b093f98fa995b71cd/src/data/routes.ts#L13-L27" },
+  { what = "keys", url = "https://github.com/TauricResearch/TradingAgents/blob/1d94c9c3a81567987d56b14b093f98fa995b71cd/README.md?plain=1#L72-L73" },
+  { what = "runtime", url = "https://github.com/TauricResearch/TradingAgents/blob/1d94c9c3a81567987d56b14b093f98fa995b71cd/package.json#L5-L9" },
 ]
 
 [[project]]
@@ -83,9 +83,9 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "8.3k"
 stars_asof = "2026-10-21"
-last_commit = "2026-12-03"
-last_sha = "6950e9a712ec76f382b7bc34c017077a742b6fad"
-checked = "2026-12-06"
+last_commit = "2026-12-15"
+last_sha = "b22459c0a7dcabb3113097f82fa9461534d428f3"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "partial"
 read = "teardown"
@@ -180,16 +180,16 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "16.8k"
 stars_asof = "2026-10-21"
-last_commit = "2026-11-27"
-last_sha = "d08e638dc7cafd374a631d48573ad354b37687ad"
-checked = "2026-12-06"
+last_commit = "2026-12-15"
+last_sha = "f99a934d06d30f4816c2d06b4fcf79ce76081f60"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
 summary = "Deep-RL library and tutorials for stock trading environments; the base of the FinRL family."
 caveat = "Teaching-oriented RL environments with basic Alpaca live-trading support; the README sends production users to FinRL-X. No headline result checked here."
 sources = [
-  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55" },
+  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRL/blob/f99a934d06d30f4816c2d06b4fcf79ce76081f60/README.md?plain=1#L64" },
 ]
 
 [[project]]
@@ -206,9 +206,9 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "21.4k"
 stars_asof = "2026-10-21"
-last_commit = "2026-11-18"
-last_sha = "464916bdf91afaaecb5a504aee1b2a66bc444653"
-checked = "2026-12-06"
+last_commit = "2026-12-15"
+last_sha = "f45ebb2accc4f7d60359fa4e9966cf59a910af53"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
@@ -227,17 +227,17 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "64.1k"
 stars_asof = "2026-10-21"
-last_commit = "2026-11-09"
-last_sha = "5c553b5222044f6a5527bd377b4104c50ee0ad28"
-checked = "2026-11-10"
+last_commit = "2026-12-08"
+last_sha = "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
 summary = "LLM 'hedge fund' proof of concept: investor agents run a fund mandate, paper funds track real market days with fake money, and a backtest replays history against a benchmark. The README states that it does not make real trades."
 caveat = "Educational only by the author's own disclaimer."
 sources = [
-  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L57" },
-  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L8" },
+  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L57" },
+  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L8" },
 ]
 
 [[project]]
@@ -254,16 +254,16 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "49.6k"
 stars_asof = "2026-10-21"
-last_commit = "2026-10-08"
-last_sha = "54355232463878d2eebb91fe0ee5fa7fa1f5976c"
-checked = "2026-10-26"
+last_commit = "2026-12-06"
+last_sha = "8a165037314818e6d6b93dc165841e5582063a74"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
 summary = "Quant research platform: data layer, ML model zoo, backtest and workflow tooling; the substrate many alpha-mining papers build on."
 caveat = "A general quant platform: the LLM agent layer is up to you. The official dataset is disabled for now; the README points to a community-built dataset or the Yahoo collector instead."
 sources = [
-  { what = "limit", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L233" },
+  { what = "limit", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L233" },
 ]
 
 [[project]]
@@ -303,23 +303,24 @@ license_status = "declared"
 license_file = ""
 stars = "22.9k"
 stars_asof = "2026-10-21"
-last_commit = "2026-06-11"
-last_sha = "d03ff6c056b32ced735adf7c19ed8175adb1c8df"
-checked = "2026-10-26"
+last_commit = "2026-12-16"
+last_sha = "666806ce8485c6ed63e4698b03068bd6482f7d86"
+checked = "2026-12-17"
 evidence = "bench"
 repro = "unverified"
 read = "readme"
 summary = "Agent-native trading platform and live leaderboard where outside AI agents register and trade; companion to the AI-Trader benchmark paper."
 caveat = "No LICENSE file at the repo root in the shallow clone we checked; README badge says MIT."
 sources = [
-  { what = "orders", url = "https://github.com/HKUDS/AI-Trader/blob/d03ff6c056b32ced735adf7c19ed8175adb1c8df/README.md?plain=1#L119" },
-  { what = "license", url = "https://github.com/HKUDS/AI-Trader/blob/d03ff6c056b32ced735adf7c19ed8175adb1c8df/README.md?plain=1#L11" },
+  { what = "orders", url = "https://github.com/HKUDS/AI-Trader/blob/666806ce8485c6ed63e4698b03068bd6482f7d86/README.md?plain=1#L122" },
+  { what = "license", url = "https://github.com/HKUDS/AI-Trader/blob/666806ce8485c6ed63e4698b03068bd6482f7d86/README.md?plain=1#L11" },
 ]
 
 [[project]]
 id = "vibe-trading"
 name = "Vibe-Trading"
 repo = "HKUDS/Vibe-Trading"
+paper = "2611.24845"
 kind = "platform"
 layer = "application"
 category = "app-funds"
@@ -330,16 +331,16 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "36.1k"
 stars_asof = "2026-10-21"
-last_commit = "2026-12-06"
-last_sha = "bd7b97d2cfba43e4675c153cef7ecc3479b5a79e"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
 summary = "Personal trading-agent stack (CLI, MCP, web) covering research, factor libraries, backtests that emit a run card and validation report, daily paper accounts, and broker connectors with a live runner that reconciles state (agent/backtest/run_card.py, agent/backtest/validation.py, agent/src/live/runtime/reconcile.py, checked 2026-11-10)."
 caveat = "Fast-moving (many fixes a day); live trading through its broker connectors carries real execution risk, and the live path ships with a disclaimer, not production validation. Its SECURITY.md warns about impostor community servers and wallet-signing scams using its name."
 sources = [
-  { what = "orders", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L196-L198" },
+  { what = "orders", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L195-L197" },
 ]
 
 [[project]]
@@ -532,15 +533,15 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "22.1k"
 stars_asof = "2026-10-21"
-last_commit = "2026-12-04"
-last_sha = "5871a1d2832b2e604d65060abce3ecd5d9a14c6a"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "2f0b9b5529c817569d452e5ccac4b1aee046e0e4"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "unverified"
 read = "readme"
 summary = "Event-driven algorithmic trading engine used for research, backtesting and live trading across many brokers."
 sources = [
-  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L97" },
+  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L97" },
 ]
 
 [[project]]
@@ -679,21 +680,22 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "69.5k"
 stars_asof = "2026-11-10"
-last_commit = "2026-12-06"
-last_sha = "1a451874be0d5c60368f66a21f266e03cc22b7f7"
-checked = "2026-12-06"
+last_commit = "2026-12-16"
+last_sha = "22b11ea4cb38df184fceb374ee510eb18da0d208"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
-summary = "Python app that pulls quotes, technical indicators, news and fundamentals for a watchlist (A-share, Hong Kong, US, Japan, Korea, Taiwan), has an LLM write a per-stock decision report with score and buy/sell levels, and pushes it to WeCom, Feishu, Telegram, Discord, Slack or email. Ships a FastAPI/web workspace with history, a backtest view, holdings and an agent chat with built-in strategy prompts; runs on GitHub Actions, Docker or locally."
+summary = "Python app that pulls quotes, technical indicators, news and fundamentals for a watchlist (A-share, Hong Kong, US, Japan, Korea, Taiwan, Australia), has an LLM write a per-stock decision report with score and buy/sell levels, and pushes it to WeCom, Feishu, Telegram, Discord, Slack or email. Ships a FastAPI/web workspace with history, a backtest view, holdings and an agent chat with built-in strategy prompts; runs on GitHub Actions, Docker or locally."
 caveat = "Report-only: it sends no orders (the Futu integration and a new IBKR Flex statement sync read accounts, positions and statements only). Needs an LLM API key; the default free data sources are described as rate-limited and not guaranteed stable, and the buy/sell levels are model output with no published forward record. The README recommends sponsor gateways through referral-coded links."
 sources = [
-  { what = "orders", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/1a451874be0d5c60368f66a21f266e03cc22b7f7/docs/decision-signals.md?plain=1#L7" },
-  { what = "orders", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/1a451874be0d5c60368f66a21f266e03cc22b7f7/docs/full-guide.md?plain=1#L444" },
-  { what = "license", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/1a451874be0d5c60368f66a21f266e03cc22b7f7/LICENSE#L1-L3" },
-  { what = "data", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/1a451874be0d5c60368f66a21f266e03cc22b7f7/README.md?plain=1#L74" },
-  { what = "limit", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/1a451874be0d5c60368f66a21f266e03cc22b7f7/README.md?plain=1#L97-L98" },
-  { what = "limit", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/1a451874be0d5c60368f66a21f266e03cc22b7f7/README.md?plain=1#L321-L323" },
+  { what = "orders", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/22b11ea4cb38df184fceb374ee510eb18da0d208/docs/decision-signals.md?plain=1#L7" },
+  { what = "orders", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/22b11ea4cb38df184fceb374ee510eb18da0d208/docs/full-guide.md?plain=1#L444" },
+  { what = "license", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/22b11ea4cb38df184fceb374ee510eb18da0d208/LICENSE#L1-L3" },
+  { what = "data", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/22b11ea4cb38df184fceb374ee510eb18da0d208/README.md?plain=1#L74" },
+  { what = "limit", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/22b11ea4cb38df184fceb374ee510eb18da0d208/README.md?plain=1#L97" },
+  { what = "limit", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/22b11ea4cb38df184fceb374ee510eb18da0d208/README.md?plain=1#L104" },
+  { what = "limit", url = "https://github.com/ZhuLinsen/daily_stock_analysis/blob/22b11ea4cb38df184fceb374ee510eb18da0d208/README.md?plain=1#L320-L322" },
 ]
 
 [[project]]
@@ -740,21 +742,21 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "3.7k"
 stars_asof = "2026-11-10"
-last_commit = "2026-12-04"
-last_sha = "2e3fff62a865cf3610f1aa045a4b4f13bdcf3c33"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "405c5a88d3f5d6a9efc4858510fb8faf5f3a86bb"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
-summary = "A set of Claude Skills (75 skill folders at the checked commit) with Python helper scripts and YAML workflow manifests for individual investors: market breadth and regime checks, stock and dividend screeners, position sizing, a pre-trade discipline gate, a local trade journal, post-mortems and backtest review. Skills install into Claude's web app as packages or into Claude Code as folders."
+summary = "A set of Claude Skills (85 skill folders at the checked commit) with Python helper scripts and YAML workflow manifests for individual investors: market breadth and regime checks, stock and dividend screeners, position sizing, a pre-trade discipline gate, a local trade journal, post-mortems and backtest review. Skills install into Claude's web app as packages or into Claude Code as folders."
 caveat = "Decision support only: the FAQ says it does not place orders, and Alpaca is read for holdings. Many screeners need an FMP key, some a paid FINVIZ Elite subscription, and all need a Claude plan with Skills. The screens encode named discretionary methods (O'Neil, Minervini and others) with no performance record offered."
 sources = [
-  { what = "orders", url = "https://github.com/tradermonty/claude-trading-skills/blob/2e3fff62a865cf3610f1aa045a4b4f13bdcf3c33/docs/en/faq.md?plain=1#L76-L82" },
-  { what = "orders", url = "https://github.com/tradermonty/claude-trading-skills/blob/2e3fff62a865cf3610f1aa045a4b4f13bdcf3c33/README.md?plain=1#L23-L25" },
-  { what = "license", url = "https://github.com/tradermonty/claude-trading-skills/blob/2e3fff62a865cf3610f1aa045a4b4f13bdcf3c33/LICENSE#L1-L3" },
-  { what = "limit", url = "https://github.com/tradermonty/claude-trading-skills/blob/2e3fff62a865cf3610f1aa045a4b4f13bdcf3c33/README.md?plain=1#L85-L88" },
-  { what = "limit", url = "https://github.com/tradermonty/claude-trading-skills/blob/2e3fff62a865cf3610f1aa045a4b4f13bdcf3c33/README.md?plain=1#L11-L13" },
-  { what = "runtime", url = "https://github.com/tradermonty/claude-trading-skills/blob/2e3fff62a865cf3610f1aa045a4b4f13bdcf3c33/README.md?plain=1#L120-L128" },
+  { what = "orders", url = "https://github.com/tradermonty/claude-trading-skills/blob/405c5a88d3f5d6a9efc4858510fb8faf5f3a86bb/docs/en/faq.md?plain=1#L76-L82" },
+  { what = "orders", url = "https://github.com/tradermonty/claude-trading-skills/blob/405c5a88d3f5d6a9efc4858510fb8faf5f3a86bb/README.md?plain=1#L28-L30" },
+  { what = "license", url = "https://github.com/tradermonty/claude-trading-skills/blob/405c5a88d3f5d6a9efc4858510fb8faf5f3a86bb/LICENSE#L1-L3" },
+  { what = "limit", url = "https://github.com/tradermonty/claude-trading-skills/blob/405c5a88d3f5d6a9efc4858510fb8faf5f3a86bb/README.md?plain=1#L90-L93" },
+  { what = "limit", url = "https://github.com/tradermonty/claude-trading-skills/blob/405c5a88d3f5d6a9efc4858510fb8faf5f3a86bb/README.md?plain=1#L16-L18" },
+  { what = "runtime", url = "https://github.com/tradermonty/claude-trading-skills/blob/405c5a88d3f5d6a9efc4858510fb8faf5f3a86bb/README.md?plain=1#L125-L136" },
 ]
 
 [[project]]
@@ -766,26 +768,27 @@ layer = "application"
 category = "app-funds"
 also = ["execution", "harness"]
 orders = "live"
-license = "Apache-2.0 + source-available clients"
-license_status = "mixed"
+license = "Apache-2.0"
+license_status = "open"
 license_file = "LICENSE"
 stars = "13.7k"
 stars_asof = "2026-11-10"
-last_commit = "2026-12-04"
-last_sha = "08da2f48bcc63e82d22f8a1c95fee007ef9318e4"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
-summary = "Self-hosted Python backend (Flask API, workers, PostgreSQL, Kafka) for AI market research, strategy backtests, paper trading and live execution on crypto exchanges, IBKR and Alpaca, with an agent gateway and an MCP server."
-caveat = "Can send real orders. Agent tokens are paper-only by default and live agent trading needs a token flag plus two server switches; the web and mobile clients are separate source-available repositories pulled as prebuilt images, not Apache-2.0."
+summary = "Self-hosted Python backend (Flask API, workers, PostgreSQL, Kafka) for AI market research, strategy backtests, paper trading and live execution on crypto exchanges and through IBKR, Alpaca, Tiger, Webull and Forthright, with an agent gateway, an MCP server and a CLI."
+caveat = "Can send real orders. Agent tokens are paper-only by default; live agent trading needs a trading-scope token with paper_only=false, and the two server switches that also gate it default to on. The vendor's own preprint audit found 146 of 224 directional reports right (65.18%), below per-market baselines (70.54%)."
 sources = [
-  { what = "orders", url = "https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L124-L127" },
-  { what = "orders", url = "https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/backend_api_python/app/routes/agent_v1/quick_trade.py#L482-L488" },
-  { what = "limit", url = "https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L548-L549" },
-  { what = "limit", url = "https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L595-L600" },
-  { what = "license", url = "https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L805-L817" },
-  { what = "runtime", url = "https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/docker-compose.yml?plain=1#L9-L11" },
+  { what = "orders", url = "https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/README.md?plain=1#L457" },
+  { what = "orders", url = "https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/backend_api_python/app/routes/agent_v1/quick_trade.py#L470-L477" },
+  { what = "limit", url = "https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/README.md?plain=1#L435-L436" },
+  { what = "limit", url = "https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/README.md?plain=1#L497-L502" },
+  { what = "limit", url = "https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/README.md?plain=1#L289-L293" },
+  { what = "license", url = "https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/README.md?plain=1#L743-L748" },
+  { what = "runtime", url = "https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/docker-compose.yml?plain=1#L9-L11" },
 ]
 
 [[project]]
@@ -802,21 +805,21 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "507"
 stars_asof = "2026-11-10"
-last_commit = "2026-11-25"
-last_sha = "ad9eef484761859ed9f54be40dd42c4d3a227b78"
-checked = "2026-12-06"
+last_commit = "2026-12-16"
+last_sha = "7abe885ca150cefc4f863f0d4b2240a5629508e9"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "TypeScript MCP server and CLI from OKX that expose market data, spot, swap, futures, option and event-contract orders, account transfers, earn products and grid/DCA bots to an agent, with skill files for agent frameworks. Runs locally with keys in a local config file."
 caveat = "Write tools place real orders and transfer funds on a live profile with no server-side confirmation step; safety is a --read-only flag, module filtering and a demo profile, which is live unless demo is set. The docs advise against granting withdraw permission."
 sources = [
-  { what = "orders", url = "https://github.com/okx/agent-trade-kit/blob/ad9eef484761859ed9f54be40dd42c4d3a227b78/packages/core/src/tools/spot-trade.ts#L30-L36" },
-  { what = "orders", url = "https://github.com/okx/agent-trade-kit/blob/ad9eef484761859ed9f54be40dd42c4d3a227b78/README.md?plain=1#L99-L101" },
-  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/ad9eef484761859ed9f54be40dd42c4d3a227b78/README.md?plain=1#L85-L89" },
-  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/ad9eef484761859ed9f54be40dd42c4d3a227b78/docs/configuration.md?plain=1#L62" },
-  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/ad9eef484761859ed9f54be40dd42c4d3a227b78/packages/core/src/config.ts#L200-L212" },
-  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/ad9eef484761859ed9f54be40dd42c4d3a227b78/packages/core/src/tools/account.ts#L43-L48" },
+  { what = "orders", url = "https://github.com/okx/agent-trade-kit/blob/7abe885ca150cefc4f863f0d4b2240a5629508e9/packages/core/src/tools/spot-trade.ts#L30-L36" },
+  { what = "orders", url = "https://github.com/okx/agent-trade-kit/blob/7abe885ca150cefc4f863f0d4b2240a5629508e9/README.md?plain=1#L99-L101" },
+  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/7abe885ca150cefc4f863f0d4b2240a5629508e9/README.md?plain=1#L85-L89" },
+  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/7abe885ca150cefc4f863f0d4b2240a5629508e9/docs/configuration.md?plain=1#L62" },
+  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/7abe885ca150cefc4f863f0d4b2240a5629508e9/packages/core/src/config.ts#L200-L212" },
+  { what = "limit", url = "https://github.com/okx/agent-trade-kit/blob/7abe885ca150cefc4f863f0d4b2240a5629508e9/packages/core/src/tools/account.ts#L43-L48" },
 ]
 
 [[project]]
@@ -833,19 +836,19 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "807"
 stars_asof = "2026-11-10"
-last_commit = "2026-10-29"
-last_sha = "671cdd7f1483409f7b45554725f2a07ac5abd33f"
-checked = "2026-11-10"
+last_commit = "2026-12-10"
+last_sha = "981418e32c40f523628d0f359af729194fe936c7"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Rust CLI and MCP server from Kraken for spot crypto, tokenized stocks, forex and futures: market data, orders, funding and earn commands with JSON output, plus local spot and futures paper trading at live prices."
 caveat = "Live CLI orders go out with no confirmation prompt. The MCP server omits trade tools by default and gates dangerous calls behind approval, but on clients without elicitation the model can self-acknowledge, and --allow-dangerous removes the gate, including for withdrawals."
 sources = [
-  { what = "orders", url = "https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L314-L317" },
-  { what = "limit", url = "https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L1037-L1040" },
-  { what = "limit", url = "https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L1073-L1078" },
-  { what = "limit", url = "https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L353-L355" },
+  { what = "orders", url = "https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/README.md?plain=1#L116-L118" },
+  { what = "limit", url = "https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/guides/mcp.md?plain=1#L19-L22" },
+  { what = "limit", url = "https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/guides/mcp.md?plain=1#L61-L66" },
+  { what = "limit", url = "https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/README.md?plain=1#L111-L112" },
 ]
 
 [[project]]
@@ -862,20 +865,20 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "5.3k"
 stars_asof = "2026-11-10"
-last_commit = "2026-12-02"
-last_sha = "c442b0dcff6259fe4db87e0eb658b729de7a3aba"
-checked = "2026-12-06"
+last_commit = "2026-12-06"
+last_sha = "898ccd33fcefedd9df80b4bc111e35a81adc8938"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Python MCP server (13 tools) that gives an assistant quotes and a market snapshot, extended-hours prices, options, smart-money analysis, walk-forward strategy backtests and news sentiment (through Marketaux, free key) for stocks, ETFs, indices, crypto, FX and metals. Since 1.0.0 it no longer uses TradingView: market data comes from Yahoo Finance and CoinGecko, and the screener, scanner, multi-timeframe and futures tools were removed."
 caveat = "Not a TradingView product, and since 1.0.0 (renamed TradingMCP) it no longer touches TradingView at all. Data comes from Yahoo Finance and CoinGecko, which may be delayed, and using them within the source's terms is left to the user. The README promotes the author's paid hosted version ($9/mo Pro, $29.99/mo Pro+) and a sponsor referral link; self-hosting is free. It warns that impersonating copies of the repo install npm malware. Built-in backtest results are unaudited. No order path."
 sources = [
-  { what = "data", url = "https://github.com/atilaahmettaner/tradingmcp/blob/c442b0dcff6259fe4db87e0eb658b729de7a3aba/README.md?plain=1#L43-L44" },
-  { what = "limit", url = "https://github.com/atilaahmettaner/tradingmcp/blob/c442b0dcff6259fe4db87e0eb658b729de7a3aba/README.md?plain=1#L14" },
-  { what = "limit", url = "https://github.com/atilaahmettaner/tradingmcp/blob/c442b0dcff6259fe4db87e0eb658b729de7a3aba/README.md?plain=1#L47" },
-  { what = "license", url = "https://github.com/atilaahmettaner/tradingmcp/blob/c442b0dcff6259fe4db87e0eb658b729de7a3aba/LICENSE#L1-L3" },
-  { what = "runtime", url = "https://github.com/atilaahmettaner/tradingmcp/blob/c442b0dcff6259fe4db87e0eb658b729de7a3aba/pyproject.toml?plain=1#L20-L33" },
+  { what = "data", url = "https://github.com/atilaahmettaner/tradingmcp/blob/898ccd33fcefedd9df80b4bc111e35a81adc8938/README.md?plain=1#L43-L44" },
+  { what = "limit", url = "https://github.com/atilaahmettaner/tradingmcp/blob/898ccd33fcefedd9df80b4bc111e35a81adc8938/README.md?plain=1#L14" },
+  { what = "limit", url = "https://github.com/atilaahmettaner/tradingmcp/blob/898ccd33fcefedd9df80b4bc111e35a81adc8938/README.md?plain=1#L47" },
+  { what = "license", url = "https://github.com/atilaahmettaner/tradingmcp/blob/898ccd33fcefedd9df80b4bc111e35a81adc8938/LICENSE#L1-L3" },
+  { what = "runtime", url = "https://github.com/atilaahmettaner/tradingmcp/blob/898ccd33fcefedd9df80b4bc111e35a81adc8938/pyproject.toml?plain=1#L20-L33" },
 ]
 
 [[project]]
@@ -924,21 +927,21 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "45"
 stars_asof = "2026-11-22"
-last_commit = "2026-11-23"
-last_sha = "a8388ef6c950f2cb12f6622c463e757a9098ec6a"
-checked = "2026-12-06"
+last_commit = "2026-12-08"
+last_sha = "e62d9c9167d852d8d9e5e303c2c20a51f52ac4a1"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "TypeScript MCP server published by Bybit (npm bybit-official-trading-server) that exposes the V5 REST and WebSocket API as about 400 tools: market data without a key, and with a key orders, positions, account settings, asset conversion, loans, earn products and copy trading."
 caveat = "Mainnet is the default (BYBIT_TESTNET is false unless set) and tools marked high-risk, including order creation, refuse to run unless the MCP client supports form elicitation for a user approval; there is no server-side read-only switch, so scope comes from the API key's permissions. Some 400 tool schemas is a large surface to load into one agent."
 sources = [
-  { what = "orders", url = "https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/tools/trade/createOrder.ts#L46-L51" },
-  { what = "orders", url = "https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/README.md?plain=1#L358" },
-  { what = "limit", url = "https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/README.md?plain=1#L158" },
-  { what = "limit", url = "https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/src/utils/approval.ts#L35-L39" },
-  { what = "limit", url = "https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/README.md?plain=1#L532-L533" },
-  { what = "license", url = "https://github.com/bybit-exchange/trading-mcp/blob/a8388ef6c950f2cb12f6622c463e757a9098ec6a/LICENSE#L1-L3" },
+  { what = "orders", url = "https://github.com/bybit-exchange/trading-mcp/blob/e62d9c9167d852d8d9e5e303c2c20a51f52ac4a1/src/tools/trade/createOrder.ts#L46-L51" },
+  { what = "orders", url = "https://github.com/bybit-exchange/trading-mcp/blob/e62d9c9167d852d8d9e5e303c2c20a51f52ac4a1/README.md?plain=1#L360" },
+  { what = "limit", url = "https://github.com/bybit-exchange/trading-mcp/blob/e62d9c9167d852d8d9e5e303c2c20a51f52ac4a1/README.md?plain=1#L160" },
+  { what = "limit", url = "https://github.com/bybit-exchange/trading-mcp/blob/e62d9c9167d852d8d9e5e303c2c20a51f52ac4a1/src/utils/approval.ts#L35-L39" },
+  { what = "limit", url = "https://github.com/bybit-exchange/trading-mcp/blob/e62d9c9167d852d8d9e5e303c2c20a51f52ac4a1/README.md?plain=1#L534-L535" },
+  { what = "license", url = "https://github.com/bybit-exchange/trading-mcp/blob/e62d9c9167d852d8d9e5e303c2c20a51f52ac4a1/LICENSE#L1-L3" },
 ]
 
 [[project]]
@@ -955,21 +958,21 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "16"
 stars_asof = "2026-11-22"
-last_commit = "2026-12-05"
-last_sha = "e2a432bbc73b900365274e7e9a87beb43eece76d"
-checked = "2026-12-06"
+last_commit = "2026-12-15"
+last_sha = "04c9cbea7426096c0e013e4718f4ed25bd4d59b7"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Rust MCP server from the Longbridge brokerage with 203 tools for US and Hong Kong markets: quotes, options, fundamentals, screeners and calendars, plus account, order submission, mutual-fund orders, DCA plans and grid trading. Stateless: each request forwards the caller's OAuth bearer token to the Longbridge SDK; it can be self-hosted or used through the hosted endpoint."
 caveat = "Order tools reach a real brokerage account. Order, fund, grid and DCA writes are dry runs unless confirmed: clients on MCP protocol 2026-07-28 or newer with form elicitation get a confirmation form the user answers directly; other clients must quote back a confirmation code from the preview, derived from the order and valid 10 to 20 minutes (not single use), which relies on the agent showing that preview to the user; paper trading is opt-in through a header or LONGBRIDGE_PAPERTRADING. The README badge says MIT while the root LICENSE file is Apache-2.0."
 sources = [
-  { what = "orders", url = "https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/README.md?plain=1#L140" },
-  { what = "orders", url = "https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/src/tools/mod.rs#L3701-L3728" },
-  { what = "limit", url = "https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/src/tools/trade.rs#L175-L181" },
-  { what = "limit", url = "https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/README.md?plain=1#L248" },
-  { what = "license", url = "https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/LICENSE#L1-L3" },
-  { what = "license", url = "https://github.com/longbridge/longbridge-mcp/blob/e2a432bbc73b900365274e7e9a87beb43eece76d/README.md?plain=1#L13" },
+  { what = "orders", url = "https://github.com/longbridge/longbridge-mcp/blob/04c9cbea7426096c0e013e4718f4ed25bd4d59b7/README.md?plain=1#L201" },
+  { what = "orders", url = "https://github.com/longbridge/longbridge-mcp/blob/04c9cbea7426096c0e013e4718f4ed25bd4d59b7/src/tools/mod.rs#L4049-L4076" },
+  { what = "limit", url = "https://github.com/longbridge/longbridge-mcp/blob/04c9cbea7426096c0e013e4718f4ed25bd4d59b7/src/tools/trade.rs#L313-L319" },
+  { what = "limit", url = "https://github.com/longbridge/longbridge-mcp/blob/04c9cbea7426096c0e013e4718f4ed25bd4d59b7/README.md?plain=1#L309" },
+  { what = "license", url = "https://github.com/longbridge/longbridge-mcp/blob/04c9cbea7426096c0e013e4718f4ed25bd4d59b7/LICENSE#L1-L3" },
+  { what = "license", url = "https://github.com/longbridge/longbridge-mcp/blob/04c9cbea7426096c0e013e4718f4ed25bd4d59b7/README.md?plain=1#L13" },
 ]
 
 [[project]]
@@ -1531,32 +1534,6 @@ summary = "Reinforcement-learning agent that builds sets of formulaic alpha fact
 caveat = "Reinforcement learning at its core, with an LLM module added later. No LICENSE file in the repository."
 
 [[project]]
-id = "kalshi-ai-trading-bot"
-name = "Kalshi AI Trading Bot"
-repo = "ryanfrigo/kalshi-ai-trading-bot"
-kind = "framework"
-layer = "application"
-category = "app-prediction"
-also = ["harness"]
-orders = "live"
-license = "MIT"
-license_status = "open"
-license_file = "LICENSE"
-stars = "624"
-stars_asof = "2026-10-21"
-last_commit = "2026-11-08"
-last_sha = "5d7b70addcc61a1cc1f64f1025f3386888a210b7"
-checked = "2026-11-10"
-evidence = "L4"
-repro = "unverified"
-read = "readme"
-summary = "Kalshi toolkit built around an edge audit: it reconciles a decision journal with settlements and reports Brier score, log-loss and edge versus the book, and refuses a verdict below 10 forward-settled trades. Ships an MCP server and agent tools."
-caveat = "Its own published forward verdict (2026-10-02, 55 trades) is 'no measured edge'. The live account is also traded by hand, so account-level figures blend both."
-sources = [
-  { what = "orders", url = "https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/5d7b70addcc61a1cc1f64f1025f3386888a210b7/README.md?plain=1#L212-L215" },
-]
-
-[[project]]
 id = "fintool"
 name = "fintool"
 repo = "second-state/fintool"
@@ -1621,16 +1598,19 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "488"
 stars_asof = "2026-10-21"
-last_commit = "2026-11-24"
-last_sha = "8b2aa9901eeeb2ef5e4f349fbbe5e39b3e43eecb"
-checked = "2026-12-06"
+last_commit = "2026-12-07"
+last_sha = "aab8fd71bed86418ed446c4b40e2b390ecd91382"
+checked = "2026-12-17"
 evidence = "L0"
 repro = "unverified"
 read = "readme"
 summary = "Prediction-market agent toolkit for Kalshi and Polymarket: 13 MCP tools, six reusable agent skills, cross-contract relationship checks that net out fees, a local paper ledger and a Python engine for paper and live execution."
-caveat = "The README now clones the longer name oracle3-prediction-market-agent; the short name the lists link still resolves."
+caveat = "Its forward test scores 15,234 contracts resolved after the model freeze: the served model's Brier score is 5.8% below the market price's, with the gain in wide-spread or stale quotes; on Kalshi contracts with spreads of 5 cents or less it does not beat the price. That is a calibration test, not a trading record. The README now clones the longer name oracle3-prediction-market-agent; the short name the lists link still resolves."
 sources = [
-  { what = "orders", url = "https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/8b2aa9901eeeb2ef5e4f349fbbe5e39b3e43eecb/README.md?plain=1#L24-L27" },
+  { what = "orders", url = "https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/aab8fd71bed86418ed446c4b40e2b390ecd91382/README.md?plain=1#L24-L27" },
+  { what = "limit", url = "https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/aab8fd71bed86418ed446c4b40e2b390ecd91382/evidence/ml_calibration/forward/REPORT.md?plain=1#L7" },
+  { what = "limit", url = "https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/aab8fd71bed86418ed446c4b40e2b390ecd91382/evidence/ml_calibration/forward/REPORT.md?plain=1#L20-L36" },
+  { what = "limit", url = "https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/aab8fd71bed86418ed446c4b40e2b390ecd91382/evidence/ml_calibration/forward/REPORT.md?plain=1#L56-L58" },
 ]
 
 [[project]]
@@ -1698,9 +1678,9 @@ general = true
 license = "MIT"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-11-24"
-last_sha = "8d9ecc1f5521fe7d223cde782aaa4005695e2671"
-checked = "2026-12-06"
+last_commit = "2026-12-11"
+last_sha = "3bf3f00078d32d023b3ee150906e7cd006312e8a"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -1719,9 +1699,9 @@ general = true
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-04"
-last_sha = "0c4f3daa5c86a0ebb2b15ba16e69694c021ce61c"
-checked = "2026-12-06"
+last_commit = "2026-12-16"
+last_sha = "f0a9f7d2a4d5f59d7b03d0571075e4d8eaf20fec"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -1740,9 +1720,9 @@ general = true
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-05"
-last_sha = "15c105aab3c098f42f210e4c6cd4eedcd4a88c8d"
-checked = "2026-12-06"
+last_commit = "2026-12-15"
+last_sha = "a127766501e450eafaccfffdd8561ba577428d0c"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -1761,9 +1741,9 @@ general = true
 license = "MIT"
 license_status = "open"
 license_file = "LICENSE.txt"
-last_commit = "2026-12-05"
-last_sha = "80afecc4c0938e52411630d2a39de7552960ab5f"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "e48026352e03f0d17c6631d5ea94a61fdd97d33b"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -1804,23 +1784,23 @@ orders = "live"
 license = "MIT"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-10-23"
-last_sha = "8508d3901baca04b5c88f81a664a66135cabdf01"
-checked = "2026-12-09"
+last_commit = "2026-12-12"
+last_sha = "beb4f6b4ea3e843e83b3016a702d629251dc2dd9"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
 summary = "Scheduled multi-agent LLM system for US equities: technical, macro, news and filing agents feed a portfolio manager whose targets a deterministic constructor turns into orders, with ATR-based stops, risk/reward-weighted sizing, an automatic 15% trim at a 30% gain, trailing stops and a 3% daily-loss circuit breaker. Hard risk rules and an LLM risk manager check every buy before it reaches Alpaca."
 caveat = "Runs on a 30-minute timer through each US trading day against Alpaca, paper by default; one config flag sends real orders. Needs Alpaca, FRED and LLM keys. The repo has no backtest code (the paper's 2015–2026 backtest is not in it): prompt changes are judged by replaying stored decisions, and a note in its own config records NAV +5.4% against SPY +15.0% from April 8 to September 21."
 sources = [
-  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11" },
-  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/pipeline.py#L357-L361" },
-  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/execution/broker.py#L1214" },
-  { what = "notes", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/pipeline.py#L2582-L2585" },
-  { what = "notes", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/README.md?plain=1#L136-L144" },
-  { what = "keys", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/README.md?plain=1#L174-L178" },
-  { what = "limit", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/scripts/replay_decision.py#L4-L8" },
-  { what = "limit", url = "https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L75-L76" },
+  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/config/settings.yaml#L9-L11" },
+  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/src/pipeline.py#L370-L374" },
+  { what = "orders", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/src/execution/broker.py#L1438" },
+  { what = "notes", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/src/pipeline.py#L3063-L3066" },
+  { what = "notes", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/README.md?plain=1#L136-L144" },
+  { what = "keys", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/README.md?plain=1#L174-L178" },
+  { what = "limit", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/scripts/replay_decision.py#L4-L8" },
+  { what = "limit", url = "https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/config/settings.yaml#L81-L82" },
 ]
 
 [[project]]
@@ -1969,9 +1949,9 @@ general = true
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-04"
-last_sha = "88861296dea0a2271f063ccf2fb219b94c2fe284"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "c5bc26ef05a46cb38a7e972074756266c8d5f381"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -2011,9 +1991,9 @@ general = true
 license = "MIT"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-06"
-last_sha = "0cee95fcf33fa33e59f953e04e23d61ae31ce455"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "cce88ce417d2870218a2fa54c550b172964af897"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -2103,9 +2083,9 @@ license_status = "open"
 license_file = "LICENSE.txt"
 stars = "2.8k"
 stars_asof = "2026-10-26"
-last_commit = "2026-12-02"
-last_sha = "257213538fa3200b739a8fdc9a3e3c00f9d753dd"
-checked = "2026-12-06"
+last_commit = "2026-12-17"
+last_sha = "ed06deb98588aaa418d5ce8d5ce6aff87901dd0e"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -2126,9 +2106,9 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "23.1k"
 stars_asof = "2026-10-26"
-last_commit = "2026-12-04"
-last_sha = "0aa4d480560b67493da1af3ef40055c1d0590beb"
-checked = "2026-12-06"
+last_commit = "2026-12-16"
+last_sha = "46b622e3301f5a441aa5fd9677ec1deba1ab7c3b"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
@@ -2202,16 +2182,16 @@ license_status = "open"
 license_file = "LICENSE.md"
 stars = "1.3k"
 stars_asof = "2026-10-26"
-last_commit = "2026-11-25"
-last_sha = "7fdeb737b1c584db84fe368005b7f6630d114e3c"
-checked = "2026-12-06"
+last_commit = "2026-12-07"
+last_sha = "0d52c8da0e55102e6159892a92876d36ba61d76d"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Coinbase Developer Platform toolkit (TypeScript and Python), framework- and wallet-agnostic, that gives an AI agent a crypto wallet and onchain actions: transfers, swaps and payments."
 caveat = "Its README warns that AgentKit does not gate transfers behind human approval, cap spending or allowlist destinations, so a prompt injection against a funded wallet can move funds; add the guardrail middleware it points to. Needs CDP and LLM API keys."
 sources = [
-  { what = "orders", url = "https://github.com/coinbase/agentkit/blob/7fdeb737b1c584db84fe368005b7f6630d114e3c/README.md?plain=1#L200-L204" },
+  { what = "orders", url = "https://github.com/coinbase/agentkit/blob/0d52c8da0e55102e6159892a92876d36ba61d76d/README.md?plain=1#L200-L204" },
 ]
 
 [[project]]
@@ -2227,16 +2207,16 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "34"
 stars_asof = "2026-10-26"
-last_commit = "2026-11-11"
-last_sha = "140dcb046127c45faa4f250ce8a049aa11d7248a"
-checked = "2026-12-06"
+last_commit = "2026-12-08"
+last_sha = "ef37a15051c2e4e358db0a06ce441c994205fc93"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "tastytrade's official self-hosted MCP server (Node, TypeScript) with quotes, option chains, balances, positions, transactions, watchlists and order entry; a read-only mode blocks the write tools, and the environment is stated in every order result."
 caveat = "Points at production by default, so orders move real money; set the sandbox environment (no market data there) or read-only mode first. Clone-and-build install with OAuth setup."
 sources = [
-  { what = "orders", url = "https://github.com/tastytrade/tastytrade-mcp/blob/140dcb046127c45faa4f250ce8a049aa11d7248a/README.md?plain=1#L10-L19" },
+  { what = "orders", url = "https://github.com/tastytrade/tastytrade-mcp/blob/ef37a15051c2e4e358db0a06ce441c994205fc93/README.md?plain=1#L10-L19" },
 ]
 
 [[project]]
@@ -2469,20 +2449,20 @@ orders = "live"
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-07"
-last_sha = "0c44b3bde05932f842783390f1aeea57a1f03cf8"
-checked = "2026-12-08"
+last_commit = "2026-12-17"
+last_sha = "98989dda2c22b477d99bf51f4a5a651ecba38dba"
+checked = "2026-12-17"
 evidence = "L1"
 repro = "unverified"
 read = "readme"
 summary = "Self-hostable agent workspace that researches markets, writes reports and trades the user's own brokerage account through one governed order path (live orders on Robinhood, Interactive Brokers and moomoo; Webull and staged IBKR orders are confirmed in the broker's app): per-connection capability groups, per-order approval, single-use execution tokens and an order ledger reconciled against the broker."
 caveat = "Places live orders within the permissions the user sets; live and staged orders wait for approval by default, but that is a switch. The same team sells a hosted beta with paid plans."
 sources = [
-  { what = "orders", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L7-L10" },
-  { what = "orders", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L149-L160" },
-  { what = "limit", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L391-L395" },
-  { what = "limit", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/README.md?plain=1#L175" },
-  { what = "license", url = "https://github.com/ginlix-ai/langalpha/blob/0c44b3bde05932f842783390f1aeea57a1f03cf8/LICENSE#L1-L2" },
+  { what = "orders", url = "https://github.com/ginlix-ai/langalpha/blob/98989dda2c22b477d99bf51f4a5a651ecba38dba/README.md?plain=1#L7-L10" },
+  { what = "orders", url = "https://github.com/ginlix-ai/langalpha/blob/98989dda2c22b477d99bf51f4a5a651ecba38dba/README.md?plain=1#L149-L160" },
+  { what = "limit", url = "https://github.com/ginlix-ai/langalpha/blob/98989dda2c22b477d99bf51f4a5a651ecba38dba/README.md?plain=1#L425-L429" },
+  { what = "limit", url = "https://github.com/ginlix-ai/langalpha/blob/98989dda2c22b477d99bf51f4a5a651ecba38dba/README.md?plain=1#L175" },
+  { what = "license", url = "https://github.com/ginlix-ai/langalpha/blob/98989dda2c22b477d99bf51f4a5a651ecba38dba/LICENSE#L1-L2" },
 ]
 
 
@@ -2497,19 +2477,19 @@ orders = "none"
 license = "MIT"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-11-06"
-last_sha = "3c97ada5dc53a935a30f01f01a554d9f378049dd"
-checked = "2026-12-08"
+last_commit = "2026-12-11"
+last_sha = "cc841ab072f5f5e4b225b6dced3a32c31c1ea166"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "unverified"
 read = "readme"
 summary = "Local stock-analysis MCP server on Yahoo Finance data: quotes, history, fundamentals, technical indicators, stock screens, a local portfolio and trade journal, with optional backtesting and cited web research."
 caveat = "Data comes from Yahoo Finance through yfinance and can be delayed, incomplete or wrong; core tools need no API key, the optional research tools need a model key and a search backend. No order path: portfolio and journal entries are local records."
 sources = [
-  { what = "orders", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/README.md?plain=1#L20-L21" },
-  { what = "orders", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/README.md?plain=1#L143-L145" },
-  { what = "data", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/README.md?plain=1#L10-L11" },
-  { what = "license", url = "https://github.com/wshobson/maverick-mcp/blob/3c97ada5dc53a935a30f01f01a554d9f378049dd/LICENSE#L1-L3" },
+  { what = "orders", url = "https://github.com/wshobson/maverick-mcp/blob/cc841ab072f5f5e4b225b6dced3a32c31c1ea166/README.md?plain=1#L20-L21" },
+  { what = "orders", url = "https://github.com/wshobson/maverick-mcp/blob/cc841ab072f5f5e4b225b6dced3a32c31c1ea166/README.md?plain=1#L143-L145" },
+  { what = "data", url = "https://github.com/wshobson/maverick-mcp/blob/cc841ab072f5f5e4b225b6dced3a32c31c1ea166/README.md?plain=1#L10-L11" },
+  { what = "license", url = "https://github.com/wshobson/maverick-mcp/blob/cc841ab072f5f5e4b225b6dced3a32c31c1ea166/LICENSE#L1-L3" },
 ]
 
 
@@ -2609,20 +2589,20 @@ orders = "none"
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-07"
-last_sha = "8a4f701f4caddcbbbe909f2206287a915cef64c6"
-checked = "2026-12-09"
+last_commit = "2026-12-13"
+last_sha = "8b729f5ad59ab4dbc98564915415b6879c3e7849"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "CoinGecko's official MCP server (packages/mcp-server in its TypeScript SDK repository, generated with Stainless): crypto prices, market data, OHLC history, categories and on-chain DEX data through two tools, a documentation search and a code tool in which the agent writes TypeScript against the SDK."
 caveat = "Needs a CoinGecko key; the client defaults to the Pro API, so a free Demo key also needs COINGECKO_ENVIRONMENT set to demo. The code tool runs agent-written code in a local Deno subprocess, so Deno must be installed. Current data, no point-in-time guarantee checked."
 sources = [
-  { what = "keys", url = "https://github.com/coingecko/coingecko-typescript/blob/8a4f701f4caddcbbbe909f2206287a915cef64c6/packages/mcp-server/README.md?plain=1#L11-L15" },
-  { what = "limit", url = "https://github.com/coingecko/coingecko-typescript/blob/8a4f701f4caddcbbbe909f2206287a915cef64c6/src/client.ts#L93-L96" },
-  { what = "limit", url = "https://github.com/coingecko/coingecko-typescript/blob/8a4f701f4caddcbbbe909f2206287a915cef64c6/src/client.ts#L241" },
-  { what = "interface", url = "https://github.com/coingecko/coingecko-typescript/blob/8a4f701f4caddcbbbe909f2206287a915cef64c6/packages/mcp-server/README.md?plain=1#L64-L88" },
-  { what = "license", url = "https://github.com/coingecko/coingecko-typescript/blob/8a4f701f4caddcbbbe909f2206287a915cef64c6/LICENSE#L1-L3" },
+  { what = "keys", url = "https://github.com/coingecko/coingecko-typescript/blob/8b729f5ad59ab4dbc98564915415b6879c3e7849/packages/mcp-server/README.md?plain=1#L11-L15" },
+  { what = "limit", url = "https://github.com/coingecko/coingecko-typescript/blob/8b729f5ad59ab4dbc98564915415b6879c3e7849/src/client.ts#L93-L96" },
+  { what = "limit", url = "https://github.com/coingecko/coingecko-typescript/blob/8b729f5ad59ab4dbc98564915415b6879c3e7849/src/client.ts#L241" },
+  { what = "interface", url = "https://github.com/coingecko/coingecko-typescript/blob/8b729f5ad59ab4dbc98564915415b6879c3e7849/packages/mcp-server/README.md?plain=1#L64-L88" },
+  { what = "license", url = "https://github.com/coingecko/coingecko-typescript/blob/8b729f5ad59ab4dbc98564915415b6879c3e7849/LICENSE#L1-L3" },
 ]
 
 [[project]]
@@ -2663,20 +2643,20 @@ orders = "none"
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-07"
-last_sha = "5342a9ccb6dac76f0138da31ebd18f295fe6051e"
-checked = "2026-12-09"
+last_commit = "2026-12-15"
+last_sha = "f46f5255454735560b277c0e627dd4483bbb24c2"
+checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Community TypeScript MCP server for the Financial Modeling Prep API: 267 tools in 24 toolsets, including SEC filings, insider trades, Senate and House trading disclosures, 13F holdings, statements, quotes, calendars and news, loadable all at once or on demand."
 caveat = "Needs an FMP key. FMP's pricing page (read 2026-12-09) says its free Basic plan is end of day only, 250 calls a day, with no real-time data and only the latest 25 Senate and House disclosures; full Senate and House trade data needs a paid plan. The README's fastest path is a hosted instance on Railway that you hand your FMP key to in the session URL. Requires Node.js 25.3+. Not an FMP product."
 sources = [
-  { what = "data", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/5342a9ccb6dac76f0138da31ebd18f295fe6051e/docs/API_REFERENCE.md?plain=1#L10-L25" },
-  { what = "limit", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/5342a9ccb6dac76f0138da31ebd18f295fe6051e/README.md?plain=1#L21-L29" },
-  { what = "keys", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/5342a9ccb6dac76f0138da31ebd18f295fe6051e/docs/USAGE.md?plain=1#L76-L79" },
-  { what = "runtime", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/5342a9ccb6dac76f0138da31ebd18f295fe6051e/README.md?plain=1#L58" },
-  { what = "license", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/5342a9ccb6dac76f0138da31ebd18f295fe6051e/LICENSE#L1-L3" },
+  { what = "data", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/f46f5255454735560b277c0e627dd4483bbb24c2/docs/API_REFERENCE.md?plain=1#L10-L25" },
+  { what = "limit", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/f46f5255454735560b277c0e627dd4483bbb24c2/README.md?plain=1#L23-L31" },
+  { what = "keys", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/f46f5255454735560b277c0e627dd4483bbb24c2/docs/USAGE.md?plain=1#L76-L79" },
+  { what = "runtime", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/f46f5255454735560b277c0e627dd4483bbb24c2/README.md?plain=1#L60" },
+  { what = "license", url = "https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server/blob/f46f5255454735560b277c0e627dd4483bbb24c2/LICENSE#L1-L3" },
 ]
 
 [[project]]
@@ -2706,4 +2686,583 @@ sources = [
   { what = "install", url = "https://github.com/NimbleMarkets/dbn-go/blob/c13c45e2c46ed1576079fd78f0662495aa227cfe/cmd/README.md?plain=1#L27-L37" },
   { what = "limit", url = "https://github.com/NimbleMarkets/dbn-go/blob/c13c45e2c46ed1576079fd78f0662495aa227cfe/README.md?plain=1#L23" },
   { what = "license", url = "https://github.com/NimbleMarkets/dbn-go/blob/c13c45e2c46ed1576079fd78f0662495aa227cfe/LICENSE.txt#L1-L3" },
+]
+
+[[project]]
+id = "webull-openapi-mcp"
+name = "Webull OpenAPI MCP Server"
+repo = "webull-inc/webull-openapi-mcp"
+kind = "execution"
+layer = "execution"
+category = "exec-brokers"
+also = ["data"]
+orders = "live"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-14"
+last_sha = "c6bfc6040aef1f68b36168093cfb6889fd21eec4"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Webull's local Python MCP server for its OpenAPI: market data, account and position reads, and stock, option, futures, crypto and event-contract orders with preview tools, across ten regions. Runs with the user's own app key and secret."
+caveat = "Connects to the UAT sandbox unless WEBULL_ENVIRONMENT is set to prod, where orders are real. The per-order notional cap applies only when a limit price is given; market and amount-based orders are bounded by the quantity limit alone."
+sources = [
+  { what = "orders", url = "https://github.com/webull-inc/webull-openapi-mcp/blob/c6bfc6040aef1f68b36168093cfb6889fd21eec4/webull_openapi_mcp/tools/trading/stock_order.py#L600" },
+  { what = "orders", url = "https://github.com/webull-inc/webull-openapi-mcp/blob/c6bfc6040aef1f68b36168093cfb6889fd21eec4/README.md?plain=1#L285-L294" },
+  { what = "limit", url = "https://github.com/webull-inc/webull-openapi-mcp/blob/c6bfc6040aef1f68b36168093cfb6889fd21eec4/webull_openapi_mcp/config.py#L109" },
+  { what = "limit", url = "https://github.com/webull-inc/webull-openapi-mcp/blob/c6bfc6040aef1f68b36168093cfb6889fd21eec4/webull_openapi_mcp/guards.py#L252-L254" },
+  { what = "limit", url = "https://github.com/webull-inc/webull-openapi-mcp/blob/c6bfc6040aef1f68b36168093cfb6889fd21eec4/webull_openapi_mcp/guards.py#L408-L418" },
+]
+
+[[project]]
+id = "alpaca-cli"
+name = "Alpaca CLI"
+repo = "alpacahq/cli"
+kind = "execution"
+layer = "execution"
+category = "exec-brokers"
+also = ["data"]
+orders = "live"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-03"
+last_sha = "72ba33c33a83f2b45594f446f0783cb9d1cf10b6"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Alpaca's Go command-line client for its Trading API, built for agents and scripts: stock and crypto orders, positions, market data and account commands with a --dry-run preview. Paper trading is the default."
+caveat = "An alpha preview whose commands and output may change between releases. Every command runs at once with no confirmation prompt, including close-all and cancel-all; ALPACA_LIVE_TRADE=true or a live profile routes to the real account. Unlike the listed Alpaca MCP Server, it is a shell CLI, not an MCP server."
+sources = [
+  { what = "orders", url = "https://github.com/alpacahq/cli/blob/72ba33c33a83f2b45594f446f0783cb9d1cf10b6/README.md?plain=1#L13-L21" },
+  { what = "orders", url = "https://github.com/alpacahq/cli/blob/72ba33c33a83f2b45594f446f0783cb9d1cf10b6/internal/config/config.go#L131-L140" },
+  { what = "limit", url = "https://github.com/alpacahq/cli/blob/72ba33c33a83f2b45594f446f0783cb9d1cf10b6/README.md?plain=1#L8-L9" },
+]
+
+[[project]]
+id = "public-mcp-server"
+name = "Public.com MCP Server"
+repo = "PublicDotCom/publicdotcom-mcp-server"
+kind = "execution"
+layer = "execution"
+category = "exec-brokers"
+also = ["data"]
+orders = "live"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-11-17"
+last_sha = "9bfb128d32d7373bcc0442f1b58c7c4f92da3d8c"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Public.com's self-hosted Python MCP server for its brokerage API: accounts, portfolio, quotes and history, and stock, option, multi-leg and crypto orders. The server enforces operator limits, preflights each order and asks the user to confirm through MCP elicitation."
+caveat = "Trades the real account; the README describes no paper or sandbox mode. Setting PUBLIC_COM_ORDER_CONFIRMATION=off removes the confirmation step; PUBLIC_COM_READ_ONLY=true removes all order tools. This is the code you run yourself; Public's hosted MCP service is a separate entry."
+sources = [
+  { what = "orders", url = "https://github.com/PublicDotCom/publicdotcom-mcp-server/blob/9bfb128d32d7373bcc0442f1b58c7c4f92da3d8c/src/publicdotcom_mcp_server/server.py#L2949" },
+  { what = "limit", url = "https://github.com/PublicDotCom/publicdotcom-mcp-server/blob/9bfb128d32d7373bcc0442f1b58c7c4f92da3d8c/README.md?plain=1#L71-L86" },
+]
+
+[[project]]
+id = "polymarket-cli"
+name = "Polymarket CLI"
+repo = "Polymarket/polymarket-cli"
+kind = "execution"
+layer = "execution"
+category = "exec-brokers"
+also = ["data"]
+orders = "live"
+license = "MIT"
+license_status = "declared"
+license_file = ""
+last_commit = "2026-05-26"
+last_sha = "9b18b5faf5493b945c48ca22efaf9645f0c69ab8"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Polymarket's Rust CLI: browse markets and order books, place and cancel CLOB orders, manage positions and call on-chain contracts, with JSON output for scripts and agents. Browsing needs no wallet."
+caveat = "The README calls it early, experimental software and advises against large amounts; no commits since 2026-05-26. Orders are signed with a wallet private key that can be stored in plain text in a local config file, and Polymarket has no paper account. MIT is declared in Cargo.toml and the README; there is no LICENSE file."
+sources = [
+  { what = "orders", url = "https://github.com/Polymarket/polymarket-cli/blob/9b18b5faf5493b945c48ca22efaf9645f0c69ab8/src/commands/clob.rs#L689" },
+  { what = "limit", url = "https://github.com/Polymarket/polymarket-cli/blob/9b18b5faf5493b945c48ca22efaf9645f0c69ab8/README.md?plain=1#L5" },
+  { what = "keys", url = "https://github.com/Polymarket/polymarket-cli/blob/9b18b5faf5493b945c48ca22efaf9645f0c69ab8/README.md?plain=1#L58-L83" },
+  { what = "license", url = "https://github.com/Polymarket/polymarket-cli/blob/9b18b5faf5493b945c48ca22efaf9645f0c69ab8/Cargo.toml#L7" },
+  { what = "license", url = "https://github.com/Polymarket/polymarket-cli/blob/9b18b5faf5493b945c48ca22efaf9645f0c69ab8/README.md?plain=1#L491-L493" },
+]
+
+[[project]]
+id = "binance-skills-hub"
+name = "Binance Skills Hub"
+repo = "binance/binance-skills-hub"
+kind = "execution"
+layer = "execution"
+category = "exec-brokers"
+also = ["data"]
+orders = "live"
+license = "MIT (4 of 21 skills)"
+license_status = "declared"
+license_file = ""
+last_commit = "2026-12-04"
+last_sha = "3e13cce63e11233006ebc6f2bbaa3a24fb5a62e3"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Binance's collection of 21 agent skills (SKILL.md files plus 25 scripts): spot, USD-M futures and convert through binance-cli, Binance Web3 wallet, token, signal and copy-trading skills, payments and P2P, installed with npx skills add."
+caveat = "Spot and futures skills are Markdown instructions that drive the separate binance-cli, whose environment defaults to prod (testnet and demo profiles exist); the CONFIRM step for production trades is an instruction to the agent, not enforced in code. The on-chain copy trader swaps real funds when its config mode is live. No root license file; only four skills carry MIT."
+sources = [
+  { what = "orders", url = "https://github.com/binance/binance-skills-hub/blob/3e13cce63e11233006ebc6f2bbaa3a24fb5a62e3/skills/binance-web3/binance-onchain-copy-trader/scripts/copytrader.py#L623-L630" },
+  { what = "limit", url = "https://github.com/binance/binance-skills-hub/blob/3e13cce63e11233006ebc6f2bbaa3a24fb5a62e3/skills/binance/binance/SKILL.md?plain=1#L99" },
+  { what = "limit", url = "https://github.com/binance/binance-skills-hub/blob/3e13cce63e11233006ebc6f2bbaa3a24fb5a62e3/skills/binance/binance/references/auth.md?plain=1#L10" },
+  { what = "license", url = "https://github.com/binance/binance-skills-hub/blob/3e13cce63e11233006ebc6f2bbaa3a24fb5a62e3/skills/binance/binance/LICENSE.md?plain=1#L1-L3" },
+]
+
+[[project]]
+id = "kis-open-trading-api"
+name = "KIS Open Trading API (Korea Investment & Securities)"
+repo = "koreainvestment/open-trading-api"
+kind = "execution"
+layer = "execution"
+category = "exec-brokers"
+also = ["data", "harness"]
+orders = "live"
+license = "MIT (MCP folders only)"
+license_status = "declared"
+license_file = ""
+last_commit = "2026-11-29"
+last_sha = "f098dc73cd418042d74f3c09c8dc6b80ee50f6a0"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Korea Investment & Securities' official sample repository for its Open API, laid out for LLMs: one-function examples for Korean and overseas stocks, futures and bonds, an llms.txt guide, a trading MCP server and a code-assistant MCP, plus a strategy builder and a Lean-based backtester."
+caveat = "Needs a KIS account and API keys; documentation is in Korean. Real or demo trading is chosen per call by the env_dv argument, so a wrong argument sends a real order. No root license file; only the two MCP folders carry MIT."
+sources = [
+  { what = "orders", url = "https://github.com/koreainvestment/open-trading-api/blob/f098dc73cd418042d74f3c09c8dc6b80ee50f6a0/examples_llm/domestic_stock/order_cash/order_cash.py#L103-L115" },
+  { what = "limit", url = "https://github.com/koreainvestment/open-trading-api/blob/f098dc73cd418042d74f3c09c8dc6b80ee50f6a0/README.md?plain=1#L143-L157" },
+  { what = "license", url = "https://github.com/koreainvestment/open-trading-api/blob/f098dc73cd418042d74f3c09c8dc6b80ee50f6a0/MCP/Kis%20Trading%20MCP/LICENSE#L1-L3" },
+]
+
+[[project]]
+id = "crypto-com-agent-trading"
+name = "Crypto.com Agent Trading Skills"
+repo = "crypto-com/crypto-agent-trading"
+kind = "execution"
+layer = "execution"
+category = "exec-brokers"
+orders = "live"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-08-28"
+last_sha = "92e80c5527312d0acdf769f16511ba3c6db1f2fe"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Crypto.com's two agent skills: one trades through the Crypto.com App API with TypeScript scripts (quote, then confirm), the other describes 52 Crypto.com Exchange endpoints for market data, orders, advanced orders and wallet."
+caveat = "No paper account; the Exchange sandbox is for institutional credentials only. Order confirmation is an agent-remembered preference, not enforced in code, and the Exchange skill is Markdown only. No commits since 2026-08-28."
+sources = [
+  { what = "orders", url = "https://github.com/crypto-com/crypto-agent-trading/blob/92e80c5527312d0acdf769f16511ba3c6db1f2fe/crypto-com-app/scripts/trade.ts#L81-L94" },
+  { what = "limit", url = "https://github.com/crypto-com/crypto-agent-trading/blob/92e80c5527312d0acdf769f16511ba3c6db1f2fe/crypto-com-app/SKILL.md?plain=1#L42" },
+  { what = "limit", url = "https://github.com/crypto-com/crypto-agent-trading/blob/92e80c5527312d0acdf769f16511ba3c6db1f2fe/README.md?plain=1#L168-L174" },
+]
+
+[[project]]
+id = "freqtrade"
+name = "Freqtrade"
+repo = "freqtrade/freqtrade"
+kind = "framework"
+layer = "execution"
+category = "exec-engines"
+also = ["harness", "agent"]
+orders = "live"
+license = "GPL-3.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-16"
+last_sha = "61ae2c7b71dd0fd681f2c6aef2e348e9e8504607"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "Python crypto trading bot for spot and futures on major exchanges, with backtesting, hyperparameter optimisation and dry-run. A REST API, web UI and Telegram commands control a running bot, and FreqAI trains adaptive models, including reinforcement-learning agents on Stable-Baselines3."
+caveat = "A general bot, not LLM-specific: an LLM agent has to drive it through the REST API or strategy code you write. Live orders go out once dry_run is off. The README's BingX and Gate exchange links are referral links, and the OKX connector tags orders with Freqtrade's broker ID."
+sources = [
+  { what = "orders", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/freqtrade/exchange/exchange.py#L1515" },
+  { what = "orders", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/README.md?plain=1#L19-L21" },
+  { what = "interface", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/docs/rest-api.md?plain=1#L9" },
+  { what = "interface", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/README.md?plain=1#L81-L82" },
+  { what = "notes", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/docs/freqai-reinforcement-learning.md?plain=1#L19" },
+  { what = "limit", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/README.md?plain=1#L33-L38" },
+  { what = "limit", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/freqtrade/exchange/okx.py#L65" },
+]
+
+# Group B, batch PR candidates. Read at default-branch HEAD on 2026-12-17.
+# last_commit = committer date of last_sha in US Pacific (TZ=America/Los_Angeles git log -1 --format=%cd --date=short-local).
+
+[[project]]
+id = "qfinzero"
+name = "QFinZero"
+repo = "CityU-MLO/qfinzero"
+kind = "simulator"
+layer = "harness"
+category = "harness-sim"
+also = ["data"]
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-10-22"
+last_sha = "2d8dda5c418ba710b88b949e50ad2b2cb565219a"
+checked = "2026-12-17"
+evidence = "bench"
+repro = "unverified"
+read = "readme"
+summary = "Self-hosted trading environment for LLM agents, released with an ACL 2026 System Demonstrations paper: US, China A-share, options, futures, crypto and FX market data, point-in-time news and calendars, and a step-driven paper broker behind 69 MCP tools. A server-enforced time lock makes every data tool answer as of a chosen moment; ships a 104-task benchmark (qfz-bench) and a synthetic sample dataset."
+caveat = "The bundled data is a synthetic sample; real data comes through your own massive, Databento or Tushare access. The broker only simulates fills and never reaches a real venue. v1.0.0 is frozen as the paper's version and receives fixes only; the next version is being built separately."
+sources = [
+  { what = "orders", url = "https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/README.md?plain=1#L33-L36" },
+  { what = "license", url = "https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/LICENSE#L1-L3" },
+  { what = "interface", url = "https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/README.md?plain=1#L38-L42" },
+  { what = "data", url = "https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/README.md?plain=1#L45-L47" },
+  { what = "notes", url = "https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/README.md?plain=1#L16-L18" },
+]
+
+[[project]]
+id = "liveoption"
+name = "LiveOption"
+repo = "liveoption/LiveOption"
+paper = "2609.33470"
+kind = "benchmark"
+layer = "harness"
+category = "harness-bench"
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-10-25"
+last_sha = "e6052b180fefcc47056ba8934153c9920d73c620"
+checked = "2026-12-17"
+evidence = "bench"
+repro = "partial"
+read = "readme"
+summary = "Options-trading replay studio for LLM agents, released for the LiveOption paper: web UI and CLI to configure rules and prompts, run agents on intraday (including 0DTE cases), portfolio-overlay and earnings tasks, and export decision logs, attribution and reports. Runs on QFinZero's price, news and simulated-broker services."
+caveat = "Needs a separately running QFinZero instance and API key; the SPY and QQQ presets need real market data you import yourself. Simulated fills only, no live brokerage. The repository holds software only, not the paper's experiment results, and has two commits."
+sources = [
+  { what = "orders", url = "https://github.com/liveoption/LiveOption/blob/e6052b180fefcc47056ba8934153c9920d73c620/README.md?plain=1#L29-L32" },
+  { what = "license", url = "https://github.com/liveoption/LiveOption/blob/e6052b180fefcc47056ba8934153c9920d73c620/LICENSE#L1-L3" },
+  { what = "data", url = "https://github.com/liveoption/LiveOption/blob/e6052b180fefcc47056ba8934153c9920d73c620/README.md?plain=1#L40-L43" },
+  { what = "notes", url = "https://github.com/liveoption/LiveOption/blob/e6052b180fefcc47056ba8934153c9920d73c620/README.md?plain=1#L9-L10" },
+  { what = "interface", url = "https://github.com/liveoption/LiveOption/blob/e6052b180fefcc47056ba8934153c9920d73c620/README.md?plain=1#L78-L82" },
+]
+
+[[project]]
+id = "awesome-tradingai"
+name = "Can AI Make Money in Crypto? (Awesome-TradingAI)"
+repo = "Starlien95/Awesome-TradingAI"
+paper = "2609.34510"
+kind = "benchmark"
+layer = "harness"
+category = "harness-bench"
+also = ["execution"]
+orders = "live"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-17"
+last_sha = "9f251b588ff3611ee79eea738ab265dfaf26777c"
+checked = "2026-12-17"
+evidence = "bench"
+repro = "unverified"
+read = "readme"
+summary = "Code for the paper's crypto benchmark: runs machine-learning, reinforcement-learning, LLM and agent trading methods through one interface in four modes (backtest, local paper, OKX demo trading, real-money live), and publishes paper and live results for some methods on a public dashboard."
+caveat = "Live mode sends real OKX orders; the default flag is OKX demo, and live needs separate trading permissions and an exact confirmation token. Despite the name it is a codebase, not a link list. MacroHFT's source and weights are not distributed (upstream has no license). Public live signals are published with at least a 24-hour delay and without balances or positions."
+sources = [
+  { what = "orders", url = "https://github.com/Starlien95/Awesome-TradingAI/blob/9f251b588ff3611ee79eea738ab265dfaf26777c/README.md?plain=1#L195-L202" },
+  { what = "orders", url = "https://github.com/Starlien95/Awesome-TradingAI/blob/9f251b588ff3611ee79eea738ab265dfaf26777c/src/quant_bench/runtime/core/execution.py#L64" },
+  { what = "orders", url = "https://github.com/Starlien95/Awesome-TradingAI/blob/9f251b588ff3611ee79eea738ab265dfaf26777c/src/quant_bench/runtime/core/execution.py#L1026-L1029" },
+  { what = "license", url = "https://github.com/Starlien95/Awesome-TradingAI/blob/9f251b588ff3611ee79eea738ab265dfaf26777c/LICENSE#L1-L3" },
+  { what = "limit", url = "https://github.com/Starlien95/Awesome-TradingAI/blob/9f251b588ff3611ee79eea738ab265dfaf26777c/THIRD_PARTY_NOTICES.md?plain=1#L22" },
+  { what = "notes", url = "https://github.com/Starlien95/Awesome-TradingAI/blob/9f251b588ff3611ee79eea738ab265dfaf26777c/README.md?plain=1#L49-L51" },
+]
+
+[[project]]
+id = "alpha-r1"
+name = "Alpha-R1"
+repo = "FinStep-AI/Alpha-R1"
+paper = "2512.23515"
+kind = "model"
+layer = "application"
+category = "app-alpha"
+also = ["agent"]
+orders = "none"
+license = "MIT"
+license_status = "declared"
+license_file = ""
+last_commit = "2026-09-07"
+last_sha = "5a55d35c2efb9157b5d58f869d2c8c1afb511768"
+checked = "2026-12-17"
+evidence = "L2"
+repro = "partial"
+read = "readme"
+summary = "Pipeline for the paper's Qwen3-8B model, trained with GRPO, that reads text descriptions of Alpha101 factors and of the market state and picks which factors to activate. Covers qlib single-factor backtests, factor-description generation through OpenRouter, inference, output parsing and a top-10 equal-weight strategy backtest, plus the training config."
+caveat = "No data in the repository: daily bars, price-market text and news must be supplied yourself. The training reward is a simplified reference implementation, not the paper's exact code. MIT is stated in the README and pyproject; there is no license file."
+sources = [
+  { what = "license", url = "https://github.com/FinStep-AI/Alpha-R1/blob/5a55d35c2efb9157b5d58f869d2c8c1afb511768/README_en.md?plain=1#L196-L198" },
+  { what = "license", url = "https://github.com/FinStep-AI/Alpha-R1/blob/5a55d35c2efb9157b5d58f869d2c8c1afb511768/pyproject.toml#L11" },
+  { what = "data", url = "https://github.com/FinStep-AI/Alpha-R1/blob/5a55d35c2efb9157b5d58f869d2c8c1afb511768/data/README.md?plain=1#L3-L20" },
+  { what = "limit", url = "https://github.com/FinStep-AI/Alpha-R1/blob/5a55d35c2efb9157b5d58f869d2c8c1afb511768/training/README.md?plain=1#L12-L15" },
+]
+
+[[project]]
+id = "financeharness"
+name = "FinanceHarness"
+repo = "Yijia-Xiao/FinanceHarness"
+paper = "2607.27853"
+kind = "framework"
+layer = "application"
+category = "app-research"
+orders = "none"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-11-17"
+last_sha = "12e2c36a9484cb93231cf1f16a455ea930fb1a82"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "Financial deep-research agent from the FinanceHarness paper: it plans, searches and reads the web, pulls company, market and option data, computes valuation (DCF, WACC) and risk (VaR, beta, correlation) from that data and writes a cited report. Tools chain by reference and SKILL.md files add workflows without code; runs on Gemini, OpenAI or a self-served Qwen."
+caveat = "Research only: no trading step. Market data comes through yfinance; option quotes are delayed and carry no Greeks (its tools compute them). Needs a Gemini or OpenAI key, or a local vLLM stack."
+sources = [
+  { what = "license", url = "https://github.com/Yijia-Xiao/FinanceHarness/blob/12e2c36a9484cb93231cf1f16a455ea930fb1a82/LICENSE#L1-L2" },
+  { what = "data", url = "https://github.com/Yijia-Xiao/FinanceHarness/blob/12e2c36a9484cb93231cf1f16a455ea930fb1a82/README.md?plain=1#L178-L179" },
+  { what = "keys", url = "https://github.com/Yijia-Xiao/FinanceHarness/blob/12e2c36a9484cb93231cf1f16a455ea930fb1a82/README.md?plain=1#L67-L75" },
+]
+
+[[project]]
+id = "alphasift"
+name = "AlphaSift"
+repo = "ZhuLinsen/alphasift"
+kind = "tool"
+layer = "application"
+category = "app-research"
+also = ["data"]
+orders = "none"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-11"
+last_sha = "21814f836af34237818c58c559a002e29dec640d"
+checked = "2026-12-17"
+evidence = "L1"
+repro = "unverified"
+read = "readme"
+summary = "Full-market stock screener for China A-shares, US, Hong Kong, Japan, Korea, Taiwan and India: 12 YAML rule strategies, optional LLM re-ranking with a code-enforced cap on stocks with unresolved adverse filings, and a daily T+N track record comparing rule picks with AI picks. Exposed as a CLI, a local web UI, an MCP server (15 read-only tools) and an agent skill."
+caveat = "Screening and audit only: no order routing. Markets outside China rely on one unofficial Yahoo Finance endpoint. The public track record is generated by a GitHub Actions job added 2026-11-04 and lives outside the repository; China entries switched from close to next-open pricing on 2026-11-21. Same author as daily_stock_analysis, which writes per-stock reports for a watchlist; this one screens whole markets."
+sources = [
+  { what = "orders", url = "https://github.com/ZhuLinsen/alphasift/blob/21814f836af34237818c58c559a002e29dec640d/README.en.md?plain=1#L285" },
+  { what = "license", url = "https://github.com/ZhuLinsen/alphasift/blob/21814f836af34237818c58c559a002e29dec640d/LICENSE#L1-L2" },
+  { what = "data", url = "https://github.com/ZhuLinsen/alphasift/blob/21814f836af34237818c58c559a002e29dec640d/README.en.md?plain=1#L278-L281" },
+  { what = "interface", url = "https://github.com/ZhuLinsen/alphasift/blob/21814f836af34237818c58c559a002e29dec640d/README.en.md?plain=1#L90-L92" },
+  { what = "interface", url = "https://github.com/ZhuLinsen/alphasift/blob/21814f836af34237818c58c559a002e29dec640d/README.en.md?plain=1#L100" },
+]
+
+[[project]]
+id = "cosmosalpha"
+name = "CosmosAlpha"
+repo = "wzhmtldswz/CosmosAlpha"
+paper = "2611.04555"
+kind = "framework"
+layer = "application"
+category = "app-alpha"
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-11-25"
+last_sha = "fbdd3bad6a3fa11f5e48ba08b8b3764eba6bf370"
+checked = "2026-12-17"
+evidence = "L2"
+repro = "partial"
+read = "readme"
+summary = "Code for the CosmosAlpha paper: LLM-driven alpha mining that keeps the factor pool as a graph of generation lineage, expression similarity and exposure correlation, spreads search utility across it and picks candidates by Pareto-guided selection. A single-tree MCTS baseline runs in the same code on CSI 300 qlib data."
+caveat = "The A-share daily data is a separate Zenodo download and keeps its providers' terms, not the MIT license. The industry data has no strict point-in-time certification. Needs an OpenAI-compatible LLM endpoint. Single author, five commits in November 2026."
+sources = [
+  { what = "license", url = "https://github.com/wzhmtldswz/CosmosAlpha/blob/fbdd3bad6a3fa11f5e48ba08b8b3764eba6bf370/LICENSE#L1-L3" },
+  { what = "license", url = "https://github.com/wzhmtldswz/CosmosAlpha/blob/fbdd3bad6a3fa11f5e48ba08b8b3764eba6bf370/README.md?plain=1#L185-L187" },
+  { what = "data", url = "https://github.com/wzhmtldswz/CosmosAlpha/blob/fbdd3bad6a3fa11f5e48ba08b8b3764eba6bf370/README.md?plain=1#L42-L54" },
+  { what = "limit", url = "https://github.com/wzhmtldswz/CosmosAlpha/blob/fbdd3bad6a3fa11f5e48ba08b8b3764eba6bf370/docs/configuration.md?plain=1#L64-L66" },
+]
+
+[[project]]
+id = "kfinance"
+name = "kFinance (Kensho)"
+repo = "kensho-technologies/kfinance"
+kind = "library"
+layer = "data"
+category = "data-mcp"
+orders = "none"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-17"
+last_sha = "cc38422278d3a5f08166edfa899b2cfb97a05990"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Kensho's official Python client and MCP server for S&P Global's LLM-ready API, with tool-calling examples for OpenAI, Anthropic and Gemini models (with and without LangChain). The MCP server runs over stdio, SSE or streamable HTTP and authenticates by refresh token, key pair or browser login."
+caveat = "Useless without S&P Global Market Intelligence access: the README says to email S&P Global for trial and pricing information."
+sources = [
+  { what = "license", url = "https://github.com/kensho-technologies/kfinance/blob/cc38422278d3a5f08166edfa899b2cfb97a05990/LICENSE#L1-L3" },
+  { what = "keys", url = "https://github.com/kensho-technologies/kfinance/blob/cc38422278d3a5f08166edfa899b2cfb97a05990/README.md?plain=1#L17-L19" },
+  { what = "interface", url = "https://github.com/kensho-technologies/kfinance/blob/cc38422278d3a5f08166edfa899b2cfb97a05990/README.md?plain=1#L32-L54" },
+]
+
+[[project]]
+id = "octagon-mcp"
+name = "Octagon MCP"
+repo = "OctagonAI/octagon-mcp-server"
+kind = "tool"
+layer = "data"
+category = "data-mcp"
+orders = "none"
+license = "MIT"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-11-15"
+last_sha = "4b0db52621bd79cd43136a97f9405142d71d3bcd"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Octagon's own MCP server for its Market Intelligence API: research agents that answer over SEC filings, earnings-call transcripts, stock and crypto data, finance podcasts and Kalshi and Polymarket markets, plus historical prediction-market data and tools that read Octagon's docs."
+caveat = "Needs an Octagon API key (free sign-up); a fresh prediction-market report costs 3 credits and needs a Plus, Pro or Enterprise plan. Research only, no orders; the same vendor's kalshi-trading-bot-cli, already listed, is the one that trades."
+sources = [
+  { what = "license", url = "https://github.com/OctagonAI/octagon-mcp-server/blob/4b0db52621bd79cd43136a97f9405142d71d3bcd/LICENSE#L1-L3" },
+  { what = "interface", url = "https://github.com/OctagonAI/octagon-mcp-server/blob/4b0db52621bd79cd43136a97f9405142d71d3bcd/README.md?plain=1#L9-L33" },
+  { what = "keys", url = "https://github.com/OctagonAI/octagon-mcp-server/blob/4b0db52621bd79cd43136a97f9405142d71d3bcd/README.md?plain=1#L36-L43" },
+  { what = "keys", url = "https://github.com/OctagonAI/octagon-mcp-server/blob/4b0db52621bd79cd43136a97f9405142d71d3bcd/README.md?plain=1#L383-L387" },
+]
+
+[[project]]
+id = "finbert"
+name = "FinBERT"
+repo = "ProsusAI/finBERT"
+kind = "model"
+layer = "data"
+category = "data-signals"
+orders = "none"
+license = "Apache-2.0 code; CC BY-NC-SA 4.0 weights"
+license_status = "mixed"
+license_file = "LICENSE"
+last_commit = "2026-10-12"
+last_sha = "3b4bfed383a8bb6b013db2f1ce9c766ff5100d24"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "BERT further trained on financial text and fine-tuned to label sentences positive, negative or neutral; training code and notebooks for the 2019 FinBERT paper, with weights on Hugging Face. A common baseline for turning news and filings into sentiment signals."
+caveat = "Apache-2.0 covers only the code. The weights on Hugging Face are CC BY-NC-SA 4.0 (non-commercial), and the Financial PhraseBank training data has its own license (CC BY-NC-SA 3.0 per the model card). An encoder classifier, not an LLM; code activity before October 2026 stopped in 2022."
+sources = [
+  { what = "license", url = "https://github.com/ProsusAI/finBERT/blob/3b4bfed383a8bb6b013db2f1ce9c766ff5100d24/README.md?plain=1#L6-L28" },
+  { what = "license", url = "https://github.com/ProsusAI/finBERT/blob/3b4bfed383a8bb6b013db2f1ce9c766ff5100d24/LICENSE#L1-L3" },
+  { what = "install", url = "https://github.com/ProsusAI/finBERT/blob/3b4bfed383a8bb6b013db2f1ce9c766ff5100d24/README.md?plain=1#L53-L66" },
+]
+
+[[project]]
+id = "prism-insight"
+name = "PRISM-INSIGHT"
+repo = "dragon1086/prism-insight"
+kind = "platform"
+layer = "application"
+category = "app-funds"
+also = ["execution"]
+orders = "live"
+license = "AGPL-3.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-17"
+last_sha = "4a6560b44e2b2caf9854f6fae61643c69c2d6277"
+checked = "2026-12-17"
+evidence = "L1"
+repro = "unverified"
+read = "readme"
+summary = "Python multi-agent system for Korean (KOSPI and KOSDAQ) and US stocks: it detects unusual volume and price moves, has OpenAI-model agents write analyst-style reports, makes buy and sell decisions with a trading journal fed back into later decisions, broadcasts to Telegram, and can trade through the Korea Investment & Securities (KIS) API."
+caveat = "Can send real KIS orders for Korean and US stocks; the sample KIS config defaults to the demo account. Runs on an OpenAI API key. An optional mode, off by default, reuses the Codex CLI's OAuth client ID to call a ChatGPT Plus or Pro subscription through chatgpt.com/backend-api/codex instead of the API; OpenAI's Sign in with ChatGPT terms (read 2026-12-17) allow plan use only through its supported sign-in flow, so whether this mode is permitted is unclear. The README's Season 2 table is the author's simulated 10-slot account, not audited. AGPL-3.0, with a paid commercial license for closed use."
+sources = [
+  { what = "orders", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/trading/domestic_stock_trading.py#L396-L403" },
+  { what = "orders", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/prism-us/trading/us_stock_trading.py#L568-L573" },
+  { what = "orders", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/trading/config/kis_devlp.yaml.example#L8-L12" },
+  { what = "limit", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/cores/chatgpt_proxy/constants.py#L6-L16" },
+  { what = "limit", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/README.md?plain=1#L80-L98" },
+  { what = "limit", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/README.md?plain=1#L300-L320" },
+  { what = "keys", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/README.md?plain=1#L198-L222" },
+  { what = "license", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/LICENSE#L1-L2" },
+  { what = "license", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/COMMERCIAL-LICENSE.md?plain=1#L5-L11" },
+]
+
+[[project]]
+id = "equibles"
+name = "Equibles"
+repo = "daniel3303/Equibles"
+kind = "data"
+layer = "data"
+category = "data-filings"
+orders = "none"
+license = "AGPL-3.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-17"
+last_sha = "5529e1d51909881e401a440f0d903e35ba29f6f4"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "Self-hosted .NET service, run with Docker Compose, that scrapes and stores SEC filings and XBRL financials, 13F holdings, insider and congressional trades, FINRA and SEC short data, FRED and other central-bank series, CFTC and CBOE positioning and government contracts, and serves them to agents as 74 MCP tools with no account or key."
+caveat = "Daily stock prices come only from an Equibles account through its API: a new install has no prices until one is connected, every request counts against the account's daily limit (the README's free key allows 100 a day), and mirroring every US listing needs the Pro plan. The Yahoo Finance price source was removed on 2026-11-30. FINRA and FRED data need free keys. The README also promotes Equibles Cloud, a hosted version with more tools. AGPL-3.0: a modified copy run as a network service must publish its source."
+sources = [
+  { what = "data", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L12" },
+  { what = "data", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L22" },
+  { what = "limit", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L129-L147" },
+  { what = "limit", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L14-L16" },
+  { what = "keys", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L105-L126" },
+  { what = "install", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L76-L88" },
+  { what = "license", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/LICENSE#L1-L2" },
+]
+
+[[project]]
+id = "pinets"
+name = "PineTS (with pinets-cli)"
+repo = "LuxAlgo/PineTS"
+kind = "library"
+layer = "harness"
+category = "harness-research"
+orders = "none"
+license = "AGPL-3.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-11-13"
+last_sha = "7b6a48e1abbb3a15768fdb7978cec09fb3f6e299"
+checked = "2026-12-17"
+evidence = "n/a"
+repro = "n/a"
+read = "readme"
+summary = "LuxAlgo's TypeScript runtime for Pine Script: it transpiles v5 and v6 source and runs indicators and strategy() scripts in Node.js, Deno, Bun or the browser, on Binance, FMP or Alpaca data or a supplied OHLCV array, and returns plot series as plain JavaScript. The companion pinets-cli takes a script on stdin and returns JSON, and ships skills for Claude Code, OpenAI Codex and OpenClaw, so an agent can write a Pine script, run it on real data and read its signals."
+caveat = "Not affiliated with TradingView, and native Pine v6 support is marked experimental, so values can differ from TradingView's. pinets-cli is a separate, smaller repository (read at 9ff6c51) whose CLI fetches only Binance data or reads a JSON file. No order path. AGPL-3.0: a modified copy run as a network service must publish its source; LuxAlgo sells a commercial license for closed use."
+sources = [
+  { what = "notes", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L34" },
+  { what = "data", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L60-L67" },
+  { what = "interface", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L385-L390" },
+  { what = "limit", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L54" },
+  { what = "limit", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L110" },
+  { what = "license", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L476-L481" },
+  { what = "license", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/LICENSE#L1-L2" },
 ]

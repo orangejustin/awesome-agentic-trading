@@ -16,7 +16,7 @@ outputs = "Typed results convertible to pandas DataFrames; the same commands ser
 keys_cost = "Many providers need no key (Cboe, SEC, ECB); FRED, BLS, EIA, Congress.gov and CFTC need their own keys; Workspace UI needs a sign-in"
 orders = "none"
 integrations = [
-  { with = "vibe-trading", note = "Vibe-Trading's optional openbb extra registers it as an OpenBB Workspace custom agent; documented on the Vibe-Trading side", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/cli-and-api.md?plain=1#L237" },
+  { with = "vibe-trading", note = "Vibe-Trading's optional openbb extra registers it as an OpenBB Workspace custom agent; documented on the Vibe-Trading side", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/cli-and-api.md?plain=1#L522" },
 ]
 sources = [
   { what = "language", url = "https://github.com/openbq-org/OpenBB/blob/97d575ea360144bafb71e986040f27f9df5d6cef/openbb_platform/pyproject.toml?plain=1#L1-L8" },
@@ -53,21 +53,21 @@ outputs = "pandas DataFrames, e.g. daily A-share bars (column names vary by inte
 keys_cost = "Not stated; the README examples call public-site interfaces with no key or account"
 orders = "none"
 integrations = [
-  { with = "vibe-trading", note = "Vibe-Trading depends on akshare as a free fallback source for A-shares, futures, funds, macro and forex; documented on the Vibe-Trading side", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L11" },
+  { with = "vibe-trading", note = "Vibe-Trading depends on akshare as a free fallback source for A-shares, futures, funds, macro and forex; documented on the Vibe-Trading side", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L11" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/pyproject.toml?plain=1#L5-L10" },
-  { what = "runtime", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L30-L31" },
-  { what = "runtime", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/pyproject.toml?plain=1#L10" },
-  { what = "install", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L88-L102" },
-  { what = "interface", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L118-L123" },
-  { what = "interface", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L36-L42" },
-  { what = "interface", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L82-L86" },
-  { what = "io", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L116-L141" },
-  { what = "io", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L146-L161" },
-  { what = "keys", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L118-L123" },
-  { what = "orders", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/pyproject.toml?plain=1#L8" },
-  { what = "orders", url = "https://github.com/akfamily/akshare/blob/0aa4d480560b67493da1af3ef40055c1d0590beb/README_EN.md?plain=1#L30-L31" },
+  { what = "language", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/pyproject.toml?plain=1#L5-L10" },
+  { what = "runtime", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L30-L31" },
+  { what = "runtime", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/pyproject.toml?plain=1#L10" },
+  { what = "install", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L88-L102" },
+  { what = "interface", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L118-L123" },
+  { what = "interface", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L36-L42" },
+  { what = "interface", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L82-L86" },
+  { what = "io", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L116-L141" },
+  { what = "io", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L146-L161" },
+  { what = "keys", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L118-L123" },
+  { what = "orders", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/pyproject.toml?plain=1#L8" },
+  { what = "orders", url = "https://github.com/akfamily/akshare/blob/46b622e3301f5a441aa5fd9677ec1deba1ab7c3b/README_EN.md?plain=1#L30-L31" },
 ]
 notes = "AKShare itself runs no server: the HTTP API and an MCP server (three generic read-only tools: search, describe, get data; the stdio transport adds save_data, which writes CSV files) come from the separate AKTools project, which this catalog has not checked."
 verification = "docs"
@@ -83,25 +83,25 @@ outputs = "Typed filing objects, standardized multi-year statements as DataFrame
 keys_cost = "No API key; SEC needs a contact email on every request and allows 10 requests a second; hosted edgar.tools is the paid option"
 orders = "none"
 integrations = [
-  { with = "finrobot", note = "FinRobot V2 desktop depends on edgartools for its SEC EDGAR data provider; documented on the FinRobot side", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/pyproject.toml?plain=1#L40" },
+  { with = "finrobot", note = "FinRobot V2 desktop depends on edgartools for its SEC EDGAR data provider; documented on the FinRobot side", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/pyproject.toml?plain=1#L40" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/pyproject.toml?plain=1#L5-L9" },
-  { what = "runtime", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L26" },
-  { what = "runtime", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/pyproject.toml?plain=1#L9" },
-  { what = "runtime", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L214" },
-  { what = "install", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L26-L28" },
-  { what = "install", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L191-L195" },
-  { what = "interface", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L189-L214" },
-  { what = "interface", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/pyproject.toml?plain=1#L143-L145" },
-  { what = "interface", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/edgar/_cli.py?plain=1#L1-L10" },
-  { what = "io", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L40-L55" },
-  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L32" },
-  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L57" },
-  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L176-L184" },
-  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/server.json?plain=1#L4" },
-  { what = "orders", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L16" },
-  { what = "notes", url = "https://github.com/dgunning/edgartools/blob/257213538fa3200b739a8fdc9a3e3c00f9d753dd/README.md?plain=1#L191-L195" },
+  { what = "language", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/pyproject.toml?plain=1#L5-L9" },
+  { what = "runtime", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L26" },
+  { what = "runtime", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/pyproject.toml?plain=1#L9" },
+  { what = "runtime", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L214" },
+  { what = "install", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L26-L28" },
+  { what = "install", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L191-L195" },
+  { what = "interface", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L189-L214" },
+  { what = "interface", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/pyproject.toml?plain=1#L146-L148" },
+  { what = "interface", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/edgar/_cli.py?plain=1#L1-L10" },
+  { what = "io", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L40-L55" },
+  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L32" },
+  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L57" },
+  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L176-L184" },
+  { what = "keys", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/server.json?plain=1#L4" },
+  { what = "orders", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L16" },
+  { what = "notes", url = "https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/README.md?plain=1#L191-L195" },
 ]
 notes = "The edgartools console script only launches the MCP server (edgartools mcp). The ai extra also installs an agent skill."
 verification = "docs"
@@ -207,7 +207,7 @@ outputs = "Unified tickers, order books, trades, OHLCV, balances and order objec
 keys_cost = "Public market data needs no key; trading needs exchange API keys; an optional 1 bps builder fee applies on some exchanges"
 orders = "live"
 integrations = [
-  { with = "vibe-trading", note = "Vibe-Trading depends on ccxt for crypto history across 100+ exchanges in its crypto fallback chain; documented on the Vibe-Trading side", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L21" },
+  { with = "vibe-trading", note = "Vibe-Trading depends on ccxt for crypto history across 100+ exchanges in its crypto fallback chain; documented on the Vibe-Trading side", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L20" },
 ]
 sources = [
   { what = "language", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L5" },
@@ -283,22 +283,22 @@ keys_cost = "Brokerage and data-vendor credentials go in Launcher/config.json, w
 orders = "live"
 integrations = []
 sources = [
-  { what = "language", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L160-L171" },
-  { what = "language", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L180-L182" },
-  { what = "language", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/Dockerfile?plain=1#L27" },
-  { what = "runtime", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L138-L171" },
-  { what = "runtime", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L79-L101" },
-  { what = "install", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L64-L68" },
-  { what = "interface", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L62-L101" },
-  { what = "io", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L62" },
-  { what = "io", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/Launcher/config.json?plain=1#L9-L12" },
-  { what = "keys", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/Launcher/config.json?plain=1#L85-L88" },
-  { what = "keys", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/Launcher/config.json?plain=1#L98-L106" },
-  { what = "keys", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/Launcher/config.json?plain=1#L255-L259" },
-  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L22" },
-  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L97-L101" },
-  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/Launcher/config.json?plain=1#L390-L403" },
-  { what = "notes", url = "https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L125" },
+  { what = "language", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L160-L171" },
+  { what = "language", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L180-L182" },
+  { what = "language", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/Dockerfile?plain=1#L27" },
+  { what = "runtime", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L138-L171" },
+  { what = "runtime", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L79-L101" },
+  { what = "install", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L64-L68" },
+  { what = "interface", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L62-L101" },
+  { what = "io", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L62" },
+  { what = "io", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/Launcher/config.json?plain=1#L9-L12" },
+  { what = "keys", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/Launcher/config.json?plain=1#L85-L88" },
+  { what = "keys", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/Launcher/config.json?plain=1#L98-L106" },
+  { what = "keys", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/Launcher/config.json?plain=1#L255-L259" },
+  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L22" },
+  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L97-L101" },
+  { what = "orders", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/Launcher/config.json?plain=1#L390-L403" },
+  { what = "notes", url = "https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L125" },
 ]
 notes = "README recommends the LEAN CLI for most users. The engine picks backtest, paper or live brokerage through environments in Launcher/config.json."
 verification = "docs"
@@ -314,27 +314,27 @@ outputs = "Trained forecast models, signals and backtest reports (IC, annualized
 keys_cost = "No key mentioned; the official dataset is temporarily disabled and the README points to a community dataset or a Yahoo collector"
 orders = "none"
 integrations = [
-  { with = "rd-agent", note = "Qlib README features R&D-Agent-Quant, which applies RD-Agent to Qlib for automated factor and model research", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L67" },
+  { with = "rd-agent", note = "Qlib README features R&D-Agent-Quant, which applies RD-Agent to Qlib for automated factor and model research", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L67" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/pyproject.toml?plain=1#L1-L3" },
-  { what = "language", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L215-L220" },
-  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L188-L201" },
-  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/pyproject.toml?plain=1#L6-L9" },
-  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/pyproject.toml?plain=1#L23" },
-  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L489" },
-  { what = "install", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L203-L208" },
-  { what = "interface", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L372-L379" },
-  { what = "interface", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/pyproject.toml?plain=1#L127-L128" },
-  { what = "interface", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L433-L434" },
-  { what = "io", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L232-L240" },
-  { what = "io", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L372-L402" },
-  { what = "keys", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L232-L242" },
-  { what = "keys", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L270-L275" },
-  { what = "orders", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/qlib/backtest/exchange.py?plain=1#L38-L60" },
-  { what = "orders", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L175" },
-  { what = "integrations", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L35-L50" },
-  { what = "notes", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/README.md?plain=1#L10-L17" },
+  { what = "language", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/pyproject.toml?plain=1#L1-L3" },
+  { what = "language", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L215-L220" },
+  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L188-L201" },
+  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/pyproject.toml?plain=1#L6-L9" },
+  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/pyproject.toml?plain=1#L23" },
+  { what = "runtime", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L489" },
+  { what = "install", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L203-L208" },
+  { what = "interface", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L372-L379" },
+  { what = "interface", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/pyproject.toml?plain=1#L127-L128" },
+  { what = "interface", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L433-L434" },
+  { what = "io", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L232-L240" },
+  { what = "io", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L372-L402" },
+  { what = "keys", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L232-L242" },
+  { what = "keys", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L270-L275" },
+  { what = "orders", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/qlib/backtest/exchange.py?plain=1#L38-L60" },
+  { what = "orders", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L175" },
+  { what = "integrations", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L35-L50" },
+  { what = "notes", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/README.md?plain=1#L10-L17" },
 ]
 notes = "The backtest exchange is simulated with configurable costs; no broker connector. An unreleased source change restricts artifact loading unless trusted=True."
 verification = "docs"
@@ -420,17 +420,17 @@ keys_cost = "A Financial Datasets API key for prices, fundamentals and earnings 
 orders = "paper"
 integrations = []
 sources = [
-  { what = "language", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/pyproject.toml?plain=1#L1-L20" },
-  { what = "runtime", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/pyproject.toml?plain=1#L20" },
-  { what = "runtime", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/pyproject.toml?plain=1#L42-L43" },
-  { what = "install", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L24-L36" },
-  { what = "interface", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L47-L58" },
-  { what = "interface", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/pyproject.toml?plain=1#L42-L43" },
-  { what = "io", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L55-L58" },
-  { what = "keys", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L38-L45" },
-  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L55-L57" },
-  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L8" },
-  { what = "notes", url = "https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/pyproject.toml?plain=1#L2-L3" },
+  { what = "language", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/pyproject.toml?plain=1#L1-L20" },
+  { what = "runtime", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/pyproject.toml?plain=1#L20" },
+  { what = "runtime", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/pyproject.toml?plain=1#L42-L43" },
+  { what = "install", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L24-L36" },
+  { what = "interface", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L47-L58" },
+  { what = "interface", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/pyproject.toml?plain=1#L42-L43" },
+  { what = "io", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L55-L58" },
+  { what = "keys", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L38-L45" },
+  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L55-L57" },
+  { what = "orders", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L8" },
+  { what = "notes", url = "https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/pyproject.toml?plain=1#L2-L3" },
 ]
 notes = "Paper mode trades fake money after an approval step; the README still says the system makes no real trades. Package is aihf 2.7.2."
 verification = "docs"
@@ -479,30 +479,30 @@ outputs = "13-chapter research report with a 12-month target range, code-compute
 keys_cost = "Your own LLM key (DeepSeek, OpenAI or Anthropic) in the OS keychain; data from yfinance and SEC EDGAR, FMP optional; V1 needs FMP and OpenAI keys"
 orders = "none"
 integrations = [
-  { with = "edgartools", note = "FinRobot V2 depends on edgartools; its SEC EDGAR data provider is an EdgarTools adapter", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/pyproject.toml?plain=1#L40" },
+  { with = "edgartools", note = "FinRobot V2 depends on edgartools; its SEC EDGAR data provider is an EdgarTools adapter", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/pyproject.toml?plain=1#L40" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L129-L137" },
-  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L101-L103" },
-  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/README.md?plain=1#L176-L180" },
-  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L210-L212" },
-  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/setup.py?plain=1#L48" },
-  { what = "install", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L151-L159" },
-  { what = "install", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L41" },
-  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L143-L173" },
-  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L175-L183" },
-  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/README.md?plain=1#L214" },
-  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/Dockerfile?plain=1#L24-L26" },
-  { what = "io", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L163-L171" },
-  { what = "io", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L84-L93" },
-  { what = "keys", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/README.md?plain=1#L151-L153" },
-  { what = "keys", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L177-L179" },
-  { what = "keys", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L227-L233" },
-  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L414" },
-  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/README.md?plain=1#L168" },
-  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/pyproject.toml?plain=1#L44-L45" },
-  { what = "integrations", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/finrobot/engine/data/providers/edgar_provider.py?plain=1#L1" },
-  { what = "notes", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/README.md?plain=1#L35-L39" },
+  { what = "language", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L141-L149" },
+  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L113-L115" },
+  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/README.md?plain=1#L176-L180" },
+  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L222-L224" },
+  { what = "runtime", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/setup.py?plain=1#L48" },
+  { what = "install", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L163-L171" },
+  { what = "install", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L53" },
+  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L155-L185" },
+  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L187-L195" },
+  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/README.md?plain=1#L214" },
+  { what = "interface", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/Dockerfile?plain=1#L24-L26" },
+  { what = "io", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L175-L183" },
+  { what = "io", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L96-L105" },
+  { what = "keys", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/README.md?plain=1#L151-L153" },
+  { what = "keys", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L189-L191" },
+  { what = "keys", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L239-L245" },
+  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L534" },
+  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/README.md?plain=1#L168" },
+  { what = "orders", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/pyproject.toml?plain=1#L44-L45" },
+  { what = "integrations", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/finrobot/engine/data/providers/edgar_provider.py?plain=1#L1" },
+  { what = "notes", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/README.md?plain=1#L47-L51" },
 ]
 notes = "Three generations in one repo: V0 AutoGen (educational), V1 equity web app, V2 PydanticAI desktop (production). Backtests run on backtrader only."
 verification = "docs"
@@ -518,34 +518,34 @@ outputs = "Research reports, strategy code, backtest metrics with run cards and 
 keys_cost = "An LLM key, or Ollama, a Claude Code login, Copilot or ChatGPT OAuth; market data free by default; optional keyed sources (Tushare, Finnhub and others); live-runner LLM calls are billed"
 orders = "live"
 integrations = [
-  { with = "akshare", note = "akshare is a dependency and a free fallback source for A-shares, futures, funds, macro and forex", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L11" },
-  { with = "ccxt", note = "ccxt is a dependency used for crypto history across 100+ exchanges in the crypto fallback chain", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L21" },
-  { with = "openbb", note = "Optional openbb extra (openbb-ai) registers an OpenBB Workspace custom-agent bridge; Workspace, not the ODP library", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/cli-and-api.md?plain=1#L237" },
+  { with = "akshare", note = "akshare is a dependency and a free fallback source for A-shares, futures, funds, macro and forex", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L11" },
+  { with = "ccxt", note = "ccxt is a dependency used for crypto history across 100+ exchanges in the crypto fallback chain", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L20" },
+  { with = "openbb", note = "Optional openbb extra (openbb-ai) registers an OpenBB Workspace custom-agent bridge; Workspace, not the ODP library", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/cli-and-api.md?plain=1#L522" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/pyproject.toml?plain=1#L1-L7" },
-  { what = "language", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/README.md?plain=1#L38-L40" },
-  { what = "language", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/desktop/electron/README.md?plain=1#L1-L4" },
-  { what = "runtime", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/installation.md?plain=1#L7-L15" },
-  { what = "runtime", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/pyproject.toml?plain=1#L5" },
-  { what = "runtime", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/installation.md?plain=1#L152" },
-  { what = "install", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/README.md?plain=1#L372-L376" },
-  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/pyproject.toml?plain=1#L105-L107" },
-  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/cli-and-api.md?plain=1#L194-L198" },
-  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/installation.md?plain=1#L94-L104" },
-  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/mcp.md?plain=1#L3-L5" },
-  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/desktop/electron/README.md?plain=1#L1-L4" },
-  { what = "io", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/README.md?plain=1#L198-L212" },
-  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/installation.md?plain=1#L7-L17" },
-  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/installation.md?plain=1#L213" },
-  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/CHANGELOG.md?plain=1#L2025-L2032" },
-  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/portfolio-and-brokers.md?plain=1#L290-L296" },
-  { what = "orders", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L195-L217" },
-  { what = "orders", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/README.md?plain=1#L853" },
-  { what = "integrations", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/pyproject.toml?plain=1#L47-L48" },
-  { what = "integrations", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/pyproject.toml?plain=1#L183-L188" },
-  { what = "notes", url = "https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L261" },
-  { what = "notes", url = "https://github.com/microsoft/qlib/blob/54355232463878d2eebb91fe0ee5fa7fa1f5976c/LICENSE?plain=1#L1" },
+  { what = "language", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/pyproject.toml?plain=1#L1-L7" },
+  { what = "language", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/README.md?plain=1#L43-L45" },
+  { what = "language", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/desktop/electron/README.md?plain=1#L1-L4" },
+  { what = "runtime", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/installation.md?plain=1#L7-L15" },
+  { what = "runtime", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/pyproject.toml?plain=1#L5" },
+  { what = "runtime", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/installation.md?plain=1#L152" },
+  { what = "install", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/README.md?plain=1#L402-L406" },
+  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/pyproject.toml?plain=1#L103-L105" },
+  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/cli-and-api.md?plain=1#L452-L461" },
+  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/installation.md?plain=1#L94-L104" },
+  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/mcp.md?plain=1#L3-L5" },
+  { what = "interface", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/desktop/electron/README.md?plain=1#L1-L4" },
+  { what = "io", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/README.md?plain=1#L228-L242" },
+  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/installation.md?plain=1#L7-L17" },
+  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/installation.md?plain=1#L213" },
+  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/CHANGELOG.md?plain=1#L2135-L2142" },
+  { what = "keys", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/portfolio-and-brokers.md?plain=1#L2589-L2595" },
+  { what = "orders", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L194-L216" },
+  { what = "orders", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/README.md?plain=1#L883" },
+  { what = "integrations", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/pyproject.toml?plain=1#L48-L49" },
+  { what = "integrations", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/pyproject.toml?plain=1#L201-L206" },
+  { what = "notes", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L256" },
+  { what = "notes", url = "https://github.com/microsoft/qlib/blob/8a165037314818e6d6b93dc165841e5582063a74/LICENSE?plain=1#L1" },
 ]
 notes = "Live broker trading is experimental and unverified against a real account. Desktop build is unofficial. Alpha Zoo ports Qlib Alpha158 formulas, labelled Apache-2.0 though Qlib is MIT."
 verification = "docs"
@@ -581,7 +581,7 @@ steps = [
 ]
 gaps = "Not run end to end by us. Feeding FinRobot's runs into promptfoo tests and Langfuse traces is your work: neither project documents it. Record each filing's acceptance time, not the fetch time, and check the generated text against the computed numbers."
 links = [
-  { label = "FinRobot V2 depends on edgartools", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/6950e9a712ec76f382b7bc34c017077a742b6fad/finrobot_desktop/pyproject.toml?plain=1#L40" },
+  { label = "FinRobot V2 depends on edgartools", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/pyproject.toml?plain=1#L40" },
   { label = "promptfoo's Langfuse integration", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/site/docs/integrations/langfuse.md?plain=1#L6-L38" },
 ]
 

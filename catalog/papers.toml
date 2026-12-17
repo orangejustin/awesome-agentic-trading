@@ -1061,3 +1061,137 @@ category = "agent-forecast"
 kind = "model"
 read = "abstract"
 summary = "Foundation model for financial time-series forecasting, trained on large-scale financial data across domains and sampling frequencies; reports robust zero-shot performance ahead of state-of-the-art methods."
+
+[[paper]]
+arxiv = "2607.27853"
+title = "FinanceHarness: Autonomous Financial Deep Research Framework"
+first_author = "Yijia Xiao"
+n_authors = 11
+published = "2026-07-30"
+updated = "2026-08-07"
+layer = "application"
+category = "app-research"
+kind = "system"
+read = "abstract"
+summary = "Framework that automates financial deep research end to end (data and environment setup, the agent loop, reward modeling) with finance tools and practitioner-guided workflows, plus FinanceGym, a point-in-time benchmark of thesis-driven questions graded by rubrics with pre- and post-cutoff criteria. With the same open-weight backbone the harness raises the rubric score from 25.3% to 32.4%; expert review passes 82% of the benchmark. Limit: Even with a frontier model the best FinanceGym score stays below 45%, and the gain is shown on one unnamed backbone in the abstract."
+# Group D: nine papers for catalog/papers.toml (none already listed; grep of catalog/ for each id found nothing).
+# arXiv API (export.arxiv.org) is blocked from this sandbox: titles, author counts and dates come from the arXiv
+# abstract pages (WebFetch, cached copies) and the PDF watermarks via alphaXiv. Run tools/verify.py before merge
+# (see report.md: page dates and PDF watermark dates differ by 0-4 days for several papers).
+
+[[paper]]
+arxiv = "2611.11657"
+title = "Inside the Trading Loop: Markets, Models, and Moves with LLM Agents"
+first_author = "Renee Jia"
+n_authors = 4
+published = "2026-11-10"
+updated = "2026-11-10"
+layer = "agent"
+category = "agent-multi"
+kind = "system"
+read = "partial"
+summary = "Hybrid trading system: LLM company-news and macro analysts report to a coordinator that sets stock weights and cash, on top of momentum portfolio construction and rule-based execution. Its broker-recorded paper account returned 34.5% against 14.4% for SPY from 11 March to 28 August 2026, with a 26.8% maximum drawdown against 6.3%. Limit: the recorded account ran on deterministic fallbacks throughout, so its curve does not measure LLM-directed trading, and a constant 5% cash reserve with no model calls comes close to the LLM's cash sizing."
+
+[[paper]]
+arxiv = "2612.09395"
+title = "TradeCraft: What Decision Processes Set Profitable Trading Agents Apart?"
+first_author = "Zhengnan Guo"
+n_authors = 6
+published = "2026-12-08"
+updated = "2026-12-08"
+layer = "harness"
+category = "harness-bench"
+kind = "benchmark"
+read = "partial"
+summary = "Benchmark that runs 7 frontier models in 3 general agent harnesses (Claude Code, Codex, OpenClaw) as stock allocators on 100 S&P 100 companies, plus Credo, which learns process rubrics by contrasting trajectories that saw the same market but ended differently. The best harness differs by model (OpenClaw for Claude Opus 4.8, Codex for GPT 5.6 Sol, Claude Code for Hy3). Limit: a momentum baseline's mean annualized return (11.62%, wide interval) is above every agent system's, though agents beat it on the normalized score; and the LLM judges score their own model family higher, so process scores depend on the judge."
+
+[[paper]]
+arxiv = "2611.38503"
+title = "Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree"
+first_author = "Qiyu Zhang"
+n_authors = 1
+published = "2026-12-01"
+updated = "2026-12-01"
+layer = "harness"
+category = "harness-robustness"
+kind = "study"
+read = "partial"
+summary = "Tests whether Claude, Gemini and DeepSeek err independently, on a live ledger of daily calls on 24 large US stocks: their errors correlate at 0.96, so three models act as about 1.03 voters, and a role-split policy looks different when scored per call than as a dollar portfolio. Limit: every result is in sample, since the rules were built on the same ledger; the portfolio alpha comes from MU and AMD and turns to -8% a year without them."
+
+[[paper]]
+arxiv = "2610.30113"
+title = "Quant-Arena: Benchmarking LLM Agents for Quantitative Trading Research"
+first_author = "Houde Qian"
+n_authors = 12
+published = "2026-10-22"
+updated = "2026-10-22"
+layer = "harness"
+category = "harness-bench"
+kind = "benchmark"
+read = "full"
+summary = "Benchmark and public leaderboard where models build features from raw A-share Level-2 data, revise on 2022-2023 feedback with at most five evaluations, then freeze one strategy for a sealed 2024 test under costs and simulated market impact. Across 38 configurations of nine models, the best by score (GPT-6 Astra) gains mainly by holding cash, and only one configuration beats the equal-weight market. Limit: one market and one test year; the leaderboard's top entry is Kepler-1, a proprietary strategy from the authors' company."
+
+[[paper]]
+arxiv = "2611.37610"
+title = "AutoAlphaBench: Can an Agent Find Alpha that Survives the Future?"
+first_author = "Kangcheng Deng"
+n_authors = 10
+published = "2026-11-27"
+updated = "2026-12-02"
+layer = "harness"
+category = "harness-bench"
+kind = "benchmark"
+read = "full"
+summary = "Benchmark for factor-discovery agents in four settings, from a supplied hypothesis to agents choosing their own, scored on held-out factor quality, diversity and portfolio results. Rankings shift when agents choose: Opus 5.5 goes from first with supplied hypotheses to last when free, and seeing earlier proposals raises diversity but lowers mean quality. Limit: held-out Sharpe is below development Sharpe in all 26 campaigns with both, and the setting comparisons are descriptive on one market and period."
+
+[[paper]]
+arxiv = "2609.33470"
+title = "LiveOption: Evaluating LLM Agents in Structured Option Trading with Nonlinear Payoffs"
+first_author = "Haochen Luo"
+n_authors = 7
+published = "2026-09-29"
+updated = "2026-10-27"
+layer = "harness"
+category = "harness-bench"
+kind = "benchmark"
+read = "partial"
+summary = "Option-trading evaluation for LLM agents on QFinZero, with portfolio-overlay, earnings and SPY 0DTE suites and metrics from action validity to outcome. Across eight models, median returns are negative in every earnings and 0DTE case and overlays add no risk-adjusted edge over passive equity. Limit: one selected rollout per model and case, 2025 data only, and five assets per overlay mandate."
+
+[[paper]]
+arxiv = "2611.24845"
+title = "Vibe-Trading: Towards Agent-Native Trading"
+first_author = "Haozhe Wu"
+n_authors = 3
+published = "2026-11-19"
+updated = "2026-11-19"
+layer = "application"
+category = "app-funds"
+kind = "platform"
+read = "partial"
+summary = "Design paper of the Vibe-Trading workspace: every result keeps its source, time scope, configuration and producing run, research records are versioned, and an explicit authority gate separates research from live execution; the code is vibe-trading. Limit: the evaluation is four tool-use trials on two synthetic tasks (option pricing, VaR), 24 fixed evidence claims and boundary regression tests; it reports no market results."
+
+[[paper]]
+arxiv = "2611.04555"
+title = "CosmosAlpha: Multi-Relational Graph Search with Pareto-Guided Exploration for LLM-Driven Alpha Mining"
+first_author = "Zhan-He Wang"
+n_authors = 5
+published = "2026-11-04"
+updated = "2026-11-30"
+layer = "application"
+category = "app-alpha"
+kind = "method"
+read = "partial"
+summary = "LLM formulaic alpha mining that links factors in a graph by lineage, expression similarity and exposure correlation and picks parents by Pareto trade-offs of quality, fertility and diversity; it has the best mean rank over seven metrics on CSI 300 and CSI 500. Limit: A-shares only, and the margins are small, e.g. CSI 300 IC 0.0324 against 0.0320 for the handcrafted Alpha158 library, which still leads RankICIR on CSI 500."
+
+[[paper]]
+arxiv = "2512.23515"
+title = "Alpha-R1: Alpha Screening with LLM Reasoning via Reinforcement Learning"
+first_author = "Zuoyou Jiang"
+n_authors = 9
+published = "2025-12-29"
+updated = "2026-09-07"
+layer = "application"
+category = "app-alpha"
+kind = "method"
+read = "partial"
+summary = "LLM trained with GRPO on realized portfolio returns to pick, from a candidate pool, the factors whose text description fits a description of the current market; reports 47.87% annualized on the S&P 500 and 40.57% on the CSI 300 in 2025. Limit: one 12-month test window and a bounded, pre-screened candidate pool, as the authors state."

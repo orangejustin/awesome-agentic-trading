@@ -5,7 +5,7 @@
 # `reviewed` is the day someone last checked for events to add; update it after each scouting round, even when
 # nothing qualified, so the home page says how fresh the timeline is.
 
-reviewed = "2026-12-09"
+reviewed = "2026-12-17"
 
 [[milestone]]
 date = "2020-11-19"
@@ -102,6 +102,14 @@ title_zh = "FINRA 监管报告专门讨论 AI 智能体"
 why = "A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability). Harness design became a compliance question."
 why_zh = "美国监管机构定义了 AI 智能体并列出机构必须监督的风险（自主性、权限、可审计性），让 Harness 设计变成合规问题。"
 link = "https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai"
+
+[[milestone]]
+date = "2026-03-30"
+title = "Public launches a preview of trading Agents"
+title_zh = "Public 推出交易 Agents 预览版"
+why = "A broker put agents inside its own app: set up in conversation, they watch market data and indicators, trade equities, crypto and single-leg options, and move cash between accounts, reporting each step by notification. Agent and broker became one product; general release followed on 2026-08-05."
+why_zh = "券商把智能体直接放进自家 App：用户通过对话设置，智能体盯行情和技术指标，交易股票、加密资产和单腿期权，还能在账户之间调拨资金，每一步都用通知告知用户。智能体和券商成了同一个产品；2026-08-05 正式开放。"
+link = "https://public.com/ai-agents/change-log"
 
 [[milestone]]
 date = "2026-05-27"

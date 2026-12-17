@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->96 repositories (82 open source · 7 mixed or restricted license · 7 license unclear) · 79 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->116 repositories (98 open source · 7 mixed or restricted license · 11 license unclear) · 89 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
 
 <p align="center">
   <b><a href="#start-here">Start here</a></b> &nbsp;·&nbsp;
@@ -65,11 +65,11 @@ Data, Agent and Execution form the pipeline (see, think, act). The Harness wraps
 <!-- gen:stack -->
 | Layer | The question it answers | Repos | Papers | Articles |
 |---|---|---|---|---|
-| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 22 | 6 | 7 |
-| [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 12 | 25 | 3 |
-| [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 18 | 3 | 13 |
-| [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 24 | 30 | 16 |
-| [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 20 | 8 | 10 |
+| [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 26 | 6 | 7 |
+| [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 12 | 26 | 3 |
+| [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 26 | 3 | 13 |
+| [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 28 | 35 | 16 |
+| [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 24 | 12 | 10 |
 <!-- /gen:stack -->
 
 Each topic below shows up to five picks, one line each. Every repository, its main limit, the commit we checked and the lines behind each mark are on the layer pages. General quant libraries with no agent interface are out of scope; [awesome-quant](https://github.com/wilsonfreitas/awesome-quant) covers them.
@@ -79,7 +79,7 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 <!-- gen:directory -->
 ### 1. Data layer: what the agent sees
 
-[All 22 repositories, with limits and evidence →](layers/data.md)
+[All 26 repositories, with limits and evidence →](layers/data.md)
 
 #### Market, macro and crypto data
 
@@ -92,11 +92,11 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 #### News, filings and options flow
 
 - [edgartools](https://github.com/dgunning/edgartools) — SEC EDGAR filings as typed Python objects and DataFrames, with an MCP server for agents.
-- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server) — Community MCP server for Financial Modeling Prep: 267 tools, including insider, Senate and House trades.
+- [FinBERT](https://github.com/ProsusAI/finBERT) [❓](https://github.com/ProsusAI/finBERT/blob/3b4bfed383a8bb6b013db2f1ce9c766ff5100d24/LICENSE) — BERT fine-tuned to label financial sentences positive, negative or neutral.
 - [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp) — Unusual Whales' official MCP server: options flow, dark pool, Greek exposure, congress and insider trades.
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) — CLI that gives a coding agent read access to X, Reddit, Xiaohongshu, Xueqiu, video subtitles and more.
 - [OpenCLI](https://github.com/jackwener/OpenCLI) — Browser-automation CLI that turns websites into JSON commands for agents, through your logged-in Chrome.
-- [1 more →](layers/data.md#news-and-web-text)
+- [3 more →](layers/data.md#news-and-web-text)
 
 #### Data servers for agents (MCP)
 
@@ -105,7 +105,7 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 - [Massive MCP Server](https://github.com/massive-com/mcp_massive) — First-party MCP server exposing the Massive (formerly Polygon.io) market-data API.
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp) — MCP server giving LLM clients Yahoo Finance prices, statements, options and news.
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server) — EODHD's MCP server: 88 tools for global EOD, intraday and tick prices, fundamentals, news and macro.
-- [3 more →](layers/data.md#data-servers-for-agents-mcp)
+- [5 more →](layers/data.md#data-servers-for-agents-mcp)
 
 #### Datasets and data validation
 
@@ -118,10 +118,12 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp) — CoinMarketCap's hosted MCP: crypto quotes, market metrics, technical analysis, news and trending narratives, with an API key.
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp) — Dune's hosted MCP: find tables, then write and run DuneSQL over decoded on-chain data, paid for in API credits.
 - [Glassnode MCP Server](https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server) — Glassnode's hosted MCP, in beta: on-chain metrics for crypto assets, with 30 days of history when used without a key.
+- [Kalshi MCP Server](https://docs.kalshi.com/getting_started/mcp) — Kalshi's hosted MCP: prediction-market prices, rules and order books, plus your positions once signed in; it places no orders.
 - [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/) — Quiver Quantitative's hosted MCP: congressional trades, lobbying, government contracts and Polymarket odds; insider and 13F data on the higher plan.
 - [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server) — Twelve Data's hosted MCP: prices, technical indicators, fundamentals, ETFs, news and filings, signed in with a Twelve Data account.
+- [Upstox MCP](https://upstox.com/developer/api-documentation/mcp-integration) — Upstox's hosted MCP: read-only access to holdings, orders, positions, mutual funds and funds; it cannot trade.
 
-IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
+IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, Tradier MCP and Webull Cloud MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
 
 ### 2. Agent layer: how it thinks
 
@@ -144,37 +146,41 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and
 
 #### Decisions, risk and learned policies
 
-- [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55) — Deep reinforcement learning library and tutorials for stock trading environments.
-- [quant-agent](https://github.com/yebof/quant-agent) [⚡](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11) — Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits.
+- [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/f99a934d06d30f4816c2d06b4fcf79ce76081f60/README.md?plain=1#L64) — Deep reinforcement learning library and tutorials for stock trading environments.
+- [quant-agent](https://github.com/yebof/quant-agent) [⚡](https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/config/settings.yaml#L9-L11) — Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits.
 - [TradeMemory Protocol](https://github.com/mnemox-ai/tradememory-protocol) [⚡](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/cli.py#L80-L93) — Trade memory plus a pre-trade brake that refuses agent orders breaking your own limits before Alpaca sees them.
 
 ### 3. Execution layer: how it acts
 
-[All 18 repositories, with limits and evidence →](layers/execution.md)
+[All 26 repositories, with limits and evidence →](layers/execution.md)
 
 #### Broker and venue tools for agents
 
 - [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L16-L22) — Unified API for 100+ crypto exchanges, now with an official MCP server built around guardrails.
-- [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/7fdeb737b1c584db84fe368005b7f6630d114e3c/README.md?plain=1#L200-L204) — Gives an AI agent a crypto wallet and onchain actions: transfers, swaps, payments.
+- [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/0d52c8da0e55102e6159892a92876d36ba61d76d/README.md?plain=1#L200-L204) — Gives an AI agent a crypto wallet and onchain actions: transfers, swaps, payments.
 - [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/9daa38cc41d2327467b8dd83cceb06b457074cbc/README.md?plain=1#L245-L258) — MCP server letting LLM clients query market data and place Alpaca orders.
-- [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L314-L317) — Kraken's CLI and MCP server: live orders, funding and a built-in paper engine at live prices.
+- [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/README.md?plain=1#L116-L118) — Kraken's CLI and MCP server: live orders, funding and a built-in paper engine at live prices.
 - [Polymarket MCP Server](https://github.com/caiovicentino/polymarket-mcp-server) [⚡](https://github.com/caiovicentino/polymarket-mcp-server/blob/c81ac99980b2afab21a2d739614bebc56c6f0532/README.md?plain=1#L184-L195) — MCP server exposing 45 tools for Polymarket discovery, trading and monitoring.
-- [10 more →](layers/execution.md#broker-and-venue-tools-for-agents)
+- [17 more →](layers/execution.md#broker-and-venue-tools-for-agents)
 
 #### Trading engines and order pipelines
 
 - [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L61) — Event-driven engine running the same strategy code in backtest and live.
-- [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L97) — Event-driven algorithmic trading engine for research, backtesting and live trading.
+- [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L97) — Event-driven algorithmic trading engine for research, backtesting and live trading.
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) [🔬](docs/teardowns/finrl-x.md) — Weight-centric pipeline that backtests target weights and sends them to a broker.
+- [Freqtrade](https://github.com/freqtrade/freqtrade) [⚡](https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/freqtrade/exchange/exchange.py#L1515) — Crypto trading bot with backtests, dry-run, REST API and Telegram control, and FreqAI including RL agents.
 
 #### Official broker MCPs (hosted, closed source)
 
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) — Interactive Brokers' hosted MCP: approve each order yourself, or let the agent trade inside a capped AI Partition.
+- [Public MCP (hosted)](https://public.com/mcp-trading) [⚡](https://public.com/mcp-trading) — Public's hosted MCP at mcp.public.com: live trades in US stocks, ETFs, options, crypto and bonds, not always confirmed one by one; separate from Public's open-source server that you run yourself.
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) — Robinhood's hosted MCP: trades only in a separate Agentic account, with an optional review step.
+- [Tradier MCP](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp) [⚡](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp) — Tradier's hosted MCP: quotes, option chains and account data, with stock, option and bracket orders on a paper or live account chosen by token.
+- [Webull Cloud MCP](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/) [⚡](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/) — Webull's hosted Cloud MCP: market data, account and watchlists; orders are instructions you confirm in the Webull app, unlike Webull's open-source server that you run yourself.
 
 ### 4. Harness layer: how you run, test and trust it
 
-[All 24 repositories, with limits and evidence →](layers/harness.md)
+[All 28 repositories, with limits and evidence →](layers/harness.md)
 
 #### Research environments and bias control
 
@@ -182,6 +188,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and
 - [Agentic Trading Lab](https://github.com/Open-Finance-Lab/AgenticTrading) [⚡](https://github.com/Open-Finance-Lab/AgenticTrading/blob/03f948ccebc6dfdcaa3a7a0a914b31ce92b07694/dashboard/backend/api/routers/robinhood_live.py#L1-L5) — Research platform to build, backtest and paper-trade LLM trading agents.
 - [TradeTrap](https://github.com/Yanlewen/TradeTrap) — Fault-injection toolkit testing LLM trading agents against attacks and data manipulation.
 - [FINSABER](https://github.com/waylonli/FINSABER) [⚡](https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/config.py#L75) — Bias-aware backtester for testing LLM investing strategies over decades and many symbols.
+- [PineTS (with pinets-cli)](https://github.com/LuxAlgo/PineTS) — Runs Pine Script indicators and strategies in Node or the browser; pinets-cli returns JSON to agents.
 
 #### Simulators and paper-trading gyms
 
@@ -189,16 +196,17 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and
 - [StockAgent](https://github.com/MingyuJ666/Stockagent) [❓](https://github.com/MingyuJ666/Stockagent/tree/e2a9c052b81694067b1dbed4ccf39be9ab7f392c) — Simulated stock exchange where LLM investors trade under external factors.
 - [polymarket-paper-trader](https://github.com/agent-next/polymarket-paper-trader) [📝](https://github.com/agent-next/polymarket-paper-trader/blob/55bb35b7956815c71f5fb58292b2d1e859abff05/README.md?plain=1#L13) — Paper-trading gym for agents on live Polymarket order books with MCP server.
 - [MarS](https://github.com/microsoft/MarS) — Order-level market simulator driven by a generative order model, from Microsoft.
-- [TwinMarket](https://github.com/FreedomIntelligence/TwinMarket) — LLM multi-agent stock market simulation with behavioral biases, a forum and social graph.
+- [QFinZero](https://github.com/CityU-MLO/qfinzero) — Self-hosted trading environment for LLM agents: time-locked data, news and a paper broker over MCP.
+- [1 more →](layers/harness.md#simulators-and-paper-trading-gyms)
 
 #### Benchmarks, arenas and forward records
 
-- [AI-Trader](https://github.com/HKUDS/AI-Trader) [📝](https://github.com/HKUDS/AI-Trader/blob/d03ff6c056b32ced735adf7c19ed8175adb1c8df/README.md?plain=1#L119) [❓](https://github.com/HKUDS/AI-Trader/blob/d03ff6c056b32ced735adf7c19ed8175adb1c8df/README.md?plain=1#L11) — Agent-native trading platform and live leaderboard where outside AI agents trade.
+- [AI-Trader](https://github.com/HKUDS/AI-Trader) [📝](https://github.com/HKUDS/AI-Trader/blob/666806ce8485c6ed63e4698b03068bd6482f7d86/README.md?plain=1#L122) [❓](https://github.com/HKUDS/AI-Trader/blob/666806ce8485c6ed63e4698b03068bd6482f7d86/README.md?plain=1#L11) — Agent-native trading platform and live leaderboard where outside AI agents trade.
 - [LLM Trading Lab](https://github.com/LuckyOne7777/LLM-Trading-Lab) [❓](https://github.com/LuckyOne7777/LLM-Trading-Lab/tree/589c92abe36616e3495cc46c05019d2c451c566f) — Logged six-month live experiment of ChatGPT managing a real-money micro-cap portfolio.
 - [PIXIU / FinBen](https://github.com/The-FinAI/PIXIU) — Open financial LLM FinMA with instruction data and FinBen evaluation suite.
 - [DeepFund](https://github.com/HKUSTDial/DeepFund) — Live arena benchmarking LLM fund managers on post-cutoff market data.
 - [StockBench](https://github.com/ChenYXxxx/stockbench) ⚪ — Backtest benchmark: an LLM agent runs a 20-stock Dow portfolio for months on post-2024 data.
-- [3 more →](layers/harness.md#benchmarks-arenas-and-forward-records)
+- [5 more →](layers/harness.md#benchmarks-arenas-and-forward-records)
 
 #### Agent harness: loops, evals, traces and state
 
@@ -211,7 +219,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and
 
 ### 5. Application layer: what you build with it
 
-[All 20 repositories, with limits and evidence →](layers/application.md)
+[All 24 repositories, with limits and evidence →](layers/application.md)
 
 #### Research desks and reports
 
@@ -220,25 +228,27 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and
 - [Dexter](https://github.com/virattt/dexter) [❓](https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md?plain=1#L190-L192) — Autonomous research agent that plans, calls financial-data tools, checks its own work and iterates.
 - [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) [🔬](docs/teardowns/finrobot.md) — Equity-research agent platform where code computes figures and LLMs write narrative.
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101) — Local workspace that gives Claude Code, Codex and other agents market tools and an approved order path.
-- [5 more →](layers/application.md#research-desks-and-reports)
+- [7 more →](layers/application.md#research-desks-and-reports)
 
 #### AI funds and portfolio managers
 
-- [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) [📝](https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L57) — LLM investor agents run paper funds on real market days, with historical backtest replay.
-- [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) [⚡](https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L196-L198) — Personal trading-agent stack (CLI, MCP, web): research, backtests with run cards and validation, paper accounts and a reconciling live runner.
+- [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) [📝](https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L57) — LLM investor agents run paper funds on real market days, with historical backtest replay.
+- [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) [⚡](https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L195-L197) — Personal trading-agent stack (CLI, MCP, web): research, backtests with run cards and validation, paper accounts and a reconciling live runner.
 - [TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) [📝](https://github.com/hsliuping/TradingAgents-CN/blob/7f7afac61695d599edb7b579af004c236d940aa2/README.md?plain=1#L106) [❓](https://github.com/hsliuping/TradingAgents-CN/blob/7f7afac61695d599edb7b579af004c236d940aa2/LICENSE) — Chinese A-share derivative of TradingAgents with web app, screening and paper trading.
-- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) [⚡](https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L124-L127) [❓](https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/LICENSE) — Self-hosted AI research, backtest and live-trading backend with an agent gateway and MCP server.
+- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) [⚡](https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/README.md?plain=1#L457) — Self-hosted AI research, backtest and live-trading backend with an agent gateway and MCP server.
+- [PRISM-INSIGHT](https://github.com/dragon1086/prism-insight) [⚡](https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/trading/domestic_stock_trading.py#L396-L403) — Multi-agent Korean and US stock analysis with Telegram reports and trading through Korea Investment & Securities.
 
 #### Alpha factories (automated quant research)
 
 - [RD-Agent](https://github.com/microsoft/RD-Agent) — Agent loop that proposes, implements and evaluates quant factor and model ideas.
 - [QuantaAlpha](https://github.com/QuantaAlpha/QuantaAlpha) [❓](https://github.com/QuantaAlpha/QuantaAlpha/blob/b7ceb27b1001261d7a95b209a963664ae1f8ab23/README.md?plain=1#L17) — LLM-driven evolutionary factor mining from research direction to backtested factors.
 - [AlphaGen](https://github.com/ICT-FinD-Lab/alphagen) [❓](https://github.com/ICT-FinD-Lab/alphagen/tree/259687e8f316994426416c530a94842a2fe6405e) — RL agent generating formulaic alpha factor sets on Qlib, with LLM module.
+- [Alpha-R1](https://github.com/FinStep-AI/Alpha-R1) [❓](https://github.com/FinStep-AI/Alpha-R1/blob/5a55d35c2efb9157b5d58f869d2c8c1afb511768/README_en.md?plain=1#L196-L198) — RL-trained Qwen3-8B that picks which Alpha101 factors to use from text on factors and the market.
+- [CosmosAlpha](https://github.com/wzhmtldswz/CosmosAlpha) — LLM alpha mining over a multi-relational factor graph, with an MCTS baseline in the same code.
 
 #### Prediction markets
 
-- [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot) [⚡](https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/5d7b70addcc61a1cc1f64f1025f3386888a210b7/README.md?plain=1#L212-L215) — Kalshi trading toolkit with an edge audit, MCP server and agent tools.
-- [Oracle3](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent) [⚡](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/8b2aa9901eeeb2ef5e4f349fbbe5e39b3e43eecb/README.md?plain=1#L24-L27) — Prediction-market agent toolkit for Kalshi and Polymarket with paper and live execution.
+- [Oracle3](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent) [⚡](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/aab8fd71bed86418ed446c4b40e2b390ecd91382/README.md?plain=1#L24-L27) — Prediction-market agent toolkit for Kalshi and Polymarket with paper and live execution.
 - [Kalshi Trading Bot CLI](https://github.com/OctagonAI/kalshi-trading-bot-cli) [⚡](https://github.com/OctagonAI/kalshi-trading-bot-cli/blob/fcba2ff115de7cf736b51a0b5611ee7ef709142e/README.md?plain=1#L189-L191) — CLI that estimates Kalshi market probabilities and sizes trades with fractional Kelly.
 <!-- /gen:directory -->
 
@@ -269,7 +279,7 @@ The timeline records events that changed how people build or judge agentic tradi
 - **2026-10** · [Alpaca brings paper trading to ChatGPT](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/): A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders.
 - **2026-07** · [Interactive Brokers opens its MCP server to any MCP client](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php): A global broker let any MCP-compatible agent connect to a client's account once the client authorizes it on the broker's own login screen. Each trade instruction still needs the client's review before it becomes an order.
 
-Last checked for new events 2026-12-09.
+Last checked for new events 2026-12-17.
 <!-- /gen:recent -->
 
 [Full timeline, from FinRL (2020) to today →](docs/milestones.md)

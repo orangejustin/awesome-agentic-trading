@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="授權條款：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->96 個倉庫（82 個開源 · 7 個混合或受限授權 · 7 個授權待確認）· 79 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->116 個倉庫（98 個開源 · 7 個混合或受限授權 · 11 個授權待確認）· 89 篇論文 · 49 篇文章與貼文 · 5 個深度拆解<!-- /gen:headline --> · <a href="#收錄原則">條目怎麼核查</a></sub></p>
 
 <p align="center">
   <b><a href="#從這裡開始">從這裡開始</a></b> &nbsp;·&nbsp;
@@ -75,11 +75,11 @@
 <!-- gen:stack -->
 | 層 | 回答的問題 | 倉庫 | 論文 | 文章 |
 |---|---|---|---|---|
-| [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 22 | 6 | 7 |
-| [2. Agent 層](layers/agent.md) | 看到訊號之後，它得出什麼結論，理由是什麼？ | 12 | 25 | 3 |
-| [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 18 | 3 | 13 |
-| [4. Harness 層](layers/harness.md) | 結果是真的嗎？一旦失效，我們能及時發現嗎？ | 24 | 30 | 16 |
-| [5. 應用層](layers/application.md) | 它替使用者端到端完成哪些工作？ | 20 | 8 | 10 |
+| [1. 資料層](layers/data.md) | 智慧體知道什麼？什麼時候知道的？ | 26 | 6 | 7 |
+| [2. Agent 層](layers/agent.md) | 看到訊號之後，它得出什麼結論，理由是什麼？ | 12 | 26 | 3 |
+| [3. 執行層](layers/execution.md) | 決策如何安全地變成成交？ | 26 | 3 | 13 |
+| [4. Harness 層](layers/harness.md) | 結果是真的嗎？一旦失效，我們能及時發現嗎？ | 28 | 35 | 16 |
+| [5. 應用層](layers/application.md) | 它替使用者端到端完成哪些工作？ | 24 | 12 | 10 |
 <!-- /gen:stack -->
 
 下面每個主題最多列五個專案，各佔一行。全部倉庫、每個倉庫最主要的限制、核驗用的 commit，以及每個標記依據的原文行，都在各層的分層頁上（英文）。沒有智慧體介面的通用量化庫不在收錄範圍內，可以看 [awesome-quant](https://github.com/wilsonfreitas/awesome-quant)。
@@ -91,7 +91,7 @@
 
 ### 1. 資料層：智慧體看到什麼
 
-[全部 22 個倉庫，附限制和證據 →](layers/data.md)
+[全部 26 個倉庫，附限制和證據 →](layers/data.md)
 
 <a name="market-macro-and-crypto-data"></a>
 
@@ -108,11 +108,11 @@
 #### 新聞、監管披露與期權資金流
 
 - [edgartools](https://github.com/dgunning/edgartools)：把 SEC EDGAR 公告轉成 Python 物件與 DataFrame，並提供面向智慧體的 MCP 服務。
-- [Financial Modeling Prep MCP Server](https://github.com/imbenrabi/Financial-Modeling-Prep-MCP-Server)：Financial Modeling Prep 的社群版 MCP 服務：267 個工具，含內部人交易和參眾兩院議員交易。
+- [FinBERT](https://github.com/ProsusAI/finBERT) [❓](https://github.com/ProsusAI/finBERT/blob/3b4bfed383a8bb6b013db2f1ce9c766ff5100d24/LICENSE)：在金融文字上微調的 BERT，把句子判為正面、負面或中性。
 - [Unusual Whales MCP (official)](https://github.com/unusual-whales/unusual-whales-official-mcp)：Unusual Whales 官方 MCP 服務：期權資金流、暗池成交、希臘值敞口、國會議員和內部人交易。
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach)：讓程式設計智慧體讀取 X、Reddit、小紅書、雪球、影片字幕等平臺的命令列工具。
 - [OpenCLI](https://github.com/jackwener/OpenCLI)：把網站變成 JSON 命令的瀏覽器自動化命令列，透過已登入的 Chrome 為智慧體取數。
-- [另有 1 個 →](layers/data.md#news-and-web-text)
+- [另有 3 個 →](layers/data.md#news-and-web-text)
 
 <a name="data-servers-for-agents-mcp"></a>
 
@@ -123,7 +123,7 @@
 - [Massive MCP Server](https://github.com/massive-com/mcp_massive)：Massive（原 Polygon.io）行情 API 的官方 MCP 伺服器。
 - [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp)：為 LLM 客戶端提供 Yahoo Finance 資料的 MCP 伺服器。
 - [EODHD MCP Server](https://github.com/EodHistoricalData/EODHD-MCP-Server)：EODHD 的 MCP 服務：88 個工具，覆蓋全球日線、分鐘線與逐筆行情、基本面、新聞和宏觀。
-- [另有 3 個 →](layers/data.md#data-servers-for-agents-mcp)
+- [另有 5 個 →](layers/data.md#data-servers-for-agents-mcp)
 
 <a name="datasets-and-data-validation"></a>
 
@@ -140,10 +140,12 @@
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp)：CoinMarketCap 官方託管的 MCP：加密資產報價、市場指標、技術分析、新聞和熱門敘事，需要 API key。
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp)：Dune 官方託管的 MCP：查詢資料表，對解碼後的鏈上資料編寫並執行 DuneSQL，按 API 額度計費。
 - [Glassnode MCP Server](https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server)：Glassnode 官方託管的 MCP（測試版）：加密資產的鏈上指標，不用 key 時只有 30 天歷史。
+- [Kalshi MCP Server](https://docs.kalshi.com/getting_started/mcp)：Kalshi 官方託管的 MCP：預測市場的價格、規則和訂單簿，登入後還能讀自己的持倉；不能下單。
 - [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/)：Quiver Quantitative 官方託管的 MCP：國會議員交易、遊說、政府合約和 Polymarket 賠率；內部人交易和 13F 資料要更高一檔的方案。
 - [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server)：Twelve Data 官方託管的 MCP：價格、技術指標、基本面、ETF、新聞和監管文件，用 Twelve Data 帳戶登入。
+- [Upstox MCP](https://upstox.com/developer/api-documentation/mcp-integration)：Upstox 官方託管的 MCP：唯讀訪問持倉、訂單、頭寸、共同基金和資金；不能交易。
 
-IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，列在[執行層](#3-execution-layer-how-it-acts)。
+IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinhood Trading MCP、Tradier MCP、Webull Cloud MCP 也屬於這一層，列在[執行層](#3-execution-layer-how-it-acts)。
 
 <a name="2-agent-layer-how-it-thinks"></a>
 
@@ -174,47 +176,51 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 
 #### 買賣決策、風控與學習型策略
 
-- [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55)：面向股票交易環境的深度強化學習庫與教程。
-- [quant-agent](https://github.com/yebof/quant-agent) [⚡](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11)：按交易時段定時執行的美股多智慧體交易系統，入場止損和股數由程式碼計算，LLM 的離場決定受程式碼規則限制。
+- [FinRL](https://github.com/AI4Finance-Foundation/FinRL) [⚡](https://github.com/AI4Finance-Foundation/FinRL/blob/f99a934d06d30f4816c2d06b4fcf79ce76081f60/README.md?plain=1#L64)：面向股票交易環境的深度強化學習庫與教程。
+- [quant-agent](https://github.com/yebof/quant-agent) [⚡](https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/config/settings.yaml#L9-L11)：按交易時段定時執行的美股多智慧體交易系統，入場止損和股數由程式碼計算，LLM 的離場決定受程式碼規則限制。
 - [TradeMemory Protocol](https://github.com/mnemox-ai/tradememory-protocol) [⚡](https://github.com/mnemox-ai/tradememory-protocol/blob/cb599bd3614560435670a7afaee44d1bb62ec507/src/tradememory/proxy/cli.py#L80-L93)：交易記憶加下單前剎車，智慧體的訂單只要超出你設的限制，就在送到 Alpaca 之前被攔下。
 
 <a name="3-execution-layer-how-it-acts"></a>
 
 ### 3. 執行層：智慧體如何下單
 
-[全部 18 個倉庫，附限制和證據 →](layers/execution.md)
+[全部 26 個倉庫，附限制和證據 →](layers/execution.md)
 
 <a name="broker-and-venue-tools-for-agents"></a>
 
 #### 券商與交易場所工具
 
 - [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L16-L22)：統一接入 100 多家加密貨幣交易所的 API，現在還帶一個圍繞安全護欄設計的官方 MCP 服務。
-- [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/7fdeb737b1c584db84fe368005b7f6630d114e3c/README.md?plain=1#L200-L204)：為 AI 智慧體提供加密錢包與鏈上操作：轉帳、兌換、支付。
+- [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/0d52c8da0e55102e6159892a92876d36ba61d76d/README.md?plain=1#L200-L204)：為 AI 智慧體提供加密錢包與鏈上操作：轉帳、兌換、支付。
 - [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/9daa38cc41d2327467b8dd83cceb06b457074cbc/README.md?plain=1#L245-L258)：讓 LLM 客戶端查詢行情並透過 Alpaca 下單的 MCP 伺服器。
-- [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/671cdd7f1483409f7b45554725f2a07ac5abd33f/README.md?plain=1#L314-L317)：Kraken 官方命令列與 MCP 服務：實盤下單、出入金，並內建按即時價格成交的模擬引擎。
+- [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/README.md?plain=1#L116-L118)：Kraken 官方命令列與 MCP 服務：實盤下單、出入金，並內建按即時價格成交的模擬引擎。
 - [Polymarket MCP Server](https://github.com/caiovicentino/polymarket-mcp-server) [⚡](https://github.com/caiovicentino/polymarket-mcp-server/blob/c81ac99980b2afab21a2d739614bebc56c6f0532/README.md?plain=1#L184-L195)：提供 45 個 Polymarket 交易與監控工具的 MCP 伺服器。
-- [另有 10 個 →](layers/execution.md#broker-and-venue-tools-for-agents)
+- [另有 17 個 →](layers/execution.md#broker-and-venue-tools-for-agents)
 
 <a name="trading-engines-and-order-pipelines"></a>
 
 #### 交易引擎與下單流程
 
 - [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L61)：事件驅動引擎，同一份策略程式碼既能回測也能實盤。
-- [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/5871a1d2832b2e604d65060abce3ecd5d9a14c6a/readme.md?plain=1#L97)：用於研究、回測與實盤交易的事件驅動交易引擎。
+- [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L97)：用於研究、回測與實盤交易的事件驅動交易引擎。
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) [🔬](docs/teardowns/finrl-x.md)：圍繞目標權重的流水線：既能回測目標權重，也能把它們發給券商下單。
+- [Freqtrade](https://github.com/freqtrade/freqtrade) [⚡](https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/freqtrade/exchange/exchange.py#L1515)：加密貨幣交易機器人：回測、dry-run、REST API 和 Telegram 控制，FreqAI 裡帶強化學習智慧體。
 
 <a name="official-broker-mcps-hosted-closed-source"></a>
 
 #### 券商官方 MCP（託管、閉源）
 
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：盈透證券官方託管的 MCP：每筆訂單由你自己審批，或者讓智慧體在有資金上限的 AI 分區裡自主交易。
+- [Public MCP (hosted)](https://public.com/mcp-trading) [⚡](https://public.com/mcp-trading)：Public 官方託管的 MCP（mcp.public.com）：實盤交易美股、ETF、期權、加密資產和債券，不一定逐筆確認；和 Public 開源、需要自己執行的伺服器是兩回事。
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：Robinhood 官方託管的 MCP：只在單獨的 Agentic 帳戶裡交易，下單前可以先審核。
+- [Tradier MCP](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp) [⚡](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp)：Tradier 官方託管的 MCP：報價、期權鏈和帳戶資料，可下股票、期權和括號單；模擬還是實盤由 token 決定。
+- [Webull Cloud MCP](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/) [⚡](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/)：Webull 官方託管的 Cloud MCP：行情、帳戶和自選股；下單隻生成指令，要在 Webull App 裡確認，這一點和 Webull 開源、需要自己執行的伺服器不同。
 
 <a name="4-harness-layer-how-you-run-test-and-trust-it"></a>
 
 ### 4. Harness 層：如何執行、測試並信任它
 
-[全部 24 個倉庫，附限制和證據 →](layers/harness.md)
+[全部 28 個倉庫，附限制和證據 →](layers/harness.md)
 
 <a name="research-environments-and-bias-control"></a>
 
@@ -224,6 +230,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 - [Agentic Trading Lab](https://github.com/Open-Finance-Lab/AgenticTrading) [⚡](https://github.com/Open-Finance-Lab/AgenticTrading/blob/03f948ccebc6dfdcaa3a7a0a914b31ce92b07694/dashboard/backend/api/routers/robinhood_live.py#L1-L5)：研究平臺：搭建 LLM 交易智慧體，回測，再做模擬交易。
 - [TradeTrap](https://github.com/Yanlewen/TradeTrap)：面向 LLM 交易智慧體的故障注入測試工具。
 - [FINSABER](https://github.com/waylonli/FINSABER) [⚡](https://github.com/waylonli/FINSABER/blob/e72c26206d08de2ffeab736b96878109f144040f/rl_traders/finrl/config.py#L75)：針對偏差設計的回測框架，在數十年、多標的上檢驗 LLM 投資策略。
+- [PineTS (with pinets-cli)](https://github.com/LuxAlgo/PineTS)：在 Node 或瀏覽器裡執行 Pine Script 指標和策略；pinets-cli 把結果以 JSON 返回給智慧體。
 
 <a name="simulators-and-paper-trading-gyms"></a>
 
@@ -233,18 +240,19 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 - [StockAgent](https://github.com/MingyuJ666/Stockagent) [❓](https://github.com/MingyuJ666/Stockagent/tree/e2a9c052b81694067b1dbed4ccf39be9ab7f392c)：LLM 投資者在模擬股票交易所中交易。
 - [polymarket-paper-trader](https://github.com/agent-next/polymarket-paper-trader) [📝](https://github.com/agent-next/polymarket-paper-trader/blob/55bb35b7956815c71f5fb58292b2d1e859abff05/README.md?plain=1#L13)：基於 Polymarket 即時訂單簿的智慧體模擬交易環境。
 - [MarS](https://github.com/microsoft/MarS)：微軟的訂單級市場模擬器，由生成式訂單模型驅動。
-- [TwinMarket](https://github.com/FreedomIntelligence/TwinMarket)：LLM 多智慧體股市模擬，帶行為偏差、論壇和社交網路。
+- [QFinZero](https://github.com/CityU-MLO/qfinzero)：自託管的 LLM 交易環境：帶時間鎖的行情、新聞和模擬券商，透過 MCP 呼叫。
+- [另有 1 個 →](layers/harness.md#simulators-and-paper-trading-gyms)
 
 <a name="benchmarks-arenas-and-forward-records"></a>
 
 #### 基準、競技場與前向記錄
 
-- [AI-Trader](https://github.com/HKUDS/AI-Trader) [📝](https://github.com/HKUDS/AI-Trader/blob/d03ff6c056b32ced735adf7c19ed8175adb1c8df/README.md?plain=1#L119) [❓](https://github.com/HKUDS/AI-Trader/blob/d03ff6c056b32ced735adf7c19ed8175adb1c8df/README.md?plain=1#L11)：供外部 AI 智慧體註冊和交易的平臺，帶即時排行榜。
+- [AI-Trader](https://github.com/HKUDS/AI-Trader) [📝](https://github.com/HKUDS/AI-Trader/blob/666806ce8485c6ed63e4698b03068bd6482f7d86/README.md?plain=1#L122) [❓](https://github.com/HKUDS/AI-Trader/blob/666806ce8485c6ed63e4698b03068bd6482f7d86/README.md?plain=1#L11)：供外部 AI 智慧體註冊和交易的平臺，帶即時排行榜。
 - [LLM Trading Lab](https://github.com/LuckyOne7777/LLM-Trading-Lab) [❓](https://github.com/LuckyOne7777/LLM-Trading-Lab/tree/589c92abe36616e3495cc46c05019d2c451c566f)：ChatGPT 管理真實資金微盤股組合的六個月實盤記錄。
 - [PIXIU / FinBen](https://github.com/The-FinAI/PIXIU)：開源金融 LLM FinMA 及 FinBen 評測套件。
 - [DeepFund](https://github.com/HKUSTDial/DeepFund)：即時競技場：用模型截止日之後的行情評測 LLM 基金經理。
 - [StockBench](https://github.com/ChenYXxxx/stockbench) ⚪：回測基準：LLM 智慧體用 2024 年之後的資料連續數月管理 20 只道指成分股組合。
-- [另有 3 個 →](layers/harness.md#benchmarks-arenas-and-forward-records)
+- [另有 5 個 →](layers/harness.md#benchmarks-arenas-and-forward-records)
 
 <a name="agent-harness-loops-evals-traces-and-state"></a>
 
@@ -261,7 +269,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 
 ### 5. 應用層：用它做出什麼
 
-[全部 20 個倉庫，附限制和證據 →](layers/application.md)
+[全部 24 個倉庫，附限制和證據 →](layers/application.md)
 
 <a name="research-desks-and-reports"></a>
 
@@ -272,16 +280,17 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 - [Dexter](https://github.com/virattt/dexter) [❓](https://github.com/virattt/dexter/blob/534f6be455523c5926eba72bdaf4f914555be5c9/README.md?plain=1#L190-L192)：自主投研智慧體：拆解問題、呼叫金融資料工具、自查並迭代。
 - [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot) [🔬](docs/teardowns/finrobot.md)：股票研究智慧體平臺：數字由程式碼算，文字由 LLM 寫。
 - [OpenAlice](https://github.com/TraderAlice/OpenAlice) [⚡](https://github.com/TraderAlice/OpenAlice/blob/91a316db2da9c6e4d15a9911c3d66e97af07fd24/README.md?plain=1#L98-L101)：本地工作臺：讓 Claude Code、Codex 等智慧體用上行情工具和需人工批准的下單流程。
-- [另有 5 個 →](layers/application.md#research-desks-and-reports)
+- [另有 7 個 →](layers/application.md#research-desks-and-reports)
 
 <a name="ai-funds-and-portfolio-managers"></a>
 
 #### AI 基金與組合管理
 
-- [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) [📝](https://github.com/virattt/ai-hedge-fund/blob/5c553b5222044f6a5527bd377b4104c50ee0ad28/README.md?plain=1#L57)：LLM 投資者智慧體按真實交易日執行模擬基金，也能回放歷史做回測。
-- [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) [⚡](https://github.com/HKUDS/Vibe-Trading/blob/bd7b97d2cfba43e4675c153cef7ecc3479b5a79e/guides/capabilities.md?plain=1#L196-L198)：個人交易智慧體全棧（CLI、MCP、Web）：投研、帶執行卡與驗證的回測、模擬帳戶，以及會對帳的實盤執行器。
+- [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) [📝](https://github.com/virattt/ai-hedge-fund/blob/4b9a91e472baa05fe7c6fed0804fee8370b2fdb0/README.md?plain=1#L57)：LLM 投資者智慧體按真實交易日執行模擬基金，也能回放歷史做回測。
+- [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) [⚡](https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L195-L197)：個人交易智慧體全棧（CLI、MCP、Web）：投研、帶執行卡與驗證的回測、模擬帳戶，以及會對帳的實盤執行器。
 - [TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) [📝](https://github.com/hsliuping/TradingAgents-CN/blob/7f7afac61695d599edb7b579af004c236d940aa2/README.md?plain=1#L106) [❓](https://github.com/hsliuping/TradingAgents-CN/blob/7f7afac61695d599edb7b579af004c236d940aa2/LICENSE)：面向 A 股的 TradingAgents 社群衍生框架。
-- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) [⚡](https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/README.md?plain=1#L124-L127) [❓](https://github.com/OpenByteInc/QuantDinger/blob/08da2f48bcc63e82d22f8a1c95fee007ef9318e4/LICENSE)：自託管的 AI 研究、回測與實盤交易後端，帶智慧體閘道器和 MCP 服務。
+- [QuantDinger](https://github.com/OpenByteInc/QuantDinger) [⚡](https://github.com/OpenByteInc/QuantDinger/blob/f9d7eba29f4c748a78bd2c1a02184e86ecb18a9f/README.md?plain=1#L457)：自託管的 AI 研究、回測與實盤交易後端，帶智慧體閘道器和 MCP 服務。
+- [PRISM-INSIGHT](https://github.com/dragon1086/prism-insight) [⚡](https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/trading/domestic_stock_trading.py#L396-L403)：多智慧體分析韓股和美股，推送 Telegram 報告，並透過韓國投資證券（KIS）下單。
 
 <a name="alpha-factories-automated-quant-research"></a>
 
@@ -290,13 +299,14 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 - [RD-Agent](https://github.com/microsoft/RD-Agent)：提出、實現並評估量化因子與模型的智慧體迴圈。
 - [QuantaAlpha](https://github.com/QuantaAlpha/QuantaAlpha) [❓](https://github.com/QuantaAlpha/QuantaAlpha/blob/b7ceb27b1001261d7a95b209a963664ae1f8ab23/README.md?plain=1#L17)：LLM 驅動的進化式因子挖掘框架。
 - [AlphaGen](https://github.com/ICT-FinD-Lab/alphagen) [❓](https://github.com/ICT-FinD-Lab/alphagen/tree/259687e8f316994426416c530a94842a2fe6405e)：基於 Qlib 的強化學習公式化因子生成框架。
+- [Alpha-R1](https://github.com/FinStep-AI/Alpha-R1) [❓](https://github.com/FinStep-AI/Alpha-R1/blob/5a55d35c2efb9157b5d58f869d2c8c1afb511768/README_en.md?plain=1#L196-L198)：用 RL 訓練的 Qwen3-8B，根據因子和市場的文字描述挑選要啟用的 Alpha101 因子。
+- [CosmosAlpha](https://github.com/wzhmtldswz/CosmosAlpha)：在多關係因子圖上做 LLM 因子挖掘，同一套程式碼裡帶 MCTS 基線。
 
 <a name="prediction-markets"></a>
 
 #### 預測市場
 
-- [Kalshi AI Trading Bot](https://github.com/ryanfrigo/kalshi-ai-trading-bot) [⚡](https://github.com/ryanfrigo/kalshi-ai-trading-bot/blob/5d7b70addcc61a1cc1f64f1025f3386888a210b7/README.md?plain=1#L212-L215)：Kalshi 交易工具包，帶優勢審計、MCP 服務和智慧體工具。
-- [Oracle3](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent) [⚡](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/8b2aa9901eeeb2ef5e4f349fbbe5e39b3e43eecb/README.md?plain=1#L24-L27)：Kalshi 和 Polymarket 預測市場的智慧體工具包，支援模擬和實盤執行。
+- [Oracle3](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent) [⚡](https://github.com/YichengYang-Ethan/oracle3-prediction-market-agent/blob/aab8fd71bed86418ed446c4b40e2b390ecd91382/README.md?plain=1#L24-L27)：Kalshi 和 Polymarket 預測市場的智慧體工具包，支援模擬和實盤執行。
 - [Kalshi Trading Bot CLI](https://github.com/OctagonAI/kalshi-trading-bot-cli) [⚡](https://github.com/OctagonAI/kalshi-trading-bot-cli/blob/fcba2ff115de7cf736b51a0b5611ee7ef709142e/README.md?plain=1#L189-L191)：估算 Kalshi 市場機率並以分數 Kelly 定倉的 CLI。
 <!-- /gen:directory -->
 
@@ -334,7 +344,7 @@ IBKR AI Integration (official MCP)、Robinhood Trading MCP 也屬於這一層，
 - **2026-10** · [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/)：券商在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。下單權限按模式分開，實盤外掛不能提交、修改或撤銷訂單。
 - **2026-07** · [盈透證券向任意 MCP 客戶端開放 MCP 服務](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php)：全球性券商允許任何相容 MCP 的智慧體接入客戶帳戶，前提是客戶在券商自己的登入頁上授權。每條交易指令仍要客戶審核後才會變成訂單。
 
-最近一次檢查更新：2026-12-09。
+最近一次檢查更新：2026-12-17。
 <!-- /gen:recent -->
 
 [完整時間線：從 FinRL（2020）到今天 →](docs/milestones.zh-TW.md)
