@@ -3,7 +3,7 @@
 
 [← 首页](../README.zh-CN.md) · [English](milestones.md)
 
-改变了大家搭建或评判交易智能体方式的事件：论文、协议、评测、监管和券商开放都算，不只是下单。每条写明它为什么重要。链接指向一手来源；只有媒体报道的，会在条目里注明。最近一次检查更新：2026-12-09。
+改变了大家搭建或评判交易智能体方式的事件：论文、协议、评测、监管和券商开放都算，不只是下单。每条写明它为什么重要。链接指向一手来源；只有媒体报道的，会在条目里注明。最近一次检查更新：2026-12-17。
 
 | 时间 | 事件 | 为什么重要 |
 |---|---|---|
@@ -19,6 +19,7 @@
 | 2025-07 | [Claude for Financial Services 发布](https://www.anthropic.com/news/claude-for-financial-services) | 一家前沿模型公司把金融工作流和接主流数据商的 MCP 连接器打包在一起，投研智能体调一次工具就能拿到有授权的数据。 |
 | 2025-10 | [Alpha Arena：大模型公开用真金白银交易](https://x.com/jay_azhang/status/1979312946154033227) | 六个模型各持 1 万美元，公开自主交易加密永续合约；Qwen 3 MAX 于 2025-11-03 位列第一。实盘记录由此进入大众视野，也让人看到单次运行有多短。 |
 | 2025-12 | [FINRA 监管报告专门讨论 AI 智能体](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai) | 美国监管机构定义了 AI 智能体并列出机构必须监督的风险（自主性、权限、可审计性），让 Harness 设计变成合规问题。 |
+| 2026-03 | [Public 推出交易 Agents 预览版](https://public.com/ai-agents/change-log) | 券商把智能体直接放进自家 App：智能体盯行情和技术指标，交易股票、加密资产和单腿期权，还能在账户之间调拨资金，并通过通知让用户随时了解情况。智能体和券商成了同一个产品；2026-08-05 正式开放。 |
 | 2026-05 | [Robinhood 向智能体开放实盘交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 大型零售券商通过 MCP 向第三方智能体开放官方下单通道，配有隔离账户、交易预览和紧急停止。下单权限成了产品功能。 |
 | 2026-07 | [盈透证券向任意 MCP 客户端开放 MCP 服务](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php) | 全球性券商允许任何兼容 MCP 的智能体接入客户账户，前提是客户在券商自己的登录页上授权。每条交易指令仍要客户审核后才会变成订单。 |
 | 2026-10 | [Alpaca 在 ChatGPT 里开放模拟交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | 券商在通用聊天应用里开放模拟下单和只读的实盘账户。下单权限按模式分开，实盘插件不能提交、修改或撤销订单。 |

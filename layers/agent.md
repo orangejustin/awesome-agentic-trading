@@ -11,7 +11,7 @@
 
 **Open gap.** Architecture comparisons rarely control for spend: a design that makes eleven model calls per decision is usually compared with rule-based baselines, not with one call to the same model at the same budget.
 
-12 repos · 25 papers · 3 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official service a broker or data provider runs, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
+12 repos · 26 papers · 3 articles and posts. Legend: 🟢 active · 🟡 slowing · ⚪ dormant (last commit within 90 days, within a year, or older, counted from the check date) · 💤 declared unmaintained · ⚡ can place real orders · 📝 paper trading only · 🧩 open core with proprietary parts · 🔒 source-available, restricted · ❓ license unclear · 🧰 general-purpose tool applied here · 🏢 official service a broker or data provider runs, hosted and closed source · 📖 read in full · 🗂️ machine-extracted [method card](../docs/cards/index.md) · 🔖 abstract only. Marks on a row link to the lines that support them, at the commit we checked.
 
 ## Contents
 
@@ -28,7 +28,7 @@
 
 | Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
 |---|---|---|---|---|---|---|---|
-| [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT) | Open financial LLM project with data pipelines and LoRA fine-tuning recipes | Researchers fine-tuning LLMs for finance NLP tasks | 🟢 active, last commit 2026-11-18 | [`MIT`](https://github.com/AI4Finance-Foundation/FinGPT/blob/464916bdf91afaaecb5a504aee1b2a66bc444653/LICENSE) | none | [2026-12-06 @ `464916b`](https://github.com/AI4Finance-Foundation/FinGPT/tree/464916bdf91afaaecb5a504aee1b2a66bc444653) | A model and data project; no trading-performance claim checked |
+| [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT) | Open financial LLM project with data pipelines and LoRA fine-tuning recipes | Researchers fine-tuning LLMs for finance NLP tasks | 🟢 active, last commit 2026-12-15 | [`MIT`](https://github.com/AI4Finance-Foundation/FinGPT/blob/f45ebb2accc4f7d60359fa4e9966cf59a910af53/LICENSE) | none | [2026-12-17 @ `f45ebb2`](https://github.com/AI4Finance-Foundation/FinGPT/tree/f45ebb2accc4f7d60359fa4e9966cf59a910af53) | A model and data project; no trading-performance claim checked |
 | [Qwen DianJin](https://github.com/aliyun/qwen-dianjin) | Alibaba Cloud hub for finance reasoning models, datasets and benchmarks | Researchers evaluating or building LLMs for financial tasks | 🟢 active, last commit 2026-11-09 | [`MIT + Apache-2.0 sub-projects`](https://github.com/aliyun/qwen-dianjin/blob/a626b083c1c3ff776a88c3c684ec0e186e622c62/LICENSE) | none | [2026-11-10 @ `a626b08`](https://github.com/aliyun/qwen-dianjin/tree/a626b083c1c3ff776a88c3c684ec0e186e622c62) | A research hub, not a trading system; sub-projects have separate READMEs and licenses |
 
 ### Multi-agent decision architectures
@@ -49,13 +49,13 @@
 
 | Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
 |---|---|---|---|---|---|---|---|
-| [FinRL](https://github.com/AI4Finance-Foundation/FinRL) | Deep reinforcement learning library and tutorials for stock trading environments | Researchers applying deep RL to portfolio trading simulations | 🟢 active, last commit 2026-11-27 | [`MIT`](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/LICENSE) | ⚡ live [1](https://github.com/AI4Finance-Foundation/FinRL/blob/d08e638dc7cafd374a631d48573ad354b37687ad/README.md?plain=1#L55) | [2026-12-06 @ `d08e638`](https://github.com/AI4Finance-Foundation/FinRL/tree/d08e638dc7cafd374a631d48573ad354b37687ad) | Teaching-oriented RL environments with basic Alpaca live trading; FinRL-X is the production successor |
+| [FinRL](https://github.com/AI4Finance-Foundation/FinRL) | Deep reinforcement learning library and tutorials for stock trading environments | Researchers applying deep RL to portfolio trading simulations | 🟢 active, last commit 2026-12-15 | [`MIT`](https://github.com/AI4Finance-Foundation/FinRL/blob/f99a934d06d30f4816c2d06b4fcf79ce76081f60/LICENSE) | ⚡ live [1](https://github.com/AI4Finance-Foundation/FinRL/blob/f99a934d06d30f4816c2d06b4fcf79ce76081f60/README.md?plain=1#L64) | [2026-12-17 @ `f99a934`](https://github.com/AI4Finance-Foundation/FinRL/tree/f99a934d06d30f4816c2d06b4fcf79ce76081f60) | Teaching-oriented RL environments with basic Alpaca live trading; FinRL-X is the production successor |
 
 ### Trade decisions and signals
 
 | Project | What it does | Suits | Activity | License | Orders | Checked | Key limit |
 |---|---|---|---|---|---|---|---|
-| [quant-agent](https://github.com/yebof/quant-agent) | Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits | Builders who want an LLM swing trader with explicit exit and risk rules | 🟢 active, last commit 2026-10-23 | [`MIT`](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/LICENSE) | ⚡ live [1](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/config/settings.yaml#L9-L11) [2](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/pipeline.py#L357-L361) [3](https://github.com/yebof/quant-agent/blob/8508d3901baca04b5c88f81a664a66135cabdf01/src/execution/broker.py#L1214) | [2026-12-09 @ `8508d39`](https://github.com/yebof/quant-agent/tree/8508d3901baca04b5c88f81a664a66135cabdf01) | Sends Alpaca orders (paper by default); no backtest code in the repo; a note in its own config shows it trailing SPY |
+| [quant-agent](https://github.com/yebof/quant-agent) | Scheduled multi-agent US-equity trader whose entry stops and share counts are computed in code, with code limits on the LLM's exits | Builders who want an LLM swing trader with explicit exit and risk rules | 🟢 active, last commit 2026-12-12 | [`MIT`](https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/LICENSE) | ⚡ live [1](https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/config/settings.yaml#L9-L11) [2](https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/src/pipeline.py#L370-L374) [3](https://github.com/yebof/quant-agent/blob/beb4f6b4ea3e843e83b3016a702d629251dc2dd9/src/execution/broker.py#L1438) | [2026-12-17 @ `beb4f6b`](https://github.com/yebof/quant-agent/tree/beb4f6b4ea3e843e83b3016a702d629251dc2dd9) | Sends Alpaca orders (paper by default); no backtest code in the repo; a note in its own config shows it trailing SPY |
 
 ### Risk and sizing
 
@@ -76,7 +76,9 @@
 Listed in their primary layer; they also ship working code for this one.
 
 - [Agentic Trading Lab](https://github.com/Open-Finance-Lab/AgenticTrading) — Research platform to build, backtest and paper-trade LLM trading agents. *Primary: [Harness layer](harness.md).*
+- [Alpha-R1](https://github.com/FinStep-AI/Alpha-R1) — RL-trained Qwen3-8B that picks which Alpha101 factors to use from text on factors and the market. *Primary: [Application layer](application.md).*
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) — Weight-centric pipeline that backtests target weights and sends them to a broker. *Primary: [Execution layer](execution.md).*
+- [Freqtrade](https://github.com/freqtrade/freqtrade) — Crypto trading bot with backtests, dry-run, REST API and Telegram control, and FreqAI including RL agents. *Primary: [Execution layer](execution.md).*
 - [PIXIU / FinBen](https://github.com/The-FinAI/PIXIU) — Open financial LLM FinMA with instruction data and FinBen evaluation suite. *Primary: [Harness layer](harness.md).*
 - [Trading-R1](https://github.com/TauricResearch/Trading-R1) — Terminal research agent with market-data, web and valuation tools, PDF reports and scheduled briefs. *Primary: [Application layer](application.md).*
 
@@ -110,6 +112,7 @@ Repositories that exist and are often cited but do not yet hold the system's cod
 | [AlphaAgents: Large Language Model based Multi-Agents for Equity Portfolio Constructions](https://arxiv.org/abs/2508.11152) | Tianjiao Zhao et al., 2025 | 🗂️ [card](../docs/cards/2508.11152.md) | Team of role-based LLM agents that analyze stocks for equity research and portfolio construction, evaluated on stock picks under different risk tolerances. |
 | [QuantHarness: Price-Driven Multi-Agent LLMs for High-Frequency Trading](https://arxiv.org/abs/2509.09995) | Fei Xiong et al., 2025 | 🗂️ [card](../docs/cards/2509.09995.md) | QuantHarness (earlier QuantAgent): four agents (indicator, pattern, trend, risk) for high-frequency trading, tested on nine instruments at 1-hour and 4-hour horizons. The GitHub repo still uses the QuantAgent name. |
 | [Trade in Minutes! Rationality-Driven Agentic System for Quantitative Financial Trading](https://arxiv.org/abs/2510.04787) | Zifan Song et al., 2025 | 🗂️ [card](../docs/cards/2510.04787.md) | TiMi: multi-agent system that separates strategy development from minute-level deployment, so LLM inference is not needed on every tick; tested on 200+ trading pairs. |
+| [Inside the Trading Loop: Markets, Models, and Moves with LLM Agents](https://arxiv.org/abs/2611.11657) | Renee Jia et al., 2026 | 📖 partial | Hybrid trading system: LLM company-news and macro analysts report to a coordinator that sets stock weights and cash, on top of momentum portfolio construction and rule-based execution. Its broker-recorded paper account returned 34.5% against 14.4% for SPY from 11 March to 28 August 2026, with a 26.8% maximum drawdown against 6.3%. Limit: the recorded account ran on deterministic fallbacks throughout, so its curve does not measure LLM-directed trading, and a constant 5% cash reserve with no model calls comes close to the LLM's cash sizing. |
 
 ### Single agents, memory and reflection
 

@@ -148,3 +148,13 @@ note = "Checked 2026-12-09 at a27ee14: community MCP server for the Unusual Whal
 repo = "Nasdaq/data-link-python"
 reason = "stale"
 note = "Checked 2026-12-09 at 431094f: Python client for the Nasdaq Data Link API (MIT) with no agent interface and no commits since 2022-08-29."
+
+[[excluded]]
+repo = "ryanfrigo/kalshi-ai-trading-bot"
+reason = "referral"
+note = "Listed until 2026-12-17. Checked 2026-12-17 at 69f676c: the README opens with a Kalshi referral link (line 7), puts Railway and Kalshi referral buttons at the top (lines 10-14, marked as referral links) and repeats them at lines 70 and 270. The 2026-12-12 rewrite also removed docs/TRACK_RECORD.md and the project's own forward 'no measured edge' verdict, the audit the listing was based on. Losing that audit decided it: referral links alone, outside the run path and beside many neutral links, are stated as a limit instead (see freqtrade)."
+
+[[excluded]]
+repo = "veighna-global/vnpy_evo"
+reason = "quant-library"
+note = "Checked 2026-12-17 at 3dc5991: the core module for running the VeighNa (vnpy) trading platform on crypto markets (MIT), with exchange gateways, an event engine, REST, WebSocket and RPC clients and a charting module; no LLM component or agent interface. No commits since 2024-12-16."

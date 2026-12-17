@@ -5,13 +5,13 @@ Every LLM or agentic trading system, however it is marketed, is some arrangement
 <!-- gen:layer-counts -->
 | Layer | Repos (primary) | Repos (any layer) | Papers | Articles |
 |---|---|---|---|---|
-| [1. Data layer](../layers/data.md) | 22 | 34 | 6 | 7 |
-| [2. Agent layer](../layers/agent.md) | 12 | 16 | 25 | 3 |
-| [3. Execution layer](../layers/execution.md) | 18 | 27 | 3 | 13 |
-| [4. Harness layer](../layers/harness.md) | 24 | 35 | 30 | 16 |
-| [5. Application layer](../layers/application.md) | 20 | 21 | 8 | 10 |
+| [1. Data layer](../layers/data.md) | 26 | 46 | 6 | 7 |
+| [2. Agent layer](../layers/agent.md) | 12 | 18 | 26 | 3 |
+| [3. Execution layer](../layers/execution.md) | 26 | 37 | 3 | 13 |
+| [4. Harness layer](../layers/harness.md) | 28 | 40 | 35 | 16 |
+| [5. Application layer](../layers/application.md) | 24 | 25 | 12 | 10 |
 | Surveys (span the stack) | | | 7 | |
-| **Total** | **96** | | **79** | **49** |
+| **Total** | **116** | | **89** | **49** |
 <!-- /gen:layer-counts -->
 
 ![The five layers](../assets/stack.svg)

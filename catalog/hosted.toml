@@ -18,13 +18,13 @@ provider = "Interactive Brokers"
 url = "https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133"
 layers = ["data", "execution"]
 orders = "live"
-checked = "2026-12-09"
+checked = "2026-12-17"
 reads = "Positions, balances, open orders, trade history, margin and market data for one authorized account, through certified connectors (Claude, ChatGPT and others) or any MCP client as a custom connector."
 reads_zh = "一个已授权账户的持仓、余额、未成交订单、交易历史、保证金和行情；可通过 Claude、ChatGPT 等平台的认证连接器接入，也可在任意 MCP 客户端里作为自定义连接器接入。"
-order_path = "Two modes. Review & Approve: the agent only drafts instructions and the account holder submits each order. Autonomous Trading: the agent places orders without per-order approval inside an AI Partition funded with at most 10% of equity (a cap never below $1,000 or above $25,000, lifetime across all partitions), with optional limits on order value, orders per hour and a value floor."
-order_path_zh = "两种模式。Review & Approve：智能体只起草指令，每一笔订单由账户持有人自己提交。Autonomous Trading：智能体在 AI 分区里不经逐单审批直接下单，分区注资上限为净值的 10%（该上限不低于 1,000 美元、不高于 25,000 美元，按所有分区终身累计），可另设单笔金额、每小时下单数和净值下限。"
-limit = "Closed, hosted service. Autonomous Trading is only for individual non-margin accounts that pass a qualification test, and switching it off does not cancel pending orders."
-limit_zh = "闭源的托管服务。Autonomous Trading 只开放给通过资格测试的个人非保证金账户；关掉它不会撤销已挂出的订单。"
+order_path = "Two modes. Review & Approve: the agent only drafts instructions and the account holder submits each order. Autonomous Trading: the agent places orders without per-order approval inside a cash-only AI Partition; transfers into partitions are capped at 25% of account equity (the cap is never below $1,000 or above $100,000, counted as a monthly total across all partitions, and trading losses do not reset it), with optional limits on order value, orders per hour and a value floor."
+order_path_zh = "两种模式。Review & Approve：智能体只起草指令，每一笔订单由账户持有人自己提交。Autonomous Trading：智能体在只能用现金的 AI 分区里不经逐单审批直接下单。转入分区的资金最多为账户净值的 25%（该上限不低于 1,000 美元、不高于 100,000 美元，按所有分区每月累计，交易亏损不会让额度恢复），可另设单笔金额、每小时下单数和净值下限。"
+limit = "Closed, hosted service. Autonomous Trading is only for individual accounts (not IRA-type, advisor-linked or IBKR Lite) that have been connected for 14 days and made 10 Review & Approve trades on 3 days, or that pass a knowledge check; the partition cannot use margin or sell short, and switching it off does not cancel pending orders."
+limit_zh = "闭源的托管服务。Autonomous Trading 只开放给个人账户（不含 IRA 类税优账户、顾问关联账户和 IBKR Lite），且要已连接满 14 天、在 Review & Approve 模式下分 3 天完成 10 笔交易，或通过知识测验；分区不能用保证金，也不能卖空；关掉它不会撤销已挂出的订单。"
 sources = [
   { what = "data", url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/6-1-26.php" },
   { what = "data", url = "https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php" },
@@ -153,4 +153,115 @@ sources = [
   { what = "data", url = "https://twelvedata.com/docs/ai/mcp-server" },
   { what = "limit", url = "https://twelvedata.com/pricing.md" },
   { what = "limit", url = "https://github.com/twelvedata/mcp/tree/debf61a496cd132d8f5745fb21878010b1cb2700" },
+]
+
+
+[[service]]
+id = "kalshi-mcp"
+brief = "Kalshi's hosted MCP: prediction-market prices, rules and order books, plus your positions once signed in; it places no orders"
+brief_zh = "Kalshi 官方托管的 MCP：预测市场的价格、规则和订单簿，登录后还能读自己的持仓；不能下单"
+name = "Kalshi MCP Server"
+provider = "Kalshi"
+url = "https://docs.kalshi.com/getting_started/mcp"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-17"
+reads = "Kalshi prediction markets and Perpetuals: market search, prices, rules and order books without an account; after an OAuth sign-in, positions, fills and settlements, and price alerts that use the account's notification settings."
+reads_zh = "Kalshi 的预测市场和 Perpetuals：不用账户就能搜索市场、看价格、规则和订单簿；用 OAuth 登录后，还能读持仓、成交和结算，并设置价格提醒（沿用账户的通知设置）。"
+limit = "It does not place or cancel orders, transfer funds or save trade drafts: market links send you to Kalshi to submit each order yourself. Portfolio tools need a client that supports Kalshi's OAuth sign-in, and Kalshi products are not available in all jurisdictions."
+limit_zh = "不能下单或撤单，不能转账，也不能保存交易草稿；市场链接会跳回 Kalshi，每笔订单都由你自己提交。持仓类工具要求客户端支持 Kalshi 的 OAuth 登录；Kalshi 的产品并非所有司法辖区都能用。"
+sources = [
+  { what = "data", url = "https://docs.kalshi.com/getting_started/mcp" },
+  { what = "data", url = "https://kalshi.com/pro/updates/kalshi-mcp-server" },
+  { what = "limit", url = "https://docs.kalshi.com/getting_started/mcp" },
+  { what = "limit", url = "https://kalshi.com/pro/updates/kalshi-mcp-server" },
+]
+
+[[service]]
+id = "public-mcp"
+brief = "Public's hosted MCP at mcp.public.com: live trades in US stocks, ETFs, options, crypto and bonds, not always confirmed one by one; separate from Public's open-source server that you run yourself"
+brief_zh = "Public 官方托管的 MCP（mcp.public.com）：实盘交易美股、ETF、期权、加密资产和债券，不一定逐笔确认；和 Public 开源、需要自己运行的服务器是两回事"
+name = "Public MCP (hosted)"
+provider = "Public"
+url = "https://public.com/mcp-trading"
+layers = ["data", "execution"]
+orders = "live"
+checked = "2026-12-17"
+reads = "Account data of the connected Public brokerage account, such as holdings, performance, sector exposure and P&L, through Claude, ChatGPT, Perplexity and other clients, signed in with OAuth (an API key for Muse and Grok)."
+reads_zh = "所连 Public 券商账户的数据，比如持仓、业绩、行业敞口和盈亏；可通过 Claude、ChatGPT、Perplexity 等客户端接入，用 OAuth 登录（Muse 和 Grok 用 API key）。"
+order_path = "Connecting authorizes the agent to place trades on the user's behalf, and Public's terms say trades may be executed without the user's direct input on each transaction. The setup guide tells users to review preflight details before confirming; Public recommends a dedicated brokerage account for MCP and automated trading. No paper mode is described."
+order_path_zh = "接入即授权智能体代用户下单。Public 的条款写明，交易可能由智能体执行，不需要用户对每笔交易直接操作。接入指南提醒用户在确认前看清下单前的预检信息；Public 建议给 MCP 和自动化交易单开一个券商账户。页面没有提到模拟盘。"
+limit = "Real money in US securities markets only, and the user bears all risk of the agent's trades, which count as authorized by the user. The pages state no per-order caps, spending limits or read-only mode."
+limit_zh = "只用真钱，且只限美国证券市场；智能体下的单视为用户授权，风险全部由用户承担。页面没有写单笔上限、消费限额或只读模式。"
+sources = [
+  { what = "data", url = "https://public.com/mcp-trading" },
+  { what = "data", url = "https://public.com/api/docs/templates/hosted-mcp" },
+  { what = "orders", url = "https://public.com/mcp-trading" },
+  { what = "orders", url = "https://public.com/api/docs/templates/hosted-mcp" },
+  { what = "limit", url = "https://public.com/mcp-trading" },
+]
+
+[[service]]
+id = "webull-cloud-mcp"
+brief = "Webull's hosted Cloud MCP: market data, account and watchlists; orders are instructions you confirm in the Webull app, unlike Webull's open-source server that you run yourself"
+brief_zh = "Webull 官方托管的 Cloud MCP：行情、账户和自选股；下单只生成指令，要在 Webull App 里确认，这一点和 Webull 开源、需要自己运行的服务器不同"
+name = "Webull Cloud MCP"
+provider = "Webull"
+url = "https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/"
+layers = ["data", "execution"]
+orders = "live"
+checked = "2026-12-17"
+reads = "Market data matching the user's Webull App permissions, account information, portfolio insights and watchlists, through a managed endpoint added as a connector in a supported AI client, with nothing to install."
+reads_zh = "与用户 Webull App 权限一致的行情、账户信息、组合分析和自选股；在支持的 AI 客户端里把托管端点添加为连接器即可，无需安装。"
+order_path = "For users with trading enabled, the order tools only generate trade instructions, and each one requires confirmation in the Webull App or desktop client."
+order_path_zh = "开通了交易权限的用户，下单工具也只生成交易指令，每一条都要在 Webull App 或桌面端确认。"
+limit = "OpenAPI market-data subscriptions cannot be used with Cloud MCP; real-time or advanced data such as options must be subscribed in the Webull App. The page names no regions; users choose which of their accounts (cash, margin, IRA, futures) to authorize."
+limit_zh = "OpenAPI 的行情订阅不能用在 Cloud MCP 上；实时或高级数据（比如期权）要在 Webull App 里另行订阅。页面没有说明开放的地区；用户自选授权哪些账户（现金、保证金、IRA、期货）。"
+sources = [
+  { what = "data", url = "https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/" },
+  { what = "orders", url = "https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/" },
+  { what = "limit", url = "https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/" },
+]
+
+[[service]]
+id = "tradier-mcp"
+brief = "Tradier's hosted MCP: quotes, option chains and account data, with stock, option and bracket orders on a paper or live account chosen by token"
+brief_zh = "Tradier 官方托管的 MCP：报价、期权链和账户数据，可下股票、期权和括号单；模拟还是实盘由 token 决定"
+name = "Tradier MCP"
+provider = "Tradier"
+url = "https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp"
+layers = ["data", "execution"]
+orders = "live"
+checked = "2026-12-17"
+reads = "Real-time quotes, option chains with Greeks, historical data, company profiles and the market calendar; balances, positions, gain/loss reports, order history and watchlists for the user's accounts; and Tradier's documentation."
+reads_zh = "实时报价、带 Greeks 的期权链、历史数据、公司资料和交易日历；用户账户的余额、持仓、盈亏报告、订单历史和自选股；以及 Tradier 的文档。"
+order_path = "22 tools include placing equity, single-leg option, multi-leg option, OCO, OTO and OTOCO orders and cancelling orders. The pages describe no confirmation step before an order is sent. A production API token trades the live account; PAPER_TRADING set to true uses the paper account included with every Tradier account."
+order_path_zh = "22 个工具里包括下股票单、单腿和多腿期权单、OCO、OTO、OTOCO 单以及撤单。页面没有提到下单前的确认步骤。用生产环境的 API token 就是实盘；把 PAPER_TRADING 设为 true 则用每个 Tradier 账户都带的模拟账户。"
+limit = "Needs a Tradier account and a personal access token, which can trade real money; nothing on the pages describes a per-order approval or caps. Every tool parameter is typed as a string, and some optional parameters are marked required."
+limit_zh = "需要 Tradier 账户和个人 access token，这个 token 能动真钱；页面没有提到逐单审批或额度上限。所有工具参数都按字符串传，有些可选参数被标成了必填。"
+sources = [
+  { what = "data", url = "https://tradier.com/individuals/mcp-server" },
+  { what = "data", url = "https://tradier.com/company/press/Tradier-Launches-MCP-Service-LLM-Powered-Trading" },
+  { what = "orders", url = "https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp" },
+  { what = "orders", url = "https://tradier.com/individuals/mcp-server" },
+  { what = "limit", url = "https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp" },
+]
+
+[[service]]
+id = "upstox-mcp"
+brief = "Upstox's hosted MCP: read-only access to holdings, orders, positions, mutual funds and funds; it cannot trade"
+brief_zh = "Upstox 官方托管的 MCP：只读访问持仓、订单、头寸、共同基金和资金；不能交易"
+name = "Upstox MCP"
+provider = "Upstox"
+url = "https://upstox.com/developer/api-documentation/mcp-integration"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-17"
+reads = "Read-only account data from the user's Upstox account: holdings, orders, positions, mutual funds, funds and profile, linked by OAuth."
+reads_zh = "用户 Upstox 账户的只读数据：持仓、订单、头寸、共同基金、资金和个人资料，通过 OAuth 关联。"
+limit = "Cannot place orders, modify positions or execute trades. The connection must be re-authorized every day, and it needs an active, non-dormant Upstox trading account; connecting is free."
+limit_zh = "不能下单、改仓或执行交易。连接每天都要重新授权；需要一个处于活跃状态（非休眠）的 Upstox 交易账户；接入免费。"
+sources = [
+  { what = "data", url = "https://upstox.com/developer/api-documentation/mcp-integration" },
+  { what = "limit", url = "https://upstox.com/developer/api-documentation/mcp-integration" },
 ]

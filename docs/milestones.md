@@ -3,7 +3,7 @@
 
 [← Home](../README.md) · [简体中文](milestones.zh-CN.md)
 
-Events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. Each entry says why it matters. Links go to the primary source; where only the press reported it, the entry says so. Last checked for new events 2026-12-09.
+Events that changed how people build or judge agentic trading systems: papers, protocols, benchmarks, regulation and broker access, not only order execution. Each entry says why it matters. Links go to the primary source; where only the press reported it, the entry says so. Last checked for new events 2026-12-17.
 
 | When | Event | Why it matters |
 |---|---|---|
@@ -19,6 +19,7 @@ Events that changed how people build or judge agentic trading systems: papers, p
 | 2025-07 | [Claude for Financial Services](https://www.anthropic.com/news/claude-for-financial-services) | A frontier lab packaged finance workflows with MCP connectors to major data vendors. For a research agent, licensed data became one tool call away. |
 | 2025-10 | [Alpha Arena: LLMs trade real money in public](https://x.com/jay_azhang/status/1979312946154033227) | Six models with $10K each traded crypto perpetuals autonomously in public; Qwen 3 MAX finished first on 2025-11-03. It made live records mainstream, and showed how short one run is. |
 | 2025-12 | [FINRA addresses AI agents in its oversight report](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai) | A US regulator defined AI agents and listed the risks firms must supervise (autonomy, authority, auditability). Harness design became a compliance question. |
+| 2026-03 | [Public launches a preview of trading Agents](https://public.com/ai-agents/change-log) | A broker put agents inside its own app: they watch market data and indicators, trade equities, crypto and single-leg options, and move cash between accounts, keeping users informed by notification. Agent and broker became one product; general release followed on 2026-08-05. |
 | 2026-05 | [Robinhood opens live trading to agents](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | A large retail broker gave third-party agents official order access through MCP, with a ring-fenced account, order previews and kill switches. Order authority became a product feature. |
 | 2026-07 | [Interactive Brokers opens its MCP server to any MCP client](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php) | A global broker let any MCP-compatible agent connect to a client's account once the client authorizes it on the broker's own login screen. Each trade instruction still needs the client's review before it becomes an order. |
 | 2026-10 | [Alpaca brings paper trading to ChatGPT](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | A broker offered paper orders and read-only live accounts inside a general chat app. Order authority is split by mode: the live plugin cannot submit, modify or cancel orders. |

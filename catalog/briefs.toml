@@ -281,14 +281,6 @@ tagline_zh = "基于 Qlib 的强化学习公式化因子生成框架"
 audience_zh = "挖掘公式化 Alpha 因子的量化研究者"
 limit_zh = "仓库没有 LICENSE 文件；核心是强化学习，LLM 模块是后来加的"
 
-[kalshi-ai-trading-bot]
-tagline = "Kalshi trading toolkit with an edge audit, MCP server and agent tools"
-audience = "Developers building or auditing agents for Kalshi prediction markets"
-limit = "Own forward verdict over 55 trades reports no measured edge"
-tagline_zh = "Kalshi 交易工具包，带优势审计、MCP 服务和智能体工具"
-audience_zh = "为 Kalshi 预测市场构建或审计代理的开发者"
-limit_zh = "项目自己用 55 笔前向交易得出的结论是测不出优势，而且账户里混有人工交易"
-
 [fintool]
 tagline = "Rust CLI suite giving agents per-venue trading binaries plus market data"
 audience = "Developers building agents that trade on crypto and prediction venues"
@@ -308,10 +300,10 @@ limit_zh = "任务得分高，不代表实际交易表现好"
 [oracle3]
 tagline = "Prediction-market agent toolkit for Kalshi and Polymarket with paper and live execution"
 audience = "Developers building agents that trade Kalshi and Polymarket contracts"
-limit = "Claims only; no backtest or record disclosed"
+limit = "Publishes a forward calibration test (Brier 5.8% below market price after the model freeze), not a trading record"
 tagline_zh = "Kalshi 和 Polymarket 预测市场的智能体工具包，支持模拟和实盘执行"
 audience_zh = "构建预测市场交易代理的开发者"
-limit_zh = "只有自述，没有公开的回测或交易记录"
+limit_zh = "公开了一份前向校准测试（模型冻结后 Brier 分数比市场价低 5.8%），但没有交易记录"
 
 [tickwire]
 tagline = "TypeScript market toolkit for coding agents on official exchange and broker APIs: candles, watchers, backtests and guarded paper or live orders"
@@ -580,10 +572,10 @@ limit_zh = "仅辅助决策、不下单；多数选股需 FMP 密钥或付费 FI
 [quantdinger]
 tagline = "Self-hosted AI research, backtest and live-trading backend with an agent gateway and MCP server"
 audience = "Builders who want a full self-hosted stack an agent can drive through scoped tokens"
-limit = "Can send real orders; agents are paper-only by default. Web and mobile clients are source-available, not Apache-2.0"
+limit = "Can send real orders; agent tokens are paper-only by default, but the server's live switches default to on"
 tagline_zh = "自托管的 AI 研究、回测与实盘交易后端，带智能体网关和 MCP 服务"
 audience_zh = "想要一套可由智能体通过限权令牌驱动的完整自托管系统的开发者"
-limit_zh = "能下真实订单，智能体默认只能模拟；网页端和移动端用的是源码可见许可，不是 Apache-2.0"
+limit_zh = "能下真实订单；智能体令牌默认只能模拟，但服务端的实盘开关默认是打开的"
 
 [okx-agent-trade-kit]
 tagline = "OKX's MCP server and CLI: market data, orders, transfers, earn and bots as agent tools"
@@ -792,3 +784,171 @@ limit = "Databento bills per byte fetched (default caps $1 a query, $10 a sessio
 tagline_zh = "Databento 的 Go 工具集，带两个 MCP 服务：一个查元数据和费用，一个把行情数据缓存到本地供 SQL 查询"
 audience_zh = "用 Databento 付费数据、想让智能体拉取并查询逐笔、报价或 K 线数据的开发者"
 limit_zh = "Databento 按下载的字节数计费（默认单次查询 1 美元、单个会话 10 美元封顶）；Go 二进制程序；非官方项目"
+
+[webull-openapi-mcp]
+tagline = "Webull's local MCP server: market data and stock, option, futures, crypto and event-contract orders"
+audience = "Builders connecting an agent to a Webull account, starting in the UAT sandbox"
+limit = "Prod mode sends real orders; the notional cap skips market and amount-based orders"
+tagline_zh = "Webull 官方的本地 MCP 服务：行情，以及股票、期权、期货、加密货币和事件合约下单"
+audience_zh = "想把智能体接入 Webull 账户、先在 UAT 沙盒里试的开发者"
+limit_zh = "切到 prod 就是真实订单；金额上限管不到市价单和按金额下的单"
+
+[alpaca-cli]
+tagline = "Alpaca's Go CLI for agents and scripts: orders, positions, market data and account commands"
+audience = "Agent builders who prefer shell commands to an MCP server on an Alpaca account"
+limit = "Alpha preview; no confirmation prompts; one env flag or live profile switches to real orders"
+tagline_zh = "Alpaca 官方的 Go 命令行，给智能体和脚本用：下单、持仓、行情和账户命令"
+audience_zh = "在 Alpaca 账户上更想用 shell 命令、不想用 MCP 服务的智能体开发者"
+limit_zh = "还是 alpha 预览版；没有任何确认提示；一个环境变量或实盘 profile 就切到真实下单"
+
+[public-mcp-server]
+tagline = "Public.com's self-hosted MCP server: account data and live orders behind limits, preflight and user confirmation"
+audience = "Builders giving an agent order authority on a Public.com brokerage account"
+limit = "Real account only, no paper mode; confirmation can be switched off"
+tagline_zh = "Public.com 官方的自托管 MCP 服务：账户数据和实盘下单，下单前有限额、预检和用户确认"
+audience_zh = "想让智能体在 Public.com 券商账户上下单的开发者"
+limit_zh = "只能连真实账户，没有模拟盘；确认步骤可以关掉"
+
+[polymarket-cli]
+tagline = "Polymarket's Rust CLI: browse markets, place CLOB orders and manage positions with JSON output"
+audience = "Agent builders who want Polymarket's own command-line path to markets and orders"
+limit = "Self-described experimental; real-wallet orders with no paper account; no LICENSE file"
+tagline_zh = "Polymarket 官方的 Rust 命令行：浏览市场、在 CLOB 下单、管理持仓，可输出 JSON"
+audience_zh = "想用 Polymarket 官方命令行接入市场和下单的智能体开发者"
+limit_zh = "README 自称实验性软件；用真实钱包下单，没有模拟盘；没有 LICENSE 文件"
+
+[binance-skills-hub]
+tagline = "Binance's agent skills: spot, futures, convert, Web3 wallet, signals and copy trading"
+audience = "Agent builders on skill-based frameworks who trade on Binance or its Web3 wallet"
+limit = "Trade confirmation is an instruction to the agent, not code; defaults to prod; no root license"
+tagline_zh = "Binance 官方的智能体 skill 集：现货、合约、闪兑、Web3 钱包、信号和跟单"
+audience_zh = "用 skill 类框架、在 Binance 或其 Web3 钱包上交易的智能体开发者"
+limit_zh = "交易前的确认只是写给智能体的指示，代码不强制；默认连生产环境；根目录没有 license"
+
+[kis-open-trading-api]
+tagline = "Korea Investment & Securities' official API samples for LLMs, with trading and code-assistant MCP servers"
+audience = "Builders trading Korean or overseas stocks through a KIS account"
+limit = "Korean docs; each call's env_dv argument picks real or demo; no root license"
+tagline_zh = "韩国投资证券官方的 Open API 示例库，按 LLM 习惯组织，带交易和写代码两个 MCP 服务"
+audience_zh = "通过 KIS 账户交易韩国或海外股票的开发者"
+limit_zh = "文档是韩文；每次调用靠 env_dv 参数决定实盘还是模拟；根目录没有 license"
+
+[crypto-com-agent-trading]
+tagline = "Crypto.com's agent skills for trading through its App API and Exchange API"
+audience = "Agent builders trading on a Crypto.com App or Exchange account"
+limit = "No paper account; confirmation is an agent preference, not code; no commits since 2026-08"
+tagline_zh = "Crypto.com 官方的智能体 skill，通过 App API 和 Exchange API 交易"
+audience_zh = "在 Crypto.com App 或 Exchange 账户上交易的智能体开发者"
+limit_zh = "没有模拟盘；下单确认只是智能体记住的偏好，代码不强制；2026-08 之后没有提交"
+
+[freqtrade]
+tagline = "Crypto trading bot with backtests, dry-run, REST API and Telegram control, and FreqAI including RL agents"
+audience = "Builders who want a mature crypto execution engine an agent can drive over an API"
+limit = "General bot, not LLM-specific: agent integration is up to you; README carries referral links"
+tagline_zh = "加密货币交易机器人：回测、dry-run、REST API 和 Telegram 控制，FreqAI 里带强化学习智能体"
+audience_zh = "想要一个成熟的加密货币执行引擎、让智能体通过 API 来驱动的开发者"
+limit_zh = "通用机器人，不是 LLM 专用的，接入智能体要自己做；README 里有返佣链接"
+
+[qfinzero]
+tagline = "Self-hosted trading environment for LLM agents: time-locked data, news and a paper broker over MCP"
+audience = "Researchers who need a reproducible, point-in-time sandbox for trading agents"
+limit = "Ships synthetic sample data only; real data needs massive, Databento or Tushare access; v1.0 receives fixes only"
+tagline_zh = "自托管的 LLM 交易环境：带时间锁的行情、新闻和模拟券商，通过 MCP 调用"
+audience_zh = "需要可复现、按时间点取数的交易智能体实验环境的研究者"
+limit_zh = "只带合成样例数据；真实数据要自己的 massive、Databento 或 Tushare 账户；v1.0 只修 bug"
+
+[liveoption]
+tagline = "Options-trading replay studio for LLM agents: intraday, overlay and earnings tasks on QFinZero"
+audience = "Researchers evaluating LLM agents on structured option strategies"
+limit = "Needs a running QFinZero; SPY and QQQ data imported separately; no paper results in the repo"
+tagline_zh = "LLM 期权交易回放平台：日内、组合叠加和财报三类任务，跑在 QFinZero 上"
+audience_zh = "评测 LLM 智能体做结构化期权策略的研究者"
+limit_zh = "要先跑起 QFinZero；SPY、QQQ 数据要另外导入；repo 里没有论文的实验结果"
+
+[awesome-tradingai]
+tagline = "Crypto benchmark running ML, RL, LLM and agent methods from backtest to OKX demo and live trading"
+audience = "Researchers measuring the gap between backtests and real crypto trading"
+limit = "Live mode sends real OKX orders (demo by default); MacroHFT code and weights not included"
+tagline_zh = "加密货币基准：ML、RL、LLM 和智能体方法从回测一路跑到 OKX 模拟盘和实盘"
+audience_zh = "想量化回测和真实加密交易之间差距的研究者"
+limit_zh = "实盘模式会向 OKX 发真实订单（默认模拟盘）；不含 MacroHFT 的代码和权重"
+
+[alpha-r1]
+tagline = "RL-trained Qwen3-8B that picks which Alpha101 factors to use from text on factors and the market"
+audience = "Researchers studying LLM reasoning for factor selection"
+limit = "No data in the repo; simplified reference reward; MIT stated but no license file"
+tagline_zh = "用 RL 训练的 Qwen3-8B，根据因子和市场的文字描述挑选要启用的 Alpha101 因子"
+audience_zh = "研究用 LLM 推理做因子筛选的研究者"
+limit_zh = "repo 里没有数据；奖励函数是简化的参考实现；声明 MIT 但没有 license 文件"
+
+[financeharness]
+tagline = "Financial deep-research agent that gathers data, runs valuation and risk tools and writes a cited report"
+audience = "Developers building LLM equity-research agents with computed figures"
+limit = "Research only, no trading; yfinance data with delayed option quotes; needs a Gemini or OpenAI key or local vLLM"
+tagline_zh = "金融深度研究智能体：取数、跑估值和风险工具，写出带引用的报告"
+audience_zh = "构建数字靠计算得出的 LLM 股票研究智能体的开发者"
+limit_zh = "只做研究，不交易；数据来自 yfinance，期权报价有延迟；要 Gemini 或 OpenAI 密钥，或本地 vLLM"
+
+[alphasift]
+tagline = "Full-market stock screener for seven markets with optional LLM re-ranking, a daily track record and MCP tools"
+audience = "Investors and agent builders who want a market-wide shortlist before deeper research"
+limit = "Screening only, no orders; non-China markets use one unofficial Yahoo endpoint; track record is young"
+tagline_zh = "覆盖七个市场的全市场选股器，可选 LLM 重排，带每日跟踪记录和 MCP 工具"
+audience_zh = "想在深入研究前先拿到全市场候选名单的投资者和智能体开发者"
+limit_zh = "只做筛选，不下单；中国以外的市场依赖一个非官方的 Yahoo 接口；跟踪记录时间还短"
+
+[cosmosalpha]
+tagline = "LLM alpha mining over a multi-relational factor graph, with an MCTS baseline in the same code"
+audience = "Researchers comparing search strategies for LLM factor mining"
+limit = "A-share data is a separate Zenodo download outside the MIT license; industry data not point-in-time certified"
+tagline_zh = "在多关系因子图上做 LLM 因子挖掘，同一套代码里带 MCTS 基线"
+audience_zh = "比较 LLM 因子挖掘搜索策略的研究者"
+limit_zh = "A 股数据要另从 Zenodo 下载，不在 MIT 范围内；行业数据没有 point-in-time 认证"
+
+[kfinance]
+tagline = "Kensho's Python client and MCP server for S&P Global's LLM-ready API"
+audience = "Teams with S&P Global Market Intelligence access connecting agents to its data"
+limit = "Needs S&P Global Market Intelligence access; trial and pricing by email request"
+tagline_zh = "Kensho 官方的 Python 客户端和 MCP 服务器，对接 S&P Global 的 LLM-ready API"
+audience_zh = "有 S&P Global Market Intelligence 权限、要把智能体接到这些数据上的团队"
+limit_zh = "需要 S&P Global Market Intelligence 权限；试用和报价要发邮件申请"
+
+[octagon-mcp]
+tagline = "Octagon's MCP server: research agents over filings, earnings calls, market data, podcasts and prediction markets"
+audience = "Developers giving an assistant cited equity and prediction-market research"
+limit = "Needs an Octagon API key; fresh prediction-market reports cost credits on paid plans; research only"
+tagline_zh = "Octagon 官方 MCP 服务器：基于财报、电话会、行情、播客和预测市场的研究智能体"
+audience_zh = "想给助手接上带引用的股票和预测市场研究的开发者"
+limit_zh = "需要 Octagon API 密钥；新生成预测市场报告要付费档的 credits；只做研究"
+
+[finbert]
+tagline = "BERT fine-tuned to label financial sentences positive, negative or neutral"
+audience = "Builders who need a sentiment baseline for news and filings text"
+limit = "Weights are CC BY-NC-SA 4.0, non-commercial; only the code is Apache-2.0"
+tagline_zh = "在金融文本上微调的 BERT，把句子判为正面、负面或中性"
+audience_zh = "需要给新闻和公告文本做情绪基线的开发者"
+limit_zh = "权重是 CC BY-NC-SA 4.0，不能商用；只有代码是 Apache-2.0"
+
+[prism-insight]
+tagline = "Multi-agent Korean and US stock analysis with Telegram reports and trading through Korea Investment & Securities"
+audience = "Developers running a self-hosted LLM stock desk on a KIS brokerage account"
+limit = "Can place real KIS orders (demo by default); an optional mode reuses the Codex CLI sign-in to call a ChatGPT subscription"
+tagline_zh = "多智能体分析韩股和美股，推送 Telegram 报告，并通过韩国投资证券（KIS）下单"
+audience_zh = "想在 KIS 券商账户上自建 LLM 选股流程的开发者"
+limit_zh = "能下真实 KIS 订单（默认 demo 账户）；可选模式借用 Codex CLI 的登录来调用 ChatGPT 订阅"
+
+[equibles]
+tagline = "Self-hosted store and MCP server for SEC filings, 13F, insider and congressional trades, FINRA, FRED and CFTC data"
+audience = "Builders who want filings and alternative data on their own hardware, queried by an agent without keys"
+limit = "Daily prices only through an Equibles account; whole-market price sync needs the Pro plan"
+tagline_zh = "自托管的数据库和 MCP 服务：SEC 文件、13F、内部人和国会议员交易、FINRA、FRED、CFTC 数据"
+audience_zh = "想把监管披露和另类数据放在自己机器上、让智能体免密钥查询的开发者"
+limit_zh = "日线价格只能通过 Equibles 账户获取；全市场价格同步要 Pro 方案"
+
+[pinets]
+tagline = "Runs Pine Script indicators and strategies in Node or the browser; pinets-cli returns JSON to agents"
+audience = "Builders who want an agent to write Pine Script and test its signals outside TradingView"
+limit = "Pine v6 support is experimental; the CLI fetches only Binance data or reads a JSON file; no orders"
+tagline_zh = "在 Node 或浏览器里运行 Pine Script 指标和策略；pinets-cli 把结果以 JSON 返回给智能体"
+audience_zh = "想让智能体编写 Pine Script、并在 TradingView 之外检验信号的开发者"
+limit_zh = "Pine v6 支持仍是实验性的；CLI 只取 Binance 数据或读 JSON 文件；不下单"
