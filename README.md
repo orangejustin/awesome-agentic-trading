@@ -121,7 +121,7 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 - [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/) — Quiver Quantitative's hosted MCP: congressional trades, lobbying, government contracts and Polymarket odds; insider and 13F data on the higher plan.
 - [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server) — Twelve Data's hosted MCP: prices, technical indicators, fundamentals, ETFs, news and filings, signed in with a Twelve Data account.
 
-IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
+IBKR AI Integration (official MCP), OursMeme Perpetual DEX MCP and Robinhood Trading MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
 
 ### 2. Agent layer: how it thinks
 
@@ -170,6 +170,7 @@ IBKR AI Integration (official MCP) and Robinhood Trading MCP belong here too and
 #### Official broker MCPs (hosted, closed source)
 
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) — Interactive Brokers' hosted MCP: approve each order yourself, or let the agent trade inside a capped AI Partition.
+- [OursMeme Perpetual DEX MCP](https://ours.meme/agent.md) [📝](https://ours.meme/baw.md?lang=en) — OursMeme's hosted BNB Chain perpetual DEX MCP (testnet): market data and bounded non-custodial order execution via session keys or Binance Agentic Wallet.
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) — Robinhood's hosted MCP: trades only in a separate Agentic account, with an optional review step.
 
 ### 4. Harness layer: how you run, test and trust it
