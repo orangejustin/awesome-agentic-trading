@@ -2707,7 +2707,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Webull's local Python MCP server for its OpenAPI: market data, account and position reads, and stock, option, futures, crypto and event-contract orders with preview tools, across ten regions. Runs with the user's own app key and secret."
-caveat = "Connects to the UAT sandbox unless WEBULL_ENVIRONMENT is set to prod, where orders are real. The per-order notional cap applies only when a limit price is given; market and amount-based orders are bounded by the quantity limit alone."
+caveat = "Connects to the UAT sandbox unless WEBULL_ENVIRONMENT is set to prod, where orders are real. The per-order notional cap applies only when a limit price is given, so market orders are bounded by the quantity limit alone, and amount-based (fractional) orders skip both checks."
 sources = [
   { what = "orders", url = "https://github.com/webull-inc/webull-openapi-mcp/blob/c6bfc6040aef1f68b36168093cfb6889fd21eec4/webull_openapi_mcp/tools/trading/stock_order.py#L600" },
   { what = "orders", url = "https://github.com/webull-inc/webull-openapi-mcp/blob/c6bfc6040aef1f68b36168093cfb6889fd21eec4/README.md?plain=1#L285-L294" },
@@ -2903,8 +2903,6 @@ sources = [
   { what = "limit", url = "https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/freqtrade/exchange/okx.py#L65" },
 ]
 
-# Group B, batch PR candidates. Read at default-branch HEAD on 2026-12-17.
-# last_commit = committer date of last_sha in US Pacific (TZ=America/Los_Angeles git log -1 --format=%cd --date=short-local).
 
 [[project]]
 id = "qfinzero"
@@ -2925,7 +2923,7 @@ evidence = "bench"
 repro = "unverified"
 read = "readme"
 summary = "Self-hosted trading environment for LLM agents, released with an ACL 2026 System Demonstrations paper: US, China A-share, options, futures, crypto and FX market data, point-in-time news and calendars, and a step-driven paper broker behind 69 MCP tools. A server-enforced time lock makes every data tool answer as of a chosen moment; ships a 104-task benchmark (qfz-bench) and a synthetic sample dataset."
-caveat = "The bundled data is a synthetic sample; real data comes through your own massive, Databento or Tushare access. The broker only simulates fills and never reaches a real venue. v1.0.0 is frozen as the paper's version and receives fixes only; the next version is being built separately."
+caveat = "The bundled data is a synthetic sample; real data comes through your own Massive, Databento or Tushare access. The broker only simulates fills and never reaches a real venue. v1.0.0 is frozen as the paper's version and receives fixes only; the next version is being built separately."
 sources = [
   { what = "orders", url = "https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/README.md?plain=1#L33-L36" },
   { what = "license", url = "https://github.com/CityU-MLO/qfinzero/blob/2d8dda5c418ba710b88b949e50ad2b2cb565219a/LICENSE#L1-L3" },
@@ -3196,7 +3194,7 @@ evidence = "L1"
 repro = "unverified"
 read = "readme"
 summary = "Python multi-agent system for Korean (KOSPI and KOSDAQ) and US stocks: it detects unusual volume and price moves, has OpenAI-model agents write analyst-style reports, makes buy and sell decisions with a trading journal fed back into later decisions, broadcasts to Telegram, and can trade through the Korea Investment & Securities (KIS) API."
-caveat = "Can send real KIS orders for Korean and US stocks; the sample KIS config defaults to the demo account. Runs on an OpenAI API key. An optional mode, off by default, reuses the Codex CLI's OAuth client ID to call a ChatGPT Plus or Pro subscription through chatgpt.com/backend-api/codex instead of the API; OpenAI's Sign in with ChatGPT terms (read 2026-12-17) allow plan use only through its supported sign-in flow, so whether this mode is permitted is unclear. The README's Season 2 table is the author's simulated 10-slot account, not audited. AGPL-3.0, with a paid commercial license for closed use."
+caveat = "Can send real KIS orders for Korean and US stocks; the sample KIS config defaults to the demo account. Runs on an OpenAI API key. An optional mode, off by default, reuses the Codex CLI's OAuth client ID to call a ChatGPT Plus or Pro subscription through chatgpt.com/backend-api/codex instead of the API. The README's Season 2 table is the author's simulated 10-slot account, not audited. AGPL-3.0, with a paid commercial license for closed use."
 sources = [
   { what = "orders", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/trading/domestic_stock_trading.py#L396-L403" },
   { what = "orders", url = "https://github.com/dragon1086/prism-insight/blob/4a6560b44e2b2caf9854f6fae61643c69c2d6277/prism-us/trading/us_stock_trading.py#L568-L573" },
@@ -3226,7 +3224,7 @@ checked = "2026-12-17"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
-summary = "Self-hosted .NET service, run with Docker Compose, that scrapes and stores SEC filings and XBRL financials, 13F holdings, insider and congressional trades, FINRA and SEC short data, FRED and other central-bank series, CFTC and CBOE positioning and government contracts, and serves them to agents as 74 MCP tools with no account or key."
+summary = "Self-hosted .NET service, run with Docker Compose, that scrapes and stores SEC filings and XBRL financials, 13F holdings, insider and congressional trades, FINRA and SEC short data, FRED and other central-bank series, CFTC and CBOE positioning and government contracts, and serves them to agents as 74 MCP tools; MCP access needs no account or key."
 caveat = "Daily stock prices come only from an Equibles account through its API: a new install has no prices until one is connected, every request counts against the account's daily limit (the README's free key allows 100 a day), and mirroring every US listing needs the Pro plan. The Yahoo Finance price source was removed on 2026-11-30. FINRA and FRED data need free keys. The README also promotes Equibles Cloud, a hosted version with more tools. AGPL-3.0: a modified copy run as a network service must publish its source."
 sources = [
   { what = "data", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L12" },

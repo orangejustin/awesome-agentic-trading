@@ -19,7 +19,7 @@
 | 2025-07 | [Claude for Financial Services 釋出](https://www.anthropic.com/news/claude-for-financial-services) | 一家前沿模型公司把金融工作流和接主流資料商的 MCP 聯結器打包在一起，投研智慧體調一次工具就能拿到有授權的資料。 |
 | 2025-10 | [Alpha Arena：大模型公開用真金白銀交易](https://x.com/jay_azhang/status/1979312946154033227) | 六個模型各持 1 萬美元，公開自主交易加密永續合約；Qwen 3 MAX 於 2025-11-03 位列第一。實盤記錄由此進入大眾視野，也讓人看到單次執行有多短。 |
 | 2025-12 | [FINRA 監管報告專門討論 AI 智慧體](https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai) | 美國監管機構定義了 AI 智慧體並列出機構必須監督的風險（自主性、權限、可審計性），讓 Harness 設計變成合規問題。 |
-| 2026-03 | [Public 推出交易 Agents 預覽版](https://public.com/ai-agents/change-log) | 券商把智慧體直接放進自家 App：使用者透過對話設定，智慧體盯行情和技術指標，交易股票、加密資產和單腿期權，還能在帳戶之間調撥資金，每一步都用通知告知使用者。智慧體和券商成了同一個產品；2026-08-05 正式開放。 |
+| 2026-03 | [Public 推出交易 Agents 預覽版](https://public.com/ai-agents/change-log) | 券商把智慧體直接放進自家 App：智慧體盯行情和技術指標，交易股票、加密資產和單腿期權，還能在帳戶之間調撥資金，並透過通知讓使用者隨時瞭解情況。智慧體和券商成了同一個產品；2026-08-05 正式開放。 |
 | 2026-05 | [Robinhood 向智慧體開放實盤交易](https://robinhood.com/newsroom/robinhood-is-now-open-to-agents/) | 大型零售券商透過 MCP 向第三方智慧體開放官方下單通道，配有隔離帳戶、交易預覽和緊急停止。下單權限成了產品功能。 |
 | 2026-07 | [盈透證券向任意 MCP 客戶端開放 MCP 服務](https://www.interactivebrokers.com/en/general/about/mediaRelations/7-28-26.php) | 全球性券商允許任何相容 MCP 的智慧體接入客戶帳戶，前提是客戶在券商自己的登入頁上授權。每條交易指令仍要客戶審核後才會變成訂單。 |
 | 2026-10 | [Alpaca 在 ChatGPT 裡開放模擬交易](https://alpaca.markets/blog/paper-trading-and-live-portfolio-monitoring-now-available-in-chatgpt-with-alpaca/) | 券商在通用聊天應用裡開放模擬下單和唯讀的實盤帳戶。下單權限按模式分開，實盤外掛不能提交、修改或撤銷訂單。 |

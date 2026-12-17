@@ -155,8 +155,6 @@ sources = [
   { what = "limit", url = "https://github.com/twelvedata/mcp/tree/debf61a496cd132d8f5745fb21878010b1cb2700" },
 ]
 
-# Group D: five official hosted MCPs for catalog/hosted.toml. Pages read 2026-12-17 (WebFetch).
-# Append after the existing [[service]] blocks. Brokers are listed under Execution, data services under Data.
 
 [[service]]
 id = "kalshi-mcp"
@@ -189,8 +187,8 @@ url = "https://public.com/mcp-trading"
 layers = ["data", "execution"]
 orders = "live"
 checked = "2026-12-17"
-reads = "Account data of the connected Public brokerage account, such as holdings, performance, sector exposure and P&L, through Claude, ChatGPT, Perplexity and other clients, signed in with OAuth (an API key for Meta Muse)."
-reads_zh = "所连 Public 券商账户的数据，比如持仓、业绩、行业敞口和盈亏；可通过 Claude、ChatGPT、Perplexity 等客户端接入，用 OAuth 登录（Meta Muse 用 API key）。"
+reads = "Account data of the connected Public brokerage account, such as holdings, performance, sector exposure and P&L, through Claude, ChatGPT, Perplexity and other clients, signed in with OAuth (an API key for Muse and Grok)."
+reads_zh = "所连 Public 券商账户的数据，比如持仓、业绩、行业敞口和盈亏；可通过 Claude、ChatGPT、Perplexity 等客户端接入，用 OAuth 登录（Muse 和 Grok 用 API key）。"
 order_path = "Connecting authorizes the agent to place trades on the user's behalf, and Public's terms say trades may be executed without the user's direct input on each transaction. The setup guide tells users to review preflight details before confirming; Public recommends a dedicated brokerage account for MCP and automated trading. No paper mode is described."
 order_path_zh = "接入即授权智能体代用户下单。Public 的条款写明，交易可能由智能体执行，不需要用户对每笔交易直接操作。接入指南提醒用户在确认前看清下单前的预检信息；Public 建议给 MCP 和自动化交易单开一个券商账户。页面没有提到模拟盘。"
 limit = "Real money in US securities markets only, and the user bears all risk of the agent's trades, which count as authorized by the user. The pages state no per-order caps, spending limits or read-only mode."
@@ -217,8 +215,8 @@ reads = "Market data matching the user's Webull App permissions, account informa
 reads_zh = "与用户 Webull App 权限一致的行情、账户信息、组合分析和自选股；在支持的 AI 客户端里把托管端点添加为连接器即可，无需安装。"
 order_path = "For users with trading enabled, the order tools only generate trade instructions, and each one requires confirmation in the Webull App or desktop client."
 order_path_zh = "开通了交易权限的用户，下单工具也只生成交易指令，每一条都要在 Webull App 或桌面端确认。"
-limit = "OpenAPI market-data subscriptions cannot be used with Cloud MCP; real-time or advanced data such as options must be subscribed in the Webull App. The page does not say which regions or account types can use it."
-limit_zh = "OpenAPI 的行情订阅不能用在 Cloud MCP 上；实时或高级数据（比如期权）要在 Webull App 里另行订阅。页面没有说明哪些地区或账户类型可以使用。"
+limit = "OpenAPI market-data subscriptions cannot be used with Cloud MCP; real-time or advanced data such as options must be subscribed in the Webull App. The page names no regions; users choose which of their accounts (cash, margin, IRA, futures) to authorize."
+limit_zh = "OpenAPI 的行情订阅不能用在 Cloud MCP 上；实时或高级数据（比如期权）要在 Webull App 里另行订阅。页面没有说明开放的地区；用户自选授权哪些账户（现金、保证金、IRA、期货）。"
 sources = [
   { what = "data", url = "https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/" },
   { what = "orders", url = "https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/" },

@@ -1074,10 +1074,6 @@ category = "app-research"
 kind = "system"
 read = "abstract"
 summary = "Framework that automates financial deep research end to end (data and environment setup, the agent loop, reward modeling) with finance tools and practitioner-guided workflows, plus FinanceGym, a point-in-time benchmark of thesis-driven questions graded by rubrics with pre- and post-cutoff criteria. With the same open-weight backbone the harness raises the rubric score from 25.3% to 32.4%; expert review passes 82% of the benchmark. Limit: Even with a frontier model the best FinanceGym score stays below 45%, and the gain is shown on one unnamed backbone in the abstract."
-# Group D: nine papers for catalog/papers.toml (none already listed; grep of catalog/ for each id found nothing).
-# arXiv API (export.arxiv.org) is blocked from this sandbox: titles, author counts and dates come from the arXiv
-# abstract pages (WebFetch, cached copies) and the PDF watermarks via alphaXiv. Run tools/verify.py before merge
-# (see report.md: page dates and PDF watermark dates differ by 0-4 days for several papers).
 
 [[paper]]
 arxiv = "2611.11657"

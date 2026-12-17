@@ -932,10 +932,10 @@ limit_zh = "权重是 CC BY-NC-SA 4.0，不能商用；只有代码是 Apache-2.
 [prism-insight]
 tagline = "Multi-agent Korean and US stock analysis with Telegram reports and trading through Korea Investment & Securities"
 audience = "Developers running a self-hosted LLM stock desk on a KIS brokerage account"
-limit = "Can place real KIS orders (demo by default); optional ChatGPT-subscription mode has unclear OpenAI terms status"
+limit = "Can place real KIS orders (demo by default); an optional mode reuses the Codex CLI sign-in to call a ChatGPT subscription"
 tagline_zh = "多智能体分析韩股和美股，推送 Telegram 报告，并通过韩国投资证券（KIS）下单"
 audience_zh = "想在 KIS 券商账户上自建 LLM 选股流程的开发者"
-limit_zh = "能下真实 KIS 订单（默认 demo 账户）；可选的 ChatGPT 订阅模式是否符合 OpenAI 条款不明确"
+limit_zh = "能下真实 KIS 订单（默认 demo 账户）；可选模式借用 Codex CLI 的登录来调用 ChatGPT 订阅"
 
 [equibles]
 tagline = "Self-hosted store and MCP server for SEC filings, 13F, insider and congressional trades, FINRA, FRED and CFTC data"
