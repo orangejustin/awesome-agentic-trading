@@ -144,7 +144,7 @@
 - [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server)：Twelve Data 官方托管的 MCP：价格、技术指标、基本面、ETF、新闻和监管文件，用 Twelve Data 账户登录。
 - [Upstox MCP](https://upstox.com/developer/api-documentation/mcp-integration)：Upstox 官方托管的 MCP：只读访问持仓、订单、头寸、共同基金和资金；不能交易。
 
-IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinhood Trading MCP、Tradier MCP、Webull Cloud MCP 也属于这一层，列在[执行层](#3-execution-layer-how-it-acts)。
+Bitpont MCP、IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinhood Trading MCP、Tradier MCP、Webull Cloud MCP 也属于这一层，列在[执行层](#3-execution-layer-how-it-acts)。
 
 <a name="2-agent-layer-how-it-thinks"></a>
 
@@ -209,6 +209,7 @@ IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinhood Trading MCP
 
 #### 券商官方 MCP（托管、闭源）
 
+- [Bitpont MCP](https://www.bitpont.com/developers/agent-connections/) [⚡](https://www.bitpont.com/help/ai-agents/wallet-signing-and-order-recovery/)：Bitpont 可比较代币兑换与跨链桥报价。钱包逐笔签名，也可一次授权指定的一组订单。
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：盈透证券官方托管的 MCP：每笔订单由你自己审批，或者让智能体在有资金上限的 AI 分区里自主交易。
 - [Public MCP (hosted)](https://public.com/mcp-trading) [⚡](https://public.com/mcp-trading)：Public 官方托管的 MCP（mcp.public.com）：实盘交易美股、ETF、期权、加密资产和债券，不一定逐笔确认；和 Public 开源、需要自己运行的服务器是两回事。
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：Robinhood 官方托管的 MCP：只在单独的 Agentic 账户里交易，下单前可以先审核。

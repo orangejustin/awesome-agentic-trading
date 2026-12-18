@@ -123,7 +123,7 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 - [Twelve Data MCP Server (hosted)](https://twelvedata.com/docs/ai/mcp-server) — Twelve Data's hosted MCP: prices, technical indicators, fundamentals, ETFs, news and filings, signed in with a Twelve Data account.
 - [Upstox MCP](https://upstox.com/developer/api-documentation/mcp-integration) — Upstox's hosted MCP: read-only access to holdings, orders, positions, mutual funds and funds; it cannot trade.
 
-IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, Tradier MCP and Webull Cloud MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
+Bitpont MCP, IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, Tradier MCP and Webull Cloud MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
 
 ### 2. Agent layer: how it thinks
 
@@ -172,6 +172,7 @@ IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, 
 
 #### Official broker MCPs (hosted, closed source)
 
+- [Bitpont MCP](https://www.bitpont.com/developers/agent-connections/) [⚡](https://www.bitpont.com/help/ai-agents/wallet-signing-and-order-recovery/) — Bitpont compares swap and bridge quotes. A wallet signs each trade or approves a specific set of orders.
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) — Interactive Brokers' hosted MCP: approve each order yourself, or let the agent trade inside a capped AI Partition.
 - [Public MCP (hosted)](https://public.com/mcp-trading) [⚡](https://public.com/mcp-trading) — Public's hosted MCP at mcp.public.com: live trades in US stocks, ETFs, options, crypto and bonds, not always confirmed one by one; separate from Public's open-source server that you run yourself.
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) — Robinhood's hosted MCP: trades only in a separate Agentic account, with an optional review step.
