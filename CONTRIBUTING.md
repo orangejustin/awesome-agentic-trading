@@ -42,9 +42,9 @@ Stars, return claims and follower counts are never a reason to include something
 3. A **license, read as text** from the root license file, not inferred from a badge. A repository without one is allowed but is marked ❓ (license unclear), and the home page counts it separately from open-source entries.
 4. A **distinct use**: not a near-duplicate of an entry already listed. Forks are listed only when the original is abandoned; otherwise the fork is named in the original's limit line.
 5. One **concrete limit**: setup needs, data or API keys, simulation-only behaviour, order authority, an unusual license, unverified claims.
-6. **A record, not a launch.** When it is read, the repository is at least 90 days old, has commits in at least three different months, and shows one sign of use by someone other than its authors: a project that depends on it, an independent write-up or integration, a citation, or issues and pull requests from outside. A client for a hosted or paid service also needs that service to have been public for six months. Official tools from a broker, exchange, data provider or lab, code released with a paper, and evidence repositories (replications, negative results) are exempt. A self-submission is not the sign of use, and stars never count.
+6. **Used by someone else.** At least one sign of use by someone other than its authors, with a link a reader can open: a project that depends on it, an independent write-up or integration, a citation, or issues and pull requests from outside. A self-submission, an entry in a directory or another list, and stars do not count. For a provider's own tool, use of the service or API behind it counts. Code released with a paper and evidence repositories (replications, negative results) are exempt. There is no minimum age.
 
-A candidate that passes 1 to 5 but not 6 is not declined: it gets a date to look at it again.
+A candidate that passes 1 to 5 but not 6 is not declined: it waits, and we read it again when someone links a sign of outside use.
 
 Disclose any affiliation with a project you suggest.
 
@@ -80,7 +80,7 @@ sources = [                   # links to the lines that support orders, license 
 ]
 ```
 
-- **`orders`** describes what the code can do, not what the README recommends. `live`: it can send orders to a real venue, even if that path is off or paper by default. `paper`: forward-running simulated orders on live data, with no path to a real venue. `none`: no order path, or only historical backtests and simulated markets. A read-only or DEMO mode is not paper trading. `live` and `paper` need an `orders` source; search the code as well as the README (`git grep -n "submit_order\|place_order\|create_order"`), because a README can understate it.
+- **`orders`** describes what the code can do, not what the README recommends. `live`: it can send orders to a real venue, even if that path is off or paper by default. `paper`: forward-running simulated orders on live data, with no path to a real venue. `none`: no order path, or only historical backtests and simulated markets. A read-only or DEMO mode is not paper trading. `live` and `paper` need an `orders` source; search the code as well as the README (`git grep -n "submit_order\|place_order\|create_order"`), because a README can understate it. If the code adds its own fee to a trade (a builder or interface fee, for example), the caveat says how much.
 - **`license_status`**: `open` (an open-source license file at the root), `mixed` (open core with parts under a non-open license), `restricted` (noncommercial, conflicting or otherwise non-open terms), `declared` (an open license is stated in a README, badge or manifest but there is no license file; add a `license` source), `none`.
 - **Sources** are permalinks to a commit, never to a branch: on GitHub open the file, press `y` to switch to the commit URL, add `?plain=1` for Markdown and select the lines. CI rejects a source that is not pinned to `last_sha`.
 
@@ -98,7 +98,9 @@ Write in your own words, keep lines short, and add no fact the project does not 
 
 ## Official hosted MCPs
 
-A broker's, exchange's or data provider's own agent connection (an MCP server it runs) is listed as that service, not as code, so it is not a repository entry, even when the provider also publishes code for running it yourself. It goes in [`catalog/hosted.toml`](catalog/hosted.toml) and shows, marked 🏢, on the page of every layer it serves; the README lists it once, broker services under Execution and data services under Data. Admitted when the provider runs it, documents it on its own pages, and it is open to the public. Each block says what the agent can read, a one-line brief for the README and one limit, in English and Chinese, each cited to the provider's pages. A service that can place orders also says how an order gets placed (per-order approval, or autonomous within preset limits). Third-party wrappers of the same service stay ordinary repository entries.
+A broker's, exchange's or data provider's own agent connection (an MCP server it runs) is listed as that service, not as code, so it is not a repository entry, even when the provider also publishes code for running it yourself. It goes in [`catalog/hosted.toml`](catalog/hosted.toml) and shows, marked 🏢, on the page of every layer it serves; the README lists it once, broker services under Execution and data services under Data. Admitted when the provider runs it, documents it on its own pages, it is open to the public, and it passes [rule 6](#repositories): at least one sign of use by someone outside the provider, of the MCP or of the service behind it. Each block says what the agent can read, a one-line brief for the README and one limit, in English and Chinese, each cited to the provider's pages; a number or feature we cannot find there is left out. Third-party wrappers of the same service stay ordinary repository entries.
+
+A service that can place orders must also say on its own pages who approves or signs each order, which company operates it and what it charges. The entry then states how an order gets placed (per-order approval, or autonomous within preset limits), any fee the service adds to a trade on top of the broker's or venue's own, and any referral program paid out of trading fees.
 
 ## Papers
 

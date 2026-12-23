@@ -5,6 +5,7 @@
 
 每个合并的 pull request 一行，最新的在最上面。
 
+- **2026-12-22** · [#28](https://github.com/orangejustin/awesome-agentic-trading/pull/28)：调整 CONTRIBUTING 的收录门槛：第 6 条只要求至少一项外部使用的证据，不再看仓库公开多久、有几个月的提交，托管服务也不用公开满六个月。官方工具和官方托管 MCP 同样适用；能下单的服务还要写明订单由谁批准、由谁运营、怎么收费。
 - **2026-12-17** · [#24](https://github.com/orangejustin/awesome-agentic-trading/pull/24)：新增 21 个仓库，包括 Webull、Alpaca、Public、Polymarket、Binance、韩国投资证券和 Crypto.com 的官方智能体工具，以及 Freqtrade、QFinZero、LiveOption、FinanceHarness、Kensho 的 kfinance、Equibles 和 PineTS；新增 Kalshi、Public、Webull、Tradier、Upstox 五个官方托管 MCP、十篇论文，时间线加上 Public 的 Agents 预览版。下架 Kalshi AI Trading Bot：它的 README 开头换成了返佣链接，原先公开的“测不出优势”结论也删掉了。IBKR AI 分区的额度按官方 FAQ 更新，另有 33 个已收录仓库按上游现状重新核对，其中 6 个改了文字。
 - **2026-12-16** · [#23](https://github.com/orangejustin/awesome-agentic-trading/pull/23)：把《Governed Self-Evolution for Autonomous Investing》的首版日期改为 arXiv 记录的 2026 年 10 月 22 日，每周来源核验重新通过；核验日志里每条结果旁边现在会写出目录值和线上值。
 - **2026-12-09** · [#21](https://github.com/orangejustin/awesome-agentic-trading/pull/21)：在数据层列出五个由数据商自己托管的官方 MCP（Quiver Quantitative、Dune、Glassnode、CoinMarketCap、Twelve Data），标 🏢；CONTRIBUTING 新增第 6 条：新仓库要满 90 天、至少三个月份有提交、有一项外部使用的证据，才会收录；官方工具、随论文发布的代码和证据类仓库不受此限。

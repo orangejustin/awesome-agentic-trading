@@ -127,3 +127,9 @@ repos = 21
 papers = 10
 summary = "Added 21 repositories, among them official agent tools from Webull, Alpaca, Public, Polymarket, Binance, Korea Investment & Securities and Crypto.com, plus Freqtrade, QFinZero, LiveOption, FinanceHarness, Kensho's kfinance, Equibles and PineTS; five hosted MCPs (Kalshi, Public, Webull, Tradier, Upstox); ten papers; and Public's Agents preview on the timeline. Removed Kalshi AI Trading Bot, whose README now leads with referral links and no longer carries its published no-edge result, updated IBKR's AI Partition limits, and re-pinned 33 listed repositories to their current upstream, six with changed text."
 summary_zh = "新增 21 个仓库，包括 Webull、Alpaca、Public、Polymarket、Binance、韩国投资证券和 Crypto.com 的官方智能体工具，以及 Freqtrade、QFinZero、LiveOption、FinanceHarness、Kensho 的 kfinance、Equibles 和 PineTS；新增 Kalshi、Public、Webull、Tradier、Upstox 五个官方托管 MCP、十篇论文，时间线加上 Public 的 Agents 预览版。下架 Kalshi AI Trading Bot：它的 README 开头换成了返佣链接，原先公开的“测不出优势”结论也删掉了。IBKR AI 分区的额度按官方 FAQ 更新，另有 33 个已收录仓库按上游现状重新核对，其中 6 个改了文字。"
+
+[[change]]
+date = "2026-12-22"
+pr = 28
+summary = "Changed the admission bar in CONTRIBUTING: rule 6 now asks for one sign of use by someone else and no longer sets a minimum age, a commit history or six months for hosted services. It now covers official tools and hosted MCPs too, and a service that can place orders must state who approves an order, who operates it and what it charges."
+summary_zh = "调整 CONTRIBUTING 的收录门槛：第 6 条只要求至少一项外部使用的证据，不再看仓库公开多久、有几个月的提交，托管服务也不用公开满六个月。官方工具和官方托管 MCP 同样适用；能下单的服务还要写明订单由谁批准、由谁运营、怎么收费。"
