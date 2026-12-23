@@ -131,5 +131,5 @@ summary_zh = "新增 21 个仓库，包括 Webull、Alpaca、Public、Polymarket
 [[change]]
 date = "2026-12-22"
 pr = 28
-summary = "Changed the admission bar in CONTRIBUTING: rule 6 now asks for one sign of use by someone else and no longer sets a minimum age, a commit history or six months for hosted services. It now covers official tools and hosted MCPs too, and a service that can place orders must state who approves an order, who operates it and what it charges."
-summary_zh = "调整 CONTRIBUTING 的收录门槛：第 6 条只要求至少一项外部使用的证据，不再看仓库公开多久、有几个月的提交，托管服务也不用公开满六个月。官方工具和官方托管 MCP 同样适用；能下单的服务还要写明订单由谁批准、由谁运营、怎么收费。"
+summary = "Changed the admission bar in CONTRIBUTING: rule 6 now asks for one sign of use by someone else and no longer sets a minimum age, a commit history or six months for hosted services. It now covers official tools and hosted MCPs too, and a new entry that can place orders says who approves an order, who operates the service and what fee it adds."
+summary_zh = "调整 CONTRIBUTING 的收录门槛：第 6 条现在只要有一项外部使用的证据，不再要求仓库公开满 90 天、三个月份有提交，也不再要求托管服务公开满六个月。这一条也适用于官方工具和官方托管 MCP；新收录的条目如果能下单，还要写明订单由谁批准、服务由谁运营、额外收多少费用。"

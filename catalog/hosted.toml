@@ -5,9 +5,10 @@
 # once: broker services under Execution, data services under Data. Every fact comes from the provider's own pages,
 # cited in `sources` (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
 #   reads        what the agent can read through it
-#   orders       "live" or "paper" when it can place orders, "none" for data services
-#   order_path   only when it places orders: who approves an order, what limits apply, and any fee or referral reward
-#                the service itself adds on trades
+#   orders       "live" or "paper" when it can place orders or prepares them for the user to approve or sign, else "none"
+#   order_path   only when it places orders: who approves or signs an order (or that the pages describe no such step),
+#                what limits apply, the operator if `provider` does not make it clear, any fee the service adds to a
+#                trade, and any referral program paid out of trading fees
 #   brief        one line for the home page (brief_zh too): what it is and, for brokers, how orders get placed
 #   limit        the one thing a reader should know before connecting an account
 
