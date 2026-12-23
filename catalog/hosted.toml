@@ -1,11 +1,14 @@
 # Official hosted MCPs: agent connections that a broker, exchange or data provider runs itself. They are listed as
-# services, not as code, so they are not repository entries (CONTRIBUTING, "Official hosted MCPs"), even when the
-# provider also publishes code for running one yourself. They show in every layer page named in `layers`, marked 🏢 (hosted, closed source). The README lists each once: broker services under
-# Execution, data services under Data. Every fact comes from the provider's own pages, cited in `sources`
-# (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
+# services, not as code, so they are not repository entries, even when the provider also publishes code for running
+# one yourself. CONTRIBUTING, "Official hosted MCPs", sets the bar, including one sign of use by someone outside the
+# provider. They show in every layer page named in `layers`, marked 🏢 (hosted, closed source). The README lists each
+# once: broker services under Execution, data services under Data. Every fact comes from the provider's own pages,
+# cited in `sources` (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
 #   reads        what the agent can read through it
-#   orders       "live" or "paper" when it can place orders, "none" for data services
-#   order_path   only when it places orders: who approves an order, and what limits apply
+#   orders       "live" or "paper" when it can place orders or prepares them for the user to approve or sign, else "none"
+#   order_path   only when it places orders: who approves or signs an order (or that the pages describe no such step),
+#                what limits apply, the operator if `provider` does not make it clear, any fee the service adds to a
+#                trade, and any referral program paid out of trading fees
 #   brief        one line for the home page (brief_zh too): what it is and, for brokers, how orders get placed
 #   limit        the one thing a reader should know before connecting an account
 

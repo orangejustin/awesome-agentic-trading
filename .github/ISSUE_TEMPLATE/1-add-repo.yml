@@ -39,6 +39,11 @@ body:
     attributes:
       label: One important limitation (optional)
       description: Setup needs, API keys, simulation only, can place real orders, unusual license, unverified claims...
+  - type: input
+    id: outside-use
+    attributes:
+      label: Sign of use by someone else (optional)
+      description: "A link to a project that depends on it, an independent write-up or integration, a citation, or an issue or pull request from an outside user. Self-submissions, directory listings and stars do not count."
   - type: checkboxes
     id: checks
     attributes:
