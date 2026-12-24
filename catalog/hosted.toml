@@ -268,3 +268,26 @@ sources = [
   { what = "data", url = "https://upstox.com/developer/api-documentation/mcp-integration" },
   { what = "limit", url = "https://upstox.com/developer/api-documentation/mcp-integration" },
 ]
+
+[[service]]
+id = "bitpont-mcp"
+brief = "Bitpont compares swap and bridge quotes. A wallet signs each trade or approves a specific set of orders."
+brief_zh = "Bitpont 可比较代币兑换与跨链桥报价。钱包逐笔签名，也可一次授权指定的一组订单。"
+name = "Bitpont MCP"
+provider = "Bitpont"
+url = "https://www.bitpont.com/developers/agent-connections/"
+layers = ["data", "execution"]
+orders = "live"
+checked = "2026-12-18"
+reads = "Public DeFi market data, lending rates, swap and bridge quotes, and the delivery status of a bridge transfer."
+reads_zh = "可查询公开的 DeFi 市场数据、借贷利率、代币兑换与跨链桥报价，以及跨链转账的到账状态。"
+order_path = "The agent prepares a trade for the wallet to sign. A customer can also sign a session approval covering only the listed trade tickets."
+order_path_zh = "智能体准备交易，由钱包签名。客户也可签署会话授权，仅允许执行清单中列出的交易。"
+limit = "To recover a request after a timeout, the client needs the original workspace and request ID. A new ID starts a separate request."
+limit_zh = "请求超时后，客户端须使用原工作区和原请求 ID 才能找回记录。换用新 ID 会另发一次请求。"
+sources = [
+  { what = "data", url = "https://www.bitpont.com/developers/agent-connections/" },
+  { what = "data", url = "https://www.bitpont.com/developers/free-access/" },
+  { what = "orders", url = "https://www.bitpont.com/help/ai-agents/wallet-signing-and-order-recovery/" },
+  { what = "limit", url = "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/" },
+]
