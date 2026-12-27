@@ -902,7 +902,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Hummingbot Foundation's Telegram bot and web dashboard for a Hummingbot API deployment: portfolio and bot monitoring, order entry on centralized exchanges, DEX swaps and liquidity positions, plus LLM agents that can be asked, delegated to or run on a loop. The repository bundles an MCP server for Hummingbot API."
-caveat = "Controls real trading: orders, balances, bots and stored exchange keys, through a separately running Hummingbot API (Docker). Agents can run their own tick strategy autonomously; dry-run is supported but live is one setting away. Local mode has no login. Anonymous usage telemetry is on by default once the admin has seen a notice (CONDOR_TELEMETRY=off disables it). Connecting Hyperliquid has you sign off on a 1 bps builder fee on trades, paid to the Hummingbot Foundation."
+caveat = "Controls real trading: orders, balances, bots and stored exchange keys, through a separately running Hummingbot API (Docker). Agents can run their own tick strategy autonomously; dry-run is supported but live is one setting away. Local mode has no login. Anonymous usage telemetry is on by default once the admin has seen a notice (CONDOR_TELEMETRY=off disables it). Connecting Hyperliquid has you sign off on a 1 bps builder fee on trades, paid to the Hummingbot Foundation, and then offers an optional Hummingbot referral code."
 sources = [
   { what = "orders", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L29-L31" },
   { what = "orders", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L9" },
@@ -911,6 +911,7 @@ sources = [
   { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L112-L115" },
   { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/frontend/src/lib/wallet/hyperliquid.ts#L9-L10" },
   { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/frontend/src/lib/wallet/hyperliquid.ts#L29-L37" },
+  { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/frontend/src/lib/wallet/hyperliquid.ts#L43-L50" },
   { what = "license", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/LICENSE#L1-L3" },
   { what = "runtime", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/mcp_servers/hummingbot_api/server.py#L77" },
 ]
@@ -2169,7 +2170,7 @@ evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Unified multi-language API for 100+ crypto exchanges; the repository now ships an official MCP server (mcp/, npm ccxt-mcp) for market data, balances and opt-in trading, with config-owned capability tiers, preview-then-confirm writes, notional caps, secret redaction and an append-only audit log. CCXT also hosts a public endpoint of it that serves market data only, with no sign-in or keys."
-caveat = "ccxt-mcp is early (v0.1.3 at check). Trading, withdrawal and raw-endpoint tiers are enabled per account in a local config file that still holds the API keys, readable by any local agent with file access. Through the library, some exchanges carry a 1 bps builder fee for CCXT on top of their own; it is on unless you set the builderFee option to False."
+caveat = "ccxt-mcp is early (v0.1.3 at check). Trading, withdrawal and raw-endpoint tiers are enabled per account in a local config file that still holds the API keys, readable by any local agent with file access. Orders sent through CCXT carry a 1 bps builder fee for the project on some exchanges, on top of their own; it is on unless you set the builderFee option to False."
 sources = [
   { what = "orders", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L19-L25" },
   { what = "interface", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L31" },
@@ -3291,7 +3292,7 @@ evidence = "n/a"
 repro = "unverified"
 read = "readme"
 summary = "Monad Foundation's Rust and Python market-making framework: it records order books, tests signals, simulates queue position and latency, and trades live through the same Rust strategy loop on centralized exchanges and on-chain order books. The repository ships AGENTS.md rules and skills that teach a coding agent to add data sources and signals and to fit fair-value models."
-caveat = "A market-making engine, not an LLM trader: a coding agent helps build and test strategies, and the engine then quotes on its own. A live run starts stopped and sends no orders until an operator switches it to Normal in the LiveViewer page (or starts it with --initial-strategy-mode normal); after that nothing asks per order. It signs with private keys or exchange API keys you give it. Upstream calls it experimental and unaudited. Monte charges nothing on trades by default; an integrator fee applies on Aftermath only if you configure one. US equities are data only, through a paid Databento feed. The quickstart trades MON, the token of Monad's own chain."
+caveat = "A market-making engine, not an LLM trader: a coding agent helps build and test strategies, and the engine then quotes on its own. A live run starts stopped and sends no orders until an operator switches it to Normal in the LiveViewer page (or starts it with --initial-strategy-mode normal); after that nothing asks per order. It signs with private keys or exchange API keys you give it. Upstream calls it experimental and unaudited. Builder codes are optional and unset by default; one set for Aftermath can add an integrator fee. US equities are data only, through Databento or Pyth Pro. The quickstart simulates quoting MON, the token of Monad's own chain."
 sources = [
   { what = "orders", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L204" },
   { what = "orders", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/docs/operations/live-strategies.md?plain=1#L69-L73" },
@@ -3300,8 +3301,9 @@ sources = [
   { what = "interface", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L7-L9" },
   { what = "interface", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L24" },
   { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L216" },
-  { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L88-L94" },
+  { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L88-L96" },
   { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/docs/venues/order-entry/aftermath-perps.md?plain=1#L152-L155" },
+  { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/docs/venues/order-entry/polymarket.md?plain=1#L123" },
   { what = "notes", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L121" },
   { what = "license", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/LICENSE#L1-L2" },
 ]

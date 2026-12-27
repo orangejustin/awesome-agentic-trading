@@ -139,7 +139,7 @@
 
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp)：CoinMarketCap 官方託管的 MCP：加密資產報價、市場指標、技術分析、新聞和熱門敘事，需要 API key。
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp)：Dune 官方託管的 MCP：查詢資料表，對解碼後的鏈上資料編寫並執行 DuneSQL，按 API 額度計費。
-- [Equibles MCP (hosted)](https://equibles.com/docs/mcp)：Equibles 官方託管的 MCP：可搜尋的 SEC 檔案和財報電話會議記錄、基本面、13F 持倉、內部人和國會議員交易，以及美國和國際上市股票的價格。
+- [Equibles MCP (hosted)](https://equibles.com/docs/mcp)：Equibles 官方託管的 MCP：可搜尋的 SEC 文件和財報電話會議記錄、基本面、13F 持倉、內部人和國會議員交易，以及美國和國際上市股票的價格。
 - [Glassnode MCP Server](https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server)：Glassnode 官方託管的 MCP（測試版）：加密資產的鏈上指標，不用 key 時只有 30 天歷史。
 - [Kalshi MCP Server](https://docs.kalshi.com/getting_started/mcp)：Kalshi 官方託管的 MCP：預測市場的價格、規則和訂單簿，登入後還能讀自己的持倉；不能下單。
 - [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/)：Quiver Quantitative 官方託管的 MCP：國會議員交易、遊說、政府合約和 Polymarket 賠率；內部人交易和 13F 資料要更高一檔的方案。
