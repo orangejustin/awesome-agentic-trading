@@ -289,3 +289,28 @@ sources = [
   { what = "limit", url = "https://equibles.com/docs/mcp" },
   { what = "limit", url = "https://equibles.com/pricing" },
 ]
+
+[[service]]
+id = "bitpont-mcp"
+brief = "Bitpont compares swap and bridge quotes. The user signs each trade or approves a specific set of orders."
+brief_zh = "Bitpont 可比较代币兑换与跨链桥报价。用户逐笔签名，也可一次授权指定的一组订单。"
+name = "Bitpont MCP"
+provider = "Bitpont (LIMIT SRL)"
+url = "https://www.bitpont.com/developers/agent-connections/"
+layers = ["data", "execution"]
+orders = "live"
+checked = "2026-12-27"
+reads = "DeFi markets, lending rates, swap and bridge quotes, and the delivery status of a bridge transfer."
+reads_zh = "可查询 DeFi 市场数据、借贷利率、代币兑换与跨链桥报价，以及跨链转账的到账状态。"
+order_path = "LIMIT SRL operates Bitpont. The agent prepares a trade for the user to sign with a wallet. A user can also sign a session approval covering only the listed trade tickets."
+order_path_zh = "Bitpont 由 LIMIT SRL 运营。智能体准备交易，用户用钱包签名。用户也可签署会话授权，仅允许执行清单中列出的交易。"
+limit = "Most swap routes carry a 0.40% interface fee in addition to venue and network costs. Bitpont charges 0% on 1inch market swaps and on KyberSwap market swaps on Etherlink and MegaETH. Its referral program pays inviters 20% of qualifying fees Bitpont receives."
+limit_zh = "除交易平台和网络费用外，多数兑换路径还收取 0.40% 的界面费。通过 1inch 进行市价兑换，或在 Etherlink 和 MegaETH 上通过 KyberSwap 进行市价兑换，Bitpont 均不收取界面费。推荐计划将 Bitpont 实际收到的符合条件的手续费的 20% 分给邀请人。"
+sources = [
+  { what = "data", url = "https://www.bitpont.com/developers/agent-connections/" },
+  { what = "data", url = "https://www.bitpont.com/developers/free-access/" },
+  { what = "orders", url = "https://www.bitpont.com/help/ai-agents/wallet-signing-and-order-recovery/" },
+  { what = "orders", url = "https://www.bitpont.com/terms/" },
+  { what = "limit", url = "https://www.bitpont.com/fees/" },
+  { what = "limit", url = "https://www.bitpont.com/referrals/" },
+]
