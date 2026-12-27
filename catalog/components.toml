@@ -199,39 +199,40 @@ verification = "docs"
 [[component]]
 id = "ccxt"
 language = "TypeScript source, transpiled to JavaScript, Python, PHP, C#, Go, Java and Rust"
-runtime = "Node 18+, Python 3.10+ (pyproject), PHP 8.1+, .NET netstandard2.0/2.1, Go 1.20+, Java 21+; ccxt-mcp needs Node 18+"
-install = "pip install ccxt (or npm install ccxt); MCP server via npx -y ccxt-mcp"
-interface = ["python-lib", "cli", "mcp"]
+runtime = "Node 18+, Python 3.10+ (pyproject), PHP 8.1+, .NET netstandard2.0/2.1, Go 1.20+, Java 21+; ccxt-mcp needs Node 20+"
+install = "pip install ccxt (or npm install ccxt); local MCP server via npx -y ccxt-mcp, or the hosted read-only one at https://mcp.ccxt.com/mcp"
+interface = ["python-lib", "cli", "mcp", "hosted"]
 inputs = "Exchange id, unified symbol and method arguments (order type, side, amount, price); exchange API keys for private calls"
 outputs = "Unified tickers, order books, trades, OHLCV, balances and order objects; orders sent to the exchange; the same through CLI and MCP tools"
-keys_cost = "Public market data needs no key; trading needs exchange API keys; an optional 1 bps builder fee applies on some exchanges"
+keys_cost = "Public market data needs no key; trading needs exchange API keys; a 1 bps builder fee applies on some exchanges unless you turn it off"
 orders = "live"
 integrations = [
   { with = "vibe-trading", note = "Vibe-Trading depends on ccxt for crypto history across 100+ exchanges in its crypto fallback chain; documented on the Vibe-Trading side", url = "https://github.com/HKUDS/Vibe-Trading/blob/9755ac94c1f5cc1582f6ae4e62aa041cee7f46ff/guides/capabilities.md?plain=1#L20" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L5" },
-  { what = "language", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L228-L236" },
-  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L25" },
-  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/pyproject.toml?plain=1#L14" },
-  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/package.json?plain=1#L20-L22" },
-  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L26" },
-  { what = "install", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L288-L294" },
-  { what = "install", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L248-L256" },
-  { what = "install", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L1122-L1130" },
-  { what = "interface", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L1075-L1087" },
-  { what = "interface", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L1122-L1136" },
-  { what = "io", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L493-L518" },
-  { what = "io", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L585-L631" },
-  { what = "keys", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L493" },
-  { what = "keys", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L506" },
-  { what = "keys", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L212" },
-  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L506-L505" },
-  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L1096" },
-  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L125-L135" },
-  { what = "notes", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L179-L181" },
-  { what = "notes", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/README.md?plain=1#L220-L221" },
-  { what = "notes", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/package.json?plain=1#L3" },
+  { what = "language", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L5" },
+  { what = "language", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L231-L239" },
+  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L25" },
+  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/pyproject.toml?plain=1#L14" },
+  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/package.json?plain=1#L43-L45" },
+  { what = "runtime", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L44" },
+  { what = "install", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L291-L297" },
+  { what = "install", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L251-L259" },
+  { what = "install", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L1125-L1133" },
+  { what = "interface", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L1078-L1090" },
+  { what = "interface", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L1125-L1139" },
+  { what = "interface", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L31" },
+  { what = "io", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L496-L521" },
+  { what = "io", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L588-L634" },
+  { what = "keys", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L496" },
+  { what = "keys", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L509" },
+  { what = "keys", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L215" },
+  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L511-L516" },
+  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L1099" },
+  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L143-L153" },
+  { what = "notes", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L182-L184" },
+  { what = "notes", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L223-L224" },
+  { what = "notes", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/package.json?plain=1#L3" },
 ]
 notes = "Also covers prediction markets. README install notes say Node 7.6+ and Python 3.7+, older than the manifests (Node >=18, Python >=3.10). ccxt-mcp is v0.1.3."
 verification = "docs"
@@ -248,25 +249,25 @@ keys_cost = "Engine is free (LGPL-3.0); each venue or data adapter uses that pro
 orders = "live"
 integrations = []
 sources = [
-  { what = "language", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L30-L39" },
-  { what = "language", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/Cargo.toml?plain=1#L54-L59" },
-  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L17-L22" },
-  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L85-L88" },
-  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L366-L368" },
-  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/python/pyproject.toml?plain=1#L25" },
-  { what = "install", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L271-L290" },
-  { what = "interface", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L33-L35" },
-  { what = "interface", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L555-L560" },
-  { what = "io", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L52-L62" },
-  { what = "io", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L100-L105" },
-  { what = "io", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L292-L296" },
-  { what = "keys", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/docs/integrations/binance.md?plain=1#L1580-L1587" },
-  { what = "keys", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/docs/integrations/databento.md?plain=1#L234-L236" },
-  { what = "orders", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L41-L44" },
-  { what = "orders", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L280-L282" },
-  { what = "notes", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L284-L290" },
-  { what = "notes", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L519-L521" },
-  { what = "notes", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/docs/integrations/databento.md?plain=1#L5-L8" },
+  { what = "language", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L30-L39" },
+  { what = "language", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/Cargo.toml?plain=1#L58-L63" },
+  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L17-L22" },
+  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L85-L88" },
+  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L367-L369" },
+  { what = "runtime", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/python/pyproject.toml?plain=1#L25" },
+  { what = "install", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L272-L291" },
+  { what = "interface", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L33-L35" },
+  { what = "interface", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L556-L561" },
+  { what = "io", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L52-L62" },
+  { what = "io", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L100-L105" },
+  { what = "io", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L293-L297" },
+  { what = "keys", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/docs/integrations/binance.md?plain=1#L1643-L1650" },
+  { what = "keys", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/docs/integrations/databento.md?plain=1#L234-L236" },
+  { what = "orders", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L41-L44" },
+  { what = "orders", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L281-L283" },
+  { what = "notes", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L285-L291" },
+  { what = "notes", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L520-L522" },
+  { what = "notes", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/docs/integrations/databento.md?plain=1#L5-L8" },
 ]
 notes = "v2 is a release candidate: plain pip install gets v1, whose API differs from the docs. Redis optional. A sandbox adapter gives simulated execution."
 verification = "docs"
@@ -350,25 +351,25 @@ outputs = "Side-by-side eval results in the CLI and web viewer, pass/fail metric
 keys_cost = "Most LLM providers need an API key (e.g. OPENAI_API_KEY); evals run locally"
 orders = "none"
 integrations = [
-  { with = "langfuse", note = "Resolves langfuse:// prompt references and can fetch Langfuse traces during evals", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/site/docs/integrations/langfuse.md?plain=1#L6-L38" },
+  { with = "langfuse", note = "Resolves langfuse:// prompt references and can fetch Langfuse traces during evals", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/site/docs/integrations/langfuse.md?plain=1#L6-L38" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/package.json?plain=1#L1-L12" },
-  { what = "runtime", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/package.json?plain=1#L49-L51" },
-  { what = "runtime", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L32" },
-  { what = "runtime", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/Dockerfile?plain=1#L87-L103" },
-  { what = "install", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L25-L32" },
-  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L12" },
-  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L40-L46" },
-  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/src/commands/mcp/index.ts?plain=1#L8-L13" },
-  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/Dockerfile?plain=1#L87-L103" },
-  { what = "io", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L50-L57" },
-  { what = "io", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L67" },
-  { what = "keys", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L34-L38" },
-  { what = "keys", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L74" },
-  { what = "orders", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L12" },
-  { what = "notes", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L23" },
-  { what = "notes", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L86" },
+  { what = "language", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/package.json?plain=1#L1-L12" },
+  { what = "runtime", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/package.json?plain=1#L53-L55" },
+  { what = "runtime", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L32" },
+  { what = "runtime", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/Dockerfile?plain=1#L98-L114" },
+  { what = "install", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L25-L32" },
+  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L12" },
+  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L40-L46" },
+  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/src/commands/mcp/index.ts?plain=1#L8-L13" },
+  { what = "interface", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/Dockerfile?plain=1#L98-L114" },
+  { what = "io", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L50-L57" },
+  { what = "io", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L67" },
+  { what = "keys", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L34-L38" },
+  { what = "keys", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L74" },
+  { what = "orders", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L12" },
+  { what = "notes", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L23" },
+  { what = "notes", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L86" },
 ]
 notes = "Also a Node.js library, not a Python one. The README says Promptfoo is now part of OpenAI and remains MIT-licensed."
 verification = "docs"
@@ -384,26 +385,26 @@ outputs = "Trace and session views, versioned prompts, evaluation scores, datase
 keys_cost = "Project public and secret API keys; Cloud has a free tier; self-hosting is free; ee/ directories fall under a separate license"
 orders = "none"
 integrations = [
-  { with = "promptfoo", note = "Langfuse README lists Promptfoo as an integrated tool and as a project using Langfuse", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L173" },
+  { with = "promptfoo", note = "Langfuse README lists Promptfoo as an integrated tool and as a project using Langfuse", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L173" },
 ]
 sources = [
-  { what = "language", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/web/package.json?plain=1#L146" },
-  { what = "language", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/ai-gateway/Cargo.toml?plain=1#L1-L6" },
-  { what = "language", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L279" },
-  { what = "runtime", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L103-L120" },
-  { what = "runtime", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/docker-compose.yml?plain=1#L9-L275" },
-  { what = "runtime", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/package.json?plain=1#L7-L10" },
-  { what = "install", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L107-L116" },
-  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L77-L91" },
-  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L147" },
-  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/web/src/features/mcp/README.md?plain=1#L1-L3" },
-  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L204-L240" },
-  { what = "io", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L77-L85" },
-  { what = "keys", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L198-L222" },
-  { what = "keys", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L97-L99" },
-  { what = "keys", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/LICENSE?plain=1#L3-L7" },
-  { what = "orders", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L62" },
-  { what = "notes", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L70" },
+  { what = "language", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/web/package.json?plain=1#L150" },
+  { what = "language", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/ai-gateway/Cargo.toml?plain=1#L1-L6" },
+  { what = "language", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L279" },
+  { what = "runtime", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L103-L120" },
+  { what = "runtime", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/docker-compose.yml?plain=1#L9-L275" },
+  { what = "runtime", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/package.json?plain=1#L7-L10" },
+  { what = "install", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L107-L116" },
+  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L77-L91" },
+  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L147" },
+  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/web/src/features/mcp/README.md?plain=1#L1-L3" },
+  { what = "interface", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L204-L240" },
+  { what = "io", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L77-L85" },
+  { what = "keys", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L198-L222" },
+  { what = "keys", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L97-L99" },
+  { what = "keys", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/LICENSE?plain=1#L3-L7" },
+  { what = "orders", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L62" },
+  { what = "notes", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L70" },
 ]
 notes = "Python and JS/TS SDKs are separate packages (pip install langfuse). The MCP server is built into the web app. README says Langfuse joined ClickHouse in January 2026."
 verification = "docs"
@@ -582,7 +583,7 @@ steps = [
 gaps = "Not run end to end by us. Feeding FinRobot's runs into promptfoo tests and Langfuse traces is your work: neither project documents it. Record each filing's acceptance time, not the fetch time, and check the generated text against the computed numbers."
 links = [
   { label = "FinRobot V2 depends on edgartools", url = "https://github.com/AI4Finance-Foundation/FinRobot/blob/b22459c0a7dcabb3113097f82fa9461534d428f3/finrobot_desktop/pyproject.toml?plain=1#L40" },
-  { label = "promptfoo's Langfuse integration", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/site/docs/integrations/langfuse.md?plain=1#L6-L38" },
+  { label = "promptfoo's Langfuse integration", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/site/docs/integrations/langfuse.md?plain=1#L6-L38" },
 ]
 
 [[recipe]]

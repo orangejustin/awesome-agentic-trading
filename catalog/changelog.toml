@@ -139,3 +139,10 @@ date = "2026-12-24"
 pr = 29
 summary = "Corrected the first-version dates of seven papers to the dates arXiv records, and updated the title of KTD-FIN (formerly From Knowing to Doing), which its authors renamed in a new version, so the weekly source check passes again."
 summary_zh = "把七篇论文的首版日期改成 arXiv 记录的日期，并按作者在新版本里的改名，把 From Knowing to Doing 的标题更新为 KTD-FIN，每周来源核验重新通过。"
+
+[[change]]
+date = "2026-12-26"
+pr = 30
+repos = 1
+summary = "Added Monte, Monad Foundation's market-making framework with skills for coding agents, and Equibles' hosted MCP. Re-read seven listed repositories at their current upstream: CCXT now also hosts a read-only MCP endpoint. Condor and CCXT entries now state their 1 bps builder fees, and OpenCLI's says its README carries sponsor links."
+summary_zh = "新增 Monad Foundation 的做市框架 Monte（带给编程智能体用的 skill）和 Equibles 官方托管的 MCP。按上游现状重读 7 个已收录仓库：CCXT 官方现在也提供一个托管的只读 MCP。Condor 和 CCXT 的条目补上了各自 1 个基点的 builder 费，OpenCLI 的条目注明 README 里有赞助商链接。"

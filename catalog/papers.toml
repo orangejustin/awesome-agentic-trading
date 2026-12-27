@@ -670,12 +670,12 @@ title = "KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock 
 first_author = "Taojie Zhu"
 n_authors = 10
 published = "2026-05-27"
-updated = "2026-05-27"
+updated = "2026-12-21"
 layer = "harness"
 category = "harness-bench"
 kind = "benchmark"
 read = "card"
-summary = "KTD-Fin: masks identifiers and dates, and attributes returns Barra-style to market, style and selection alpha; on CSI300 2024-2026 the leakage-controlled returns of ten LLM agents are largely passive exposure."
+summary = "KTD-FIN: masks identifiers and dates, and attributes returns Barra-style to market, style and selection alpha; on CSI300 2024-2026 the leakage-controlled returns of ten LLM agents are largely passive exposure, and nine of the ten have negative selection alpha."
 
 [[paper]]
 arxiv = "2606.29771"
@@ -871,7 +871,7 @@ title = "Fake News, Real Crashes: Information Injection Attacks on LLM Financial
 first_author = "Mengxiao Wang"
 n_authors = 2
 published = "2026-10-19"
-updated = "2026-10-19"
+updated = "2026-12-19"
 layer = "harness"
 category = "harness-robustness"
 kind = "benchmark"

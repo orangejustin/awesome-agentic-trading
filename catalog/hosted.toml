@@ -268,3 +268,24 @@ sources = [
   { what = "data", url = "https://upstox.com/developer/api-documentation/mcp-integration" },
   { what = "limit", url = "https://upstox.com/developer/api-documentation/mcp-integration" },
 ]
+
+[[service]]
+id = "equibles-mcp"
+brief = "Equibles' hosted MCP: searchable SEC filings and earnings-call transcripts, fundamentals, 13F, insider and congressional trades and prices for US and international listings"
+brief_zh = "Equibles 官方托管的 MCP：可搜索的 SEC 文件和财报电话会议记录、基本面、13F 持仓、内部人和国会议员交易，以及美国和国际上市股票的价格"
+name = "Equibles MCP (hosted)"
+provider = "Equibles"
+url = "https://equibles.com/docs/mcp"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-26"
+reads = "181 research tools: SEC filing search and reading, earnings-call transcripts, financial statements, valuation, analyst estimates, prices and technicals, options, short interest, 13F holders, funds and ETFs, insider and congressional trades, economic series, futures positioning, crypto and forex. Portfolio tools save lots and a watchlist to the user's own Equibles account."
+reads_zh = "181 个研究工具：SEC 文件的搜索和阅读、财报电话会议记录、财务报表、估值、分析师预期、价格和技术指标、期权、卖空数据、13F 持有人、基金和 ETF、内部人和国会议员交易、经济数据、期货持仓、加密资产和外汇。投资组合类工具只把持仓批次和自选股存进用户自己的 Equibles 账户。"
+limit = "Needs an Equibles account. The free plan allows 100 requests a day, shared with the REST API; live quotes and option chains need a paid plan. The self-hosted Equibles repository in this list has fewer tools."
+limit_zh = "需要 Equibles 账户。免费方案每天 100 次请求，和 REST API 共用；实时报价和期权链要付费方案。本清单里自托管的 Equibles 仓库工具更少。"
+sources = [
+  { what = "data", url = "https://equibles.com/docs/mcp" },
+  { what = "data", url = "https://equibles.com/docs/mcp/tools" },
+  { what = "limit", url = "https://equibles.com/docs/mcp" },
+  { what = "limit", url = "https://equibles.com/pricing" },
+]
