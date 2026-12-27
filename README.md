@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="MIT license"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->116 repositories (98 open source · 7 mixed or restricted license · 11 license unclear) · 89 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->117 repositories (99 open source · 7 mixed or restricted license · 11 license unclear) · 89 papers · 49 articles and posts · 5 deep dives<!-- /gen:headline --> · <a href="#how-this-list-is-curated">how entries are checked</a></sub></p>
 
 <p align="center">
   <b><a href="#start-here">Start here</a></b> &nbsp;·&nbsp;
@@ -67,7 +67,7 @@ Data, Agent and Execution form the pipeline (see, think, act). The Harness wraps
 |---|---|---|---|---|
 | [1. Data layer](layers/data.md) | What did the agent know, and when did it know it? | 26 | 6 | 7 |
 | [2. Agent layer](layers/agent.md) | Given the signals, what is the call, and how is it argued? | 12 | 26 | 3 |
-| [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 26 | 3 | 13 |
+| [3. Execution layer](layers/execution.md) | How does a decision become a fill, safely? | 27 | 3 | 13 |
 | [4. Harness layer](layers/harness.md) | Is the result real, and would we notice if it stopped being real? | 28 | 35 | 16 |
 | [5. Application layer](layers/application.md) | What end-to-end job does it do for a user? | 24 | 12 | 10 |
 <!-- /gen:stack -->
@@ -117,6 +117,7 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp) — CoinMarketCap's hosted MCP: crypto quotes, market metrics, technical analysis, news and trending narratives, with an API key.
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp) — Dune's hosted MCP: find tables, then write and run DuneSQL over decoded on-chain data, paid for in API credits.
+- [Equibles MCP (hosted)](https://equibles.com/docs/mcp) — Equibles' hosted MCP: searchable SEC filings and earnings-call transcripts, fundamentals, 13F, insider and congressional trades and prices for US and international listings.
 - [Glassnode MCP Server](https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server) — Glassnode's hosted MCP, in beta: on-chain metrics for crypto assets, with 30 days of history when used without a key.
 - [Kalshi MCP Server](https://docs.kalshi.com/getting_started/mcp) — Kalshi's hosted MCP: prediction-market prices, rules and order books, plus your positions once signed in; it places no orders.
 - [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/) — Quiver Quantitative's hosted MCP: congressional trades, lobbying, government contracts and Polymarket odds; insider and 13F data on the higher plan.
@@ -152,11 +153,11 @@ IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, 
 
 ### 3. Execution layer: how it acts
 
-[All 26 repositories, with limits and evidence →](layers/execution.md)
+[All 27 repositories, with limits and evidence →](layers/execution.md)
 
 #### Broker and venue tools for agents
 
-- [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L16-L22) — Unified API for 100+ crypto exchanges, now with an official MCP server built around guardrails.
+- [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L19-L25) — Unified API for 100+ crypto exchanges, now with an official MCP server built around guardrails.
 - [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/0d52c8da0e55102e6159892a92876d36ba61d76d/README.md?plain=1#L200-L204) — Gives an AI agent a crypto wallet and onchain actions: transfers, swaps, payments.
 - [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/9daa38cc41d2327467b8dd83cceb06b457074cbc/README.md?plain=1#L245-L258) — MCP server letting LLM clients query market data and place Alpaca orders.
 - [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/README.md?plain=1#L116-L118) — Kraken's CLI and MCP server: live orders, funding and a built-in paper engine at live prices.
@@ -165,10 +166,11 @@ IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, 
 
 #### Trading engines and order pipelines
 
-- [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L61) — Event-driven engine running the same strategy code in backtest and live.
+- [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L61) — Event-driven engine running the same strategy code in backtest and live.
 - [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L97) — Event-driven algorithmic trading engine for research, backtesting and live trading.
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) [🔬](docs/teardowns/finrl-x.md) — Weight-centric pipeline that backtests target weights and sends them to a broker.
 - [Freqtrade](https://github.com/freqtrade/freqtrade) [⚡](https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/freqtrade/exchange/exchange.py#L1515) — Crypto trading bot with backtests, dry-run, REST API and Telegram control, and FreqAI including RL agents.
+- [Monte](https://github.com/monad-xyz/monte) [⚡](https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L204) — Rust and Python market-making framework: the same strategy loop in replay, simulation and live trading, with skills for coding agents.
 
 #### Official broker MCPs (hosted, closed source)
 
@@ -212,7 +214,7 @@ IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, 
 
 - [Harbor](https://github.com/harbor-framework/harbor) — Containerized agent evaluation: tasks, independent verifiers that write rewards, benchmarks and RL rollouts.
 - [Harness²](https://github.com/google-research/harness2) — Research framework that tunes an agent's harness (prompts, tools, memory, skills) per task with weights fixed.
-- [Langfuse](https://github.com/langfuse/langfuse) [❓](https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/LICENSE) — Self-hostable tracing, prompt management and evals for LLM apps and agents.
+- [Langfuse](https://github.com/langfuse/langfuse) [❓](https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/LICENSE) — Self-hostable tracing, prompt management and evals for LLM apps and agents.
 - [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) — Step-by-step tutorial that builds a small coding-agent harness from scratch in Python.
 - [Pi (with Pi Durable)](https://github.com/earendil-works/pi) — Minimal, hackable TypeScript agent harness; Pi Durable checkpoints each step so runs resume after a crash.
 - [2 more →](layers/harness.md#agent-harness-loops-evals-traces-and-state)

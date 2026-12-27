@@ -47,7 +47,7 @@
 <text x="652" y="330" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 券商与交易所工具</text>
 <text x="652" y="350" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 引擎：回测与实盘同一套代码</text>
 <text x="652" y="370" font-size="12.5" font-weight="400" fill="#2F2E2B" text-anchor="start" >· 把目标权重变成订单</text>
-<text x="652" y="406" font-size="12" font-weight="600" fill="#B5694F" text-anchor="start" >26 个仓库 · 3 篇论文</text>
+<text x="652" y="406" font-size="12" font-weight="600" fill="#B5694F" text-anchor="start" >27 个仓库 · 3 篇论文</text>
 <path d="M326 336 L344 336" stroke="#6B6760" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
 <path d="M614 336 L632 336" stroke="#6B6760" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
 <path d="M768 422 L768 446 L192 446 L192 426" stroke="#5E8A64" stroke-width="1.6" stroke-dasharray="6 5" fill="none" marker-end="url(#a)"/>

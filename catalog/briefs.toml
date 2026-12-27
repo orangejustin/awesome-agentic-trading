@@ -604,10 +604,10 @@ limit_zh = "Yahoo 与 CoinGecko 数据可能延迟；README 推广付费托管�
 [condor]
 tagline = "Telegram bot and dashboard with LLM agents that monitor and trade through a Hummingbot API deployment"
 audience = "Hummingbot users who want chat and agent control of bots, orders and DEX positions"
-limit = "Places real crypto orders and stores exchange keys; needs Hummingbot API; usage telemetry on by default"
+limit = "Places real crypto orders and stores exchange keys; needs Hummingbot API; 1 bps builder fee on Hyperliquid trades"
 tagline_zh = "通过 Hummingbot API 监控和交易的 Telegram 机器人与面板，内置 LLM 智能体"
 audience_zh = "想用聊天和智能体管理机器人、订单与 DEX 仓位的 Hummingbot 用户"
-limit_zh = "会下真实加密订单并保存交易所密钥；需部署 Hummingbot API；使用统计默认开启"
+limit_zh = "会下真实加密订单并保存交易所密钥；需部署 Hummingbot API；Hyperliquid 成交另收 1 个基点的 builder 费"
 
 [bybit-trading-mcp]
 tagline = "Bybit's own MCP server: about 400 V5 API tools from market data to orders, loans and earn"
@@ -952,3 +952,11 @@ limit = "Pine v6 support is experimental; the CLI fetches only Binance data or r
 tagline_zh = "在 Node 或浏览器里运行 Pine Script 指标和策略；pinets-cli 把结果以 JSON 返回给智能体"
 audience_zh = "想让智能体编写 Pine Script、并在 TradingView 之外检验信号的开发者"
 limit_zh = "Pine v6 支持仍是实验性的；CLI 只取 Binance 数据或读 JSON 文件；不下单"
+
+[monte]
+tagline = "Rust and Python market-making framework: the same strategy loop in replay, simulation and live trading, with skills for coding agents"
+audience = "Builders who want a coding agent to develop and test order-book strategies on crypto venues"
+limit = "Not an LLM trader; once an operator enables a live run it quotes without per-order approval; experimental and unaudited"
+tagline_zh = "Rust 和 Python 做市框架：回放、模拟和实盘用同一套策略循环，附带给编程智能体用的 skill"
+audience_zh = "想让编程智能体在加密货币交易场所上开发和测试订单簿策略的开发者"
+limit_zh = "不是 LLM 交易员；操作者启用实盘后就自动报价，不再逐单审批；仍属实验性，未经审计"

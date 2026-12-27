@@ -558,17 +558,17 @@ license_status = "open"
 license_file = "LICENSE"
 stars = "30.4k"
 stars_asof = "2026-10-21"
-last_commit = "2026-12-06"
-last_sha = "49125fa070b5e48cf0663fc917f8be3024ea010d"
-checked = "2026-12-06"
+last_commit = "2026-12-25"
+last_sha = "32da20f640e4b52829265c56e9db6e7b46fa488f"
+checked = "2026-12-26"
 evidence = "n/a"
 repro = "unverified"
 read = "readme"
 summary = "High-performance event-driven engine meant to run the same strategy code in backtest and live."
 caveat = "A general engine, not LLM-specific: agent integration is up to you. The docs cover v2, whose wheels are release candidates installed with --pre; the authors do not recommend them yet for live trading with real capital, and v1 receives only security backports."
 sources = [
-  { what = "orders", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L61" },
-  { what = "limit", url = "https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L271-L282" },
+  { what = "orders", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L61" },
+  { what = "limit", url = "https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L272-L283" },
 ]
 
 [[project]]
@@ -897,18 +897,20 @@ stars = "257"
 stars_asof = "2026-11-10"
 last_commit = "2026-11-26"
 last_sha = "2d8f563667eaa1dcadc7ed7848a29a10d095df54"
-checked = "2026-12-06"
+checked = "2026-12-26"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Hummingbot Foundation's Telegram bot and web dashboard for a Hummingbot API deployment: portfolio and bot monitoring, order entry on centralized exchanges, DEX swaps and liquidity positions, plus LLM agents that can be asked, delegated to or run on a loop. The repository bundles an MCP server for Hummingbot API."
-caveat = "Controls real trading: orders, balances, bots and stored exchange keys, through a separately running Hummingbot API (Docker). Agents can run their own tick strategy autonomously; dry-run is supported but live is one setting away. Local mode has no login. Anonymous usage telemetry is on by default once the admin has seen a notice (CONDOR_TELEMETRY=off disables it)."
+caveat = "Controls real trading: orders, balances, bots and stored exchange keys, through a separately running Hummingbot API (Docker). Agents can run their own tick strategy autonomously; dry-run is supported but live is one setting away. Local mode has no login. Anonymous usage telemetry is on by default once the admin has seen a notice (CONDOR_TELEMETRY=off disables it). Connecting Hyperliquid has you sign off on a 1 bps builder fee on trades, paid to the Hummingbot Foundation."
 sources = [
   { what = "orders", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L29-L31" },
   { what = "orders", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L9" },
   { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L34" },
   { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L15-L23" },
   { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/README.md?plain=1#L112-L115" },
+  { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/frontend/src/lib/wallet/hyperliquid.ts#L9-L10" },
+  { what = "limit", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/frontend/src/lib/wallet/hyperliquid.ts#L29-L37" },
   { what = "license", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/LICENSE#L1-L3" },
   { what = "runtime", url = "https://github.com/hummingbot/condor/blob/2d8f563667eaa1dcadc7ed7848a29a10d095df54/mcp_servers/hummingbot_api/server.py#L77" },
 ]
@@ -1699,14 +1701,17 @@ general = true
 license = "Apache-2.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-16"
-last_sha = "f0a9f7d2a4d5f59d7b03d0571075e4d8eaf20fec"
-checked = "2026-12-17"
+last_commit = "2026-12-23"
+last_sha = "58cef043024beae4396624d38f22d8dc098c64e1"
+checked = "2026-12-26"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Browser-automation CLI that turns websites into deterministic JSON commands through site adapters and can drive your logged-in Chrome; the backend Agent-Reach uses for some platforms."
-caveat = "Acts through your real logged-in browser session, with your account's privileges; adapters break when sites change; platform-terms risk."
+caveat = "Acts through your real logged-in browser session, with your account's privileges; adapters break when sites change; platform-terms risk. The README opens with sponsor ads for proxy, scraping and model-gateway services, most of them through links carrying an OpenCLI referral tag."
+sources = [
+  { what = "limit", url = "https://github.com/jackwener/OpenCLI/blob/58cef043024beae4396624d38f22d8dc098c64e1/README.md?plain=1#L14-L45" },
+]
 
 [[project]]
 id = "trafilatura"
@@ -1900,16 +1905,16 @@ general = true
 license = "MIT"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-04"
-last_sha = "8d906a92366bec2f7ce09c4500718e858a196835"
-checked = "2026-12-06"
+last_commit = "2026-12-26"
+last_sha = "3642882987aea8dcd4084bf76ac94a1c0142cd7f"
+checked = "2026-12-26"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "CLI and library for declarative evaluation and red-teaming of prompts, agents and RAG pipelines across model providers, with CI integration."
 caveat = "Generic: trading-specific graders, market fixtures and P&L-aware metrics are yours to write. Promptfoo is now part of OpenAI and says it remains open source and MIT licensed."
 sources = [
-  { what = "notes", url = "https://github.com/promptfoo/promptfoo/blob/8d906a92366bec2f7ce09c4500718e858a196835/README.md?plain=1#L23" },
+  { what = "notes", url = "https://github.com/promptfoo/promptfoo/blob/3642882987aea8dcd4084bf76ac94a1c0142cd7f/README.md?plain=1#L23" },
 ]
 
 [[project]]
@@ -1924,17 +1929,17 @@ general = true
 license = "MIT + proprietary ee/"
 license_status = "mixed"
 license_file = "LICENSE"
-last_commit = "2026-12-04"
-last_sha = "3f5a1bec99be5aadb5b46d95e91bd380faf77052"
-checked = "2026-12-06"
+last_commit = "2026-12-25"
+last_sha = "c2cd4f9fa09437cfc9c0557622ea969b1822da67"
+checked = "2026-12-26"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Open-source LLM observability and evals platform: tracing, prompt management, datasets and evaluations; self-hostable."
 caveat = "Mixed licensing: the ee/ directories use their own license. Self-hosting needs several services. Part of ClickHouse since January 2026."
 sources = [
-  { what = "license", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/LICENSE#L1-L7" },
-  { what = "notes", url = "https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/README.md?plain=1#L70" },
+  { what = "license", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/LICENSE#L1-L7" },
+  { what = "notes", url = "https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/README.md?plain=1#L70" },
 ]
 
 [[project]]
@@ -2157,16 +2162,18 @@ license_status = "open"
 license_file = "LICENSE.txt"
 stars = "44.6k"
 stars_asof = "2026-10-26"
-last_commit = "2026-12-05"
-last_sha = "c8ac0b4547f98559a626166f50b9fe24c0e18ad9"
-checked = "2026-12-06"
+last_commit = "2026-12-26"
+last_sha = "4c78eaf0e4c209b75e55f2b173ebc772331b4148"
+checked = "2026-12-26"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
-summary = "Unified multi-language API for 100+ crypto exchanges; the repository now ships an official MCP server (mcp/, npm ccxt-mcp) for market data, balances and opt-in trading, with config-owned capability tiers, preview-then-confirm writes, notional caps, secret redaction and an append-only audit log."
-caveat = "ccxt-mcp is early (v0.1.3 at check). Trading, withdrawal and raw-endpoint tiers are enabled per account in a local config file that still holds the API keys, readable by any local agent with file access."
+summary = "Unified multi-language API for 100+ crypto exchanges; the repository now ships an official MCP server (mcp/, npm ccxt-mcp) for market data, balances and opt-in trading, with config-owned capability tiers, preview-then-confirm writes, notional caps, secret redaction and an append-only audit log. CCXT also hosts a public endpoint of it that serves market data only, with no sign-in or keys."
+caveat = "ccxt-mcp is early (v0.1.3 at check). Trading, withdrawal and raw-endpoint tiers are enabled per account in a local config file that still holds the API keys, readable by any local agent with file access. Through the library, some exchanges carry a 1 bps builder fee for CCXT on top of their own; it is on unless you set the builderFee option to False."
 sources = [
-  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L16-L22" },
+  { what = "orders", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L19-L25" },
+  { what = "interface", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L31" },
+  { what = "limit", url = "https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/README.md?plain=1#L215" },
 ]
 
 [[project]]
@@ -3218,22 +3225,22 @@ orders = "none"
 license = "AGPL-3.0"
 license_status = "open"
 license_file = "LICENSE"
-last_commit = "2026-12-17"
-last_sha = "5529e1d51909881e401a440f0d903e35ba29f6f4"
-checked = "2026-12-17"
+last_commit = "2026-12-26"
+last_sha = "8bbfcb521ad1131b28aabc7961f401ad17213d2d"
+checked = "2026-12-26"
 evidence = "n/a"
 repro = "n/a"
 read = "readme"
 summary = "Self-hosted .NET service, run with Docker Compose, that scrapes and stores SEC filings and XBRL financials, 13F holdings, insider and congressional trades, FINRA and SEC short data, FRED and other central-bank series, CFTC and CBOE positioning and government contracts, and serves them to agents as 74 MCP tools; MCP access needs no account or key."
 caveat = "Daily stock prices come only from an Equibles account through its API: a new install has no prices until one is connected, every request counts against the account's daily limit (the README's free key allows 100 a day), and mirroring every US listing needs the Pro plan. The Yahoo Finance price source was removed on 2026-11-30. FINRA and FRED data need free keys. The README also promotes Equibles Cloud, a hosted version with more tools. AGPL-3.0: a modified copy run as a network service must publish its source."
 sources = [
-  { what = "data", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L12" },
-  { what = "data", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L22" },
-  { what = "limit", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L129-L147" },
-  { what = "limit", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L14-L16" },
-  { what = "keys", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L105-L126" },
-  { what = "install", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/README.md?plain=1#L76-L88" },
-  { what = "license", url = "https://github.com/daniel3303/Equibles/blob/5529e1d51909881e401a440f0d903e35ba29f6f4/LICENSE#L1-L2" },
+  { what = "data", url = "https://github.com/daniel3303/Equibles/blob/8bbfcb521ad1131b28aabc7961f401ad17213d2d/README.md?plain=1#L12" },
+  { what = "data", url = "https://github.com/daniel3303/Equibles/blob/8bbfcb521ad1131b28aabc7961f401ad17213d2d/README.md?plain=1#L22" },
+  { what = "limit", url = "https://github.com/daniel3303/Equibles/blob/8bbfcb521ad1131b28aabc7961f401ad17213d2d/README.md?plain=1#L129-L147" },
+  { what = "limit", url = "https://github.com/daniel3303/Equibles/blob/8bbfcb521ad1131b28aabc7961f401ad17213d2d/README.md?plain=1#L14-L16" },
+  { what = "keys", url = "https://github.com/daniel3303/Equibles/blob/8bbfcb521ad1131b28aabc7961f401ad17213d2d/README.md?plain=1#L105-L126" },
+  { what = "install", url = "https://github.com/daniel3303/Equibles/blob/8bbfcb521ad1131b28aabc7961f401ad17213d2d/README.md?plain=1#L76-L88" },
+  { what = "license", url = "https://github.com/daniel3303/Equibles/blob/8bbfcb521ad1131b28aabc7961f401ad17213d2d/LICENSE#L1-L2" },
 ]
 
 [[project]]
@@ -3263,4 +3270,38 @@ sources = [
   { what = "limit", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L110" },
   { what = "license", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/README.md?plain=1#L476-L481" },
   { what = "license", url = "https://github.com/LuxAlgo/PineTS/blob/7b6a48e1abbb3a15768fdb7978cec09fb3f6e299/LICENSE#L1-L2" },
+]
+
+[[project]]
+id = "monte"
+name = "Monte"
+repo = "monad-xyz/monte"
+kind = "framework"
+layer = "execution"
+category = "exec-engines"
+also = ["harness"]
+orders = "live"
+license = "Apache-2.0"
+license_status = "open"
+license_file = "LICENSE"
+last_commit = "2026-12-26"
+last_sha = "27607c6af3d07debf141205c92759735472234e0"
+checked = "2026-12-26"
+evidence = "n/a"
+repro = "unverified"
+read = "readme"
+summary = "Monad Foundation's Rust and Python market-making framework: it records order books, tests signals, simulates queue position and latency, and trades live through the same Rust strategy loop on centralized exchanges and on-chain order books. The repository ships AGENTS.md rules and skills that teach a coding agent to add data sources and signals and to fit fair-value models."
+caveat = "A market-making engine, not an LLM trader: a coding agent helps build and test strategies, and the engine then quotes on its own. A live run starts stopped and sends no orders until an operator switches it to Normal in the LiveViewer page (or starts it with --initial-strategy-mode normal); after that nothing asks per order. It signs with private keys or exchange API keys you give it. Upstream calls it experimental and unaudited. Monte charges nothing on trades by default; an integrator fee applies on Aftermath only if you configure one. US equities are data only, through a paid Databento feed. The quickstart trades MON, the token of Monad's own chain."
+sources = [
+  { what = "orders", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L204" },
+  { what = "orders", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/docs/operations/live-strategies.md?plain=1#L69-L73" },
+  { what = "orders", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/docs/operations/live-strategies.md?plain=1#L87" },
+  { what = "keys", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/docs/operations/live-strategies.md?plain=1#L269-L276" },
+  { what = "interface", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L7-L9" },
+  { what = "interface", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L24" },
+  { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L216" },
+  { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L88-L94" },
+  { what = "limit", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/docs/venues/order-entry/aftermath-perps.md?plain=1#L152-L155" },
+  { what = "notes", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L121" },
+  { what = "license", url = "https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/LICENSE#L1-L2" },
 ]

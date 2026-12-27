@@ -5,6 +5,7 @@
 
 每個合併的 pull request 一行，最新的在最上面。
 
+- **2026-12-26** · [#30](https://github.com/orangejustin/awesome-agentic-trading/pull/30)：新增 Monad Foundation 的做市框架 Monte（帶給程式設計智慧體用的 skill）和 Equibles 官方託管的 MCP。按上游現狀重讀 6 個已收錄倉庫：CCXT 現在也官方託管了一個唯讀 MCP。Condor 和 CCXT 的條目補上了各自 1 個基點的 builder 費，OpenCLI 的條目註明 README 裡有贊助商連結。
 - **2026-12-24** · [#29](https://github.com/orangejustin/awesome-agentic-trading/pull/29)：把七篇論文的首版日期改成 arXiv 記錄的日期，並按作者在新版本裡的改名，把 From Knowing to Doing 的標題更新為 KTD-FIN，每週來源核驗重新通過。
 - **2026-12-22** · [#28](https://github.com/orangejustin/awesome-agentic-trading/pull/28)：調整 CONTRIBUTING 的收錄門檻：第 6 條現在只要有一項外部使用的證據，不再要求倉庫公開滿 90 天、三個月份有提交，也不再要求託管服務公開滿六個月。這一條也適用於官方工具和官方託管 MCP；新收錄的條目如果能下單，還要寫明訂單由誰批准、服務由誰運營、額外收多少費用。
 - **2026-12-17** · [#24](https://github.com/orangejustin/awesome-agentic-trading/pull/24)：新增 21 個倉庫，包括 Webull、Alpaca、Public、Polymarket、Binance、韓國投資證券和 Crypto.com 的官方智慧體工具，以及 Freqtrade、QFinZero、LiveOption、FinanceHarness、Kensho 的 kfinance、Equibles 和 PineTS；新增 Kalshi、Public、Webull、Tradier、Upstox 五個官方託管 MCP、十篇論文，時間線加上 Public 的 Agents 預覽版。下架 Kalshi AI Trading Bot：它的 README 開頭換成了返傭連結，原先公開的“測不出優勢”結論也刪掉了。IBKR AI 分區的額度按官方 FAQ 更新，另有 33 個已收錄倉庫按上游現狀重新核對，其中 6 個改了文字。
