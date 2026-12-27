@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dfe6da?labelColor=5e5c56" alt="许可证：MIT"></a>
 </p>
 
-<p align="center"><sub><!-- gen:headline -->116 个仓库（98 个开源 · 7 个混合或受限许可 · 11 个许可待确认）· 89 篇论文 · 49 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline --> · <a href="#收录原则">条目怎么核查</a></sub></p>
+<p align="center"><sub><!-- gen:headline -->117 个仓库（99 个开源 · 7 个混合或受限许可 · 11 个许可待确认）· 89 篇论文 · 49 篇文章与帖子 · 5 个深度拆解<!-- /gen:headline --> · <a href="#收录原则">条目怎么核查</a></sub></p>
 
 <p align="center">
   <b><a href="#从这里开始">从这里开始</a></b> &nbsp;·&nbsp;
@@ -76,7 +76,7 @@
 |---|---|---|---|---|
 | [1. 数据层](layers/data.md) | 智能体知道什么？什么时候知道的？ | 26 | 6 | 7 |
 | [2. Agent 层](layers/agent.md) | 看到信号之后，它得出什么结论，理由是什么？ | 12 | 26 | 3 |
-| [3. 执行层](layers/execution.md) | 决策如何安全地变成成交？ | 26 | 3 | 13 |
+| [3. 执行层](layers/execution.md) | 决策如何安全地变成成交？ | 27 | 3 | 13 |
 | [4. Harness 层](layers/harness.md) | 结果是真的吗？一旦失效，我们能及时发现吗？ | 28 | 35 | 16 |
 | [5. 应用层](layers/application.md) | 它替用户端到端完成哪些工作？ | 24 | 12 | 10 |
 <!-- /gen:stack -->
@@ -138,6 +138,7 @@
 
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp)：CoinMarketCap 官方托管的 MCP：加密资产报价、市场指标、技术分析、新闻和热门叙事，需要 API key。
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp)：Dune 官方托管的 MCP：查找数据表，对解码后的链上数据编写并运行 DuneSQL，按 API 额度计费。
+- [Equibles MCP (hosted)](https://equibles.com/docs/mcp)：Equibles 官方托管的 MCP：可搜索的 SEC 文件和财报电话会议记录、基本面、13F 持仓、内部人和国会议员交易，以及美国和国际上市股票的价格。
 - [Glassnode MCP Server](https://docs.glassnode.com/integrations-and-tools/glassnode-mcp-server)：Glassnode 官方托管的 MCP（测试版）：加密资产的链上指标，不用 key 时只有 30 天历史。
 - [Kalshi MCP Server](https://docs.kalshi.com/getting_started/mcp)：Kalshi 官方托管的 MCP：预测市场的价格、规则和订单簿，登录后还能读自己的持仓；不能下单。
 - [Quiver Quantitative MCP](https://api.quiverquant.com/mcp-server/)：Quiver Quantitative 官方托管的 MCP：国会议员交易、游说、政府合同和 Polymarket 赔率；内部人交易和 13F 数据要更高一档的方案。
@@ -183,13 +184,13 @@ Bitpont MCP、IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinho
 
 ### 3. 执行层：智能体如何下单
 
-[全部 26 个仓库，附限制和证据 →](layers/execution.md)
+[全部 27 个仓库，附限制和证据 →](layers/execution.md)
 
 <a name="broker-and-venue-tools-for-agents"></a>
 
 #### 券商与交易场所工具
 
-- [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/c8ac0b4547f98559a626166f50b9fe24c0e18ad9/mcp/README.md?plain=1#L16-L22)：统一接入 100 多家加密货币交易所的 API，现在还带一个围绕安全护栏设计的官方 MCP 服务。
+- [CCXT (with ccxt-mcp)](https://github.com/ccxt/ccxt) [⚡](https://github.com/ccxt/ccxt/blob/4c78eaf0e4c209b75e55f2b173ebc772331b4148/mcp/README.md?plain=1#L19-L25)：统一接入 100 多家加密货币交易所的 API，现在还带一个围绕安全护栏设计的官方 MCP 服务。
 - [AgentKit](https://github.com/coinbase/agentkit) [⚡](https://github.com/coinbase/agentkit/blob/0d52c8da0e55102e6159892a92876d36ba61d76d/README.md?plain=1#L200-L204)：为 AI 智能体提供加密钱包与链上操作：转账、兑换、支付。
 - [Alpaca MCP Server](https://github.com/alpacahq/alpaca-mcp-server) [⚡](https://github.com/alpacahq/alpaca-mcp-server/blob/9daa38cc41d2327467b8dd83cceb06b457074cbc/README.md?plain=1#L245-L258)：让 LLM 客户端查询行情并通过 Alpaca 下单的 MCP 服务器。
 - [Kraken CLI](https://github.com/krakenfx/kraken-cli) [⚡](https://github.com/krakenfx/kraken-cli/blob/981418e32c40f523628d0f359af729194fe936c7/README.md?plain=1#L116-L118)：Kraken 官方命令行与 MCP 服务：实盘下单、出入金，并内置按实时价格成交的模拟引擎。
@@ -200,16 +201,17 @@ Bitpont MCP、IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinho
 
 #### 交易引擎与下单流程
 
-- [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/49125fa070b5e48cf0663fc917f8be3024ea010d/README.md?plain=1#L61)：事件驱动引擎，同一份策略代码既能回测也能实盘。
+- [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) [⚡](https://github.com/nautechsystems/nautilus_trader/blob/32da20f640e4b52829265c56e9db6e7b46fa488f/README.md?plain=1#L61)：事件驱动引擎，同一份策略代码既能回测也能实盘。
 - [LEAN](https://github.com/QuantConnect/Lean) [⚡](https://github.com/QuantConnect/Lean/blob/2f0b9b5529c817569d452e5ccac4b1aee046e0e4/readme.md?plain=1#L97)：用于研究、回测与实盘交易的事件驱动交易引擎。
 - [FinRL-X (FinRL-Trading)](https://github.com/AI4Finance-Foundation/FinRL-Trading) [⚡](https://github.com/AI4Finance-Foundation/FinRL-Trading/blob/4409abe925c904e570be78ebfb5e77ac3491dff8/README.md?plain=1#L61) [🔬](docs/teardowns/finrl-x.md)：围绕目标权重的流水线：既能回测目标权重，也能把它们发给券商下单。
 - [Freqtrade](https://github.com/freqtrade/freqtrade) [⚡](https://github.com/freqtrade/freqtrade/blob/61ae2c7b71dd0fd681f2c6aef2e348e9e8504607/freqtrade/exchange/exchange.py#L1515)：加密货币交易机器人：回测、dry-run、REST API 和 Telegram 控制，FreqAI 里带强化学习智能体。
+- [Monte](https://github.com/monad-xyz/monte) [⚡](https://github.com/monad-xyz/monte/blob/27607c6af3d07debf141205c92759735472234e0/README.md?plain=1#L204)：Rust 和 Python 做市框架：回放、模拟和实盘用同一套策略循环，附带给编程智能体用的 skill。
 
 <a name="official-broker-mcps-hosted-closed-source"></a>
 
 #### 券商官方 MCP（托管、闭源）
 
-- [Bitpont MCP](https://www.bitpont.com/developers/agent-connections/) [⚡](https://www.bitpont.com/help/ai-agents/wallet-signing-and-order-recovery/)：Bitpont 可比较代币兑换与跨链桥报价。钱包逐笔签名，也可一次授权指定的一组订单。
+- [Bitpont MCP](https://www.bitpont.com/developers/agent-connections/) [⚡](https://www.bitpont.com/help/ai-agents/wallet-signing-and-order-recovery/)：Bitpont 可比较代币兑换与跨链桥报价。用户逐笔签名，也可一次授权指定的一组订单。
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：盈透证券官方托管的 MCP：每笔订单由你自己审批，或者让智能体在有资金上限的 AI 分区里自主交易。
 - [Public MCP (hosted)](https://public.com/mcp-trading) [⚡](https://public.com/mcp-trading)：Public 官方托管的 MCP（mcp.public.com）：实盘交易美股、ETF、期权、加密资产和债券，不一定逐笔确认；和 Public 开源、需要自己运行的服务器是两回事。
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：Robinhood 官方托管的 MCP：只在单独的 Agentic 账户里交易，下单前可以先审核。
@@ -260,7 +262,7 @@ Bitpont MCP、IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinho
 
 - [Harbor](https://github.com/harbor-framework/harbor)：容器化的智能体评测框架：任务、写入奖励的独立验证器、基准与 RL 轨迹。
 - [Harness²](https://github.com/google-research/harness2)：在不改模型权重的前提下按任务调优智能体 Harness（提示词、工具、记忆、技能）的研究框架。
-- [Langfuse](https://github.com/langfuse/langfuse) [❓](https://github.com/langfuse/langfuse/blob/3f5a1bec99be5aadb5b46d95e91bd380faf77052/LICENSE)：可自托管的平台，为 LLM 应用和智能体提供追踪、提示词管理和评测。
+- [Langfuse](https://github.com/langfuse/langfuse) [❓](https://github.com/langfuse/langfuse/blob/c2cd4f9fa09437cfc9c0557622ea969b1822da67/LICENSE)：可自托管的平台，为 LLM 应用和智能体提供追踪、提示词管理和评测。
 - [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)：用 Python 从零逐步搭建小型编程智能体 Harness 的教程。
 - [Pi (with Pi Durable)](https://github.com/earendil-works/pi)：极简、可改造的 TypeScript 智能体 Harness；Pi Durable 为每一步做检查点，崩溃后可续跑。
 - [另有 2 个 →](layers/harness.md#agent-harness-loops-evals-traces-and-state)

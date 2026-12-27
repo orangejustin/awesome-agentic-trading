@@ -1,11 +1,14 @@
 # Official hosted MCPs: agent connections that a broker, exchange or data provider runs itself. They are listed as
-# services, not as code, so they are not repository entries (CONTRIBUTING, "Official hosted MCPs"), even when the
-# provider also publishes code for running one yourself. They show in every layer page named in `layers`, marked 🏢 (hosted, closed source). The README lists each once: broker services under
-# Execution, data services under Data. Every fact comes from the provider's own pages, cited in `sources`
-# (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
+# services, not as code, so they are not repository entries, even when the provider also publishes code for running
+# one yourself. CONTRIBUTING, "Official hosted MCPs", sets the bar, including one sign of use by someone outside the
+# provider. They show in every layer page named in `layers`, marked 🏢 (hosted, closed source). The README lists each
+# once: broker services under Execution, data services under Data. Every fact comes from the provider's own pages,
+# cited in `sources` (what = "data", "orders" or "limit"). `checked` is the day those pages were read.
 #   reads        what the agent can read through it
-#   orders       "live" or "paper" when it can place orders, "none" for data services
-#   order_path   only when it places orders: who approves an order, and what limits apply
+#   orders       "live" or "paper" when it can place orders or prepares them for the user to approve or sign, else "none"
+#   order_path   only when it places orders: who approves or signs an order (or that the pages describe no such step),
+#                what limits apply, the operator if `provider` does not make it clear, any fee the service adds to a
+#                trade, and any referral program paid out of trading fees
 #   brief        one line for the home page (brief_zh too): what it is and, for brokers, how orders get placed
 #   limit        the one thing a reader should know before connecting an account
 
@@ -267,24 +270,47 @@ sources = [
 ]
 
 [[service]]
+id = "equibles-mcp"
+brief = "Equibles' hosted MCP: searchable SEC filings and earnings-call transcripts, fundamentals, 13F, insider and congressional trades and prices for US and international listings"
+brief_zh = "Equibles 官方托管的 MCP：可搜索的 SEC 文件和财报电话会议记录、基本面、13F 持仓、内部人和国会议员交易，以及美国和国际上市股票的价格"
+name = "Equibles MCP (hosted)"
+provider = "Equibles"
+url = "https://equibles.com/docs/mcp"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-26"
+reads = "181 research tools: SEC filing search and reading, earnings-call transcripts, financial statements, valuation, analyst estimates, prices and technicals, options, short interest, 13F holders, funds and ETFs, insider and congressional trades, economic series, futures positioning, crypto and forex. Portfolio tools save lots and a watchlist to the user's own Equibles account."
+reads_zh = "181 个研究工具：SEC 文件的搜索和阅读、财报电话会议记录、财务报表、估值、分析师预期、价格和技术指标、期权、卖空数据、13F 持有人、基金和 ETF、内部人和国会议员交易、经济数据、期货持仓、加密资产和外汇。投资组合类工具只把持仓批次和自选股存进用户自己的 Equibles 账户。"
+limit = "Needs an Equibles account. The free plan allows 100 requests a day, shared with the REST API; live quotes and option chains need a paid plan. The self-hosted Equibles repository in this list has fewer tools."
+limit_zh = "需要 Equibles 账户。免费方案每天 100 次请求，和 REST API 共用；实时报价和期权链要付费方案。本清单里自托管的 Equibles 仓库工具更少。"
+sources = [
+  { what = "data", url = "https://equibles.com/docs/mcp" },
+  { what = "data", url = "https://equibles.com/docs/mcp/tools" },
+  { what = "limit", url = "https://equibles.com/docs/mcp" },
+  { what = "limit", url = "https://equibles.com/pricing" },
+]
+
+[[service]]
 id = "bitpont-mcp"
-brief = "Bitpont compares swap and bridge quotes. A wallet signs each trade or approves a specific set of orders."
-brief_zh = "Bitpont 可比较代币兑换与跨链桥报价。钱包逐笔签名，也可一次授权指定的一组订单。"
+brief = "Bitpont compares swap and bridge quotes. The user signs each trade or approves a specific set of orders."
+brief_zh = "Bitpont 可比较代币兑换与跨链桥报价。用户逐笔签名，也可一次授权指定的一组订单。"
 name = "Bitpont MCP"
-provider = "Bitpont"
+provider = "Bitpont (LIMIT SRL)"
 url = "https://www.bitpont.com/developers/agent-connections/"
 layers = ["data", "execution"]
 orders = "live"
-checked = "2026-12-18"
-reads = "Public DeFi market data, lending rates, swap and bridge quotes, and the delivery status of a bridge transfer."
-reads_zh = "可查询公开的 DeFi 市场数据、借贷利率、代币兑换与跨链桥报价，以及跨链转账的到账状态。"
-order_path = "The agent prepares a trade for the wallet to sign. A customer can also sign a session approval covering only the listed trade tickets."
-order_path_zh = "智能体准备交易，由钱包签名。客户也可签署会话授权，仅允许执行清单中列出的交易。"
-limit = "To recover a request after a timeout, the client needs the original workspace and request ID. A new ID starts a separate request."
-limit_zh = "请求超时后，客户端须使用原工作区和原请求 ID 才能找回记录。换用新 ID 会另发一次请求。"
+checked = "2026-12-27"
+reads = "DeFi markets, lending rates, swap and bridge quotes, and the delivery status of a bridge transfer."
+reads_zh = "可查询 DeFi 市场数据、借贷利率、代币兑换与跨链桥报价，以及跨链转账的到账状态。"
+order_path = "LIMIT SRL operates Bitpont. The agent prepares a trade for the user to sign with a wallet. A user can also sign a session approval covering only the listed trade tickets."
+order_path_zh = "Bitpont 由 LIMIT SRL 运营。智能体准备交易，用户用钱包签名。用户也可签署会话授权，仅允许执行清单中列出的交易。"
+limit = "Most swap routes carry a 0.40% interface fee in addition to venue and network costs. Bitpont charges 0% on 1inch market swaps and on KyberSwap market swaps on Etherlink and MegaETH. Its referral program pays inviters 20% of qualifying fees Bitpont receives."
+limit_zh = "除交易平台和网络费用外，多数兑换路径还收取 0.40% 的界面费。通过 1inch 进行市价兑换，或在 Etherlink 和 MegaETH 上通过 KyberSwap 进行市价兑换，Bitpont 均不收取界面费。推荐计划将 Bitpont 实际收到的符合条件的手续费的 20% 分给邀请人。"
 sources = [
   { what = "data", url = "https://www.bitpont.com/developers/agent-connections/" },
   { what = "data", url = "https://www.bitpont.com/developers/free-access/" },
   { what = "orders", url = "https://www.bitpont.com/help/ai-agents/wallet-signing-and-order-recovery/" },
-  { what = "limit", url = "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/" },
+  { what = "orders", url = "https://www.bitpont.com/terms/" },
+  { what = "limit", url = "https://www.bitpont.com/fees/" },
+  { what = "limit", url = "https://www.bitpont.com/referrals/" },
 ]
