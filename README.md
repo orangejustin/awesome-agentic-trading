@@ -115,6 +115,7 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 
 #### Official data MCPs (hosted, closed source)
 
+- [aikstockdata MCP](https://aikstockdata.com/en/mcp) — aikstockdata's hosted MCP: Korean stocks' daily closes, DART filings with receipt times, earnings, and price moves after filings by filing type, with no account or key.
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp) — CoinMarketCap's hosted MCP: crypto quotes, market metrics, technical analysis, news and trending narratives, with an API key.
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp) — Dune's hosted MCP: find tables, then write and run DuneSQL over decoded on-chain data, paid for in API credits.
 - [Equibles MCP (hosted)](https://equibles.com/docs/mcp) — Equibles' hosted MCP: searchable SEC filings and earnings-call transcripts, fundamentals, 13F, insider and congressional trades and prices for US and international listings.
