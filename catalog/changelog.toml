@@ -151,4 +151,4 @@ summary_zh = "新增 Monad Foundation 的做市框架 Monte（带给编程智能
 date = "2026-12-29"
 pr = 32
 summary = "Added aikstockdata's hosted MCP: daily closing prices, DART filings with receipt times and earnings for Korean stocks, with no account or key. Its data is for non-commercial use."
-summary_zh = "新增 aikstockdata 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告和财报，不需要账户或密钥。数据只能非商业使用。"
+summary_zh = "新增 aikstockdata 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告和财报，不需要账户或密钥。数据仅限非商业使用。"

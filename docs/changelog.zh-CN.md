@@ -5,7 +5,7 @@
 
 每个合并的 pull request 一行，最新的在最上面。
 
-- **2026-12-29** · [#32](https://github.com/orangejustin/awesome-agentic-trading/pull/32)：新增 aikstockdata 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告和财报，不需要账户或密钥。数据只能非商业使用。
+- **2026-12-29** · [#32](https://github.com/orangejustin/awesome-agentic-trading/pull/32)：新增 aikstockdata 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告和财报，不需要账户或密钥。数据仅限非商业使用。
 - **2026-12-26** · [#30](https://github.com/orangejustin/awesome-agentic-trading/pull/30)：新增 Monad Foundation 的做市框架 Monte（带给编程智能体用的 skill）和 Equibles 官方托管的 MCP。按上游现状重读 7 个已收录仓库：CCXT 官方现在也提供一个托管的只读 MCP。Condor 和 CCXT 的条目补上了各自 1 个基点的 builder 费，OpenCLI 的条目注明 README 里有赞助商链接。
 - **2026-12-24** · [#29](https://github.com/orangejustin/awesome-agentic-trading/pull/29)：把七篇论文的首版日期改成 arXiv 记录的日期，并按作者在新版本里的改名，把 From Knowing to Doing 的标题更新为 KTD-FIN，每周来源核验重新通过。
 - **2026-12-22** · [#28](https://github.com/orangejustin/awesome-agentic-trading/pull/28)：调整 CONTRIBUTING 的收录门槛：第 6 条现在只要有一项外部使用的证据，不再要求仓库公开满 90 天、三个月份有提交，也不再要求托管服务公开满六个月。这一条也适用于官方工具和官方托管 MCP；新收录的条目如果能下单，还要写明订单由谁批准、服务由谁运营、额外收多少费用。
