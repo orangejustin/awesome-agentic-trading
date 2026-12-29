@@ -136,6 +136,7 @@
 
 #### 数据商官方 MCP（托管、闭源）
 
+- [AI K-Stock Data MCP](https://aikstockdata.com/ai)：AI K-Stock Data 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告、财报，以及各类公告发布后的股价表现；不需要账户或密钥。
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp)：CoinMarketCap 官方托管的 MCP：加密资产报价、市场指标、技术分析、新闻和热门叙事，需要 API key。
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp)：Dune 官方托管的 MCP：查找数据表，对解码后的链上数据编写并运行 DuneSQL，按 API 额度计费。
 - [Equibles MCP (hosted)](https://equibles.com/docs/mcp)：Equibles 官方托管的 MCP：可搜索的 SEC 文件和财报电话会议记录、基本面、13F 持仓、内部人和国会议员交易，以及美国和国际上市股票的价格。

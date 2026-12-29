@@ -146,3 +146,9 @@ pr = 30
 repos = 1
 summary = "Added Monte, Monad Foundation's market-making framework with skills for coding agents, and Equibles' hosted MCP. Re-read seven listed repositories at their current upstream: CCXT now also hosts a read-only MCP endpoint. Condor and CCXT entries now state their 1 bps builder fees, and OpenCLI's says its README carries sponsor links."
 summary_zh = "新增 Monad Foundation 的做市框架 Monte（带给编程智能体用的 skill）和 Equibles 官方托管的 MCP。按上游现状重读 7 个已收录仓库：CCXT 官方现在也提供一个托管的只读 MCP。Condor 和 CCXT 的条目补上了各自 1 个基点的 builder 费，OpenCLI 的条目注明 README 里有赞助商链接。"
+
+[[change]]
+date = "2026-12-29"
+pr = 32
+summary = "Added AI K-Stock Data's hosted MCP: daily closing prices, DART filings with receipt times and earnings for Korean stocks, with no account or key. Its data is for non-commercial use."
+summary_zh = "新增 AI K-Stock Data 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告和财报，不需要账户或密钥。数据只能非商业使用。"

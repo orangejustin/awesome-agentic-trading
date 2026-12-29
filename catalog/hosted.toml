@@ -289,3 +289,24 @@ sources = [
   { what = "limit", url = "https://equibles.com/docs/mcp" },
   { what = "limit", url = "https://equibles.com/pricing" },
 ]
+
+[[service]]
+id = "aikstockdata-mcp"
+brief = "AI K-Stock Data's hosted MCP: Korean stocks' daily closes, DART filings with receipt times, earnings and how prices moved after each type of filing, with no account or key"
+brief_zh = "AI K-Stock Data 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告、财报，以及各类公告发布后的股价表现；不需要账户或密钥"
+name = "AI K-Stock Data MCP"
+provider = "SB Co., Ltd. (aikstockdata.com)"
+url = "https://aikstockdata.com/ai"
+layers = ["data"]
+orders = "none"
+checked = "2026-12-29"
+reads = "12 tools for KOSPI, KOSDAQ and KONEX stocks: daily closing prices and history, a market summary, rankings and a stock screener, DART filings with receipt time and market session, earnings including preliminary results, an earnings calendar, and price moves after each type of filing."
+reads_zh = "12 个工具，覆盖 KOSPI、KOSDAQ 和 KONEX 股票：每日收盘价及历史、市场概况、排行和选股、带受理时间和盘前盘中盘后标记的 DART 公告、含初步业绩的财报、财报日历，以及各类公告发布后的股价变动。"
+limit = "Not real-time: prices are the previous trading day's close, updated once per trading day. It has no intraday prices, ETFs, investor flows, dividends, balance sheets or consensus estimates. The data is for non-commercial use with attribution; commercial redistribution is not allowed."
+limit_zh = "不是实时数据：价格是上一个交易日的收盘价，每个交易日更新一次。没有盘中价格、ETF、投资者资金流向、股息、资产负债表和一致预期。数据只能非商业使用并须注明出处，不允许商业再分发。"
+sources = [
+  { what = "data", url = "https://aikstockdata.com/ai" },
+  { what = "limit", url = "https://aikstockdata.com/llms.txt" },
+  { what = "limit", url = "https://aikstockdata.com/data/public/index.json" },
+  { what = "limit", url = "https://aikstockdata.com/terms" },
+]
