@@ -5,7 +5,7 @@
 
 One line per merged pull request, newest first.
 
-- **2026-12-29** · [#32](https://github.com/orangejustin/awesome-agentic-trading/pull/32): Added AI K-Stock Data's hosted MCP: daily closing prices, DART filings with receipt times and earnings for Korean stocks, with no account or key. Its data is for non-commercial use.
+- **2026-12-29** · [#32](https://github.com/orangejustin/awesome-agentic-trading/pull/32): Added aikstockdata's hosted MCP: daily closing prices, DART filings with receipt times and earnings for Korean stocks, with no account or key. Its data is for non-commercial use.
 - **2026-12-26** · [#30](https://github.com/orangejustin/awesome-agentic-trading/pull/30): Added Monte, Monad Foundation's market-making framework with skills for coding agents, and Equibles' hosted MCP. Re-read seven listed repositories at their current upstream: CCXT now also hosts a read-only MCP endpoint. Condor and CCXT entries now state their 1 bps builder fees, and OpenCLI's says its README carries sponsor links.
 - **2026-12-24** · [#29](https://github.com/orangejustin/awesome-agentic-trading/pull/29): Corrected the first-version dates of seven papers to the dates arXiv records, and updated the title of KTD-FIN (formerly From Knowing to Doing), which its authors renamed in a new version, so the weekly source check passes again.
 - **2026-12-22** · [#28](https://github.com/orangejustin/awesome-agentic-trading/pull/28): Changed the admission bar in CONTRIBUTING: rule 6 now asks for one sign of use by someone else and no longer sets a minimum age, a commit history or six months for hosted services. It now covers official tools and hosted MCPs too, and a new entry that can place orders says who approves an order, who operates the service and what fee it adds.
