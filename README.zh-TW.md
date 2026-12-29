@@ -148,6 +148,7 @@
 - [Upstox MCP](https://upstox.com/developer/api-documentation/mcp-integration)：Upstox 官方託管的 MCP：唯讀訪問持倉、訂單、頭寸、共同基金和資金；不能交易。
 
 IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinhood Trading MCP、Tradier MCP、Webull Cloud MCP 也屬於這一層，列在[執行層](#3-execution-layer-how-it-acts)。
+IBKR AI Integration (official MCP)、OursMeme Perpetual DEX MCP、Robinhood Trading MCP 也屬於這一層，列在[執行層](#3-execution-layer-how-it-acts)。
 
 <a name="2-agent-layer-how-it-thinks"></a>
 
@@ -215,6 +216,7 @@ IBKR AI Integration (official MCP)、Public MCP (hosted)、Robinhood Trading MCP
 
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133)：盈透證券官方託管的 MCP：每筆訂單由你自己審批，或者讓智慧體在有資金上限的 AI 分區裡自主交易。
 - [Public MCP (hosted)](https://public.com/mcp-trading) [⚡](https://public.com/mcp-trading)：Public 官方託管的 MCP（mcp.public.com）：實盤交易美股、ETF、期權、加密資產和債券，不一定逐筆確認；和 Public 開源、需要自己執行的伺服器是兩回事。
+- [OursMeme Perpetual DEX MCP](https://ours.meme/agent.md) [📝](https://ours.meme/baw.md?lang=en)：OursMeme 官方託管的 BNB Chain 永續合約 DEX MCP（測試網）：提供行情資料，以及透過會話金鑰或 Binance Agentic Wallet 免交私鑰執行受限下單。
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/)：Robinhood 官方託管的 MCP：只在單獨的 Agentic 帳戶裡交易，下單前可以先審核。
 - [Tradier MCP](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp) [⚡](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp)：Tradier 官方託管的 MCP：報價、期權鏈和帳戶資料，可下股票、期權和括號單；模擬還是實盤由 token 決定。
 - [Webull Cloud MCP](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/) [⚡](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/)：Webull 官方託管的 Cloud MCP：行情、帳戶和自選股；下單隻生成指令，要在 Webull App 裡確認，這一點和 Webull 開源、需要自己執行的伺服器不同。

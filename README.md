@@ -126,6 +126,7 @@ Each topic below shows up to five picks, one line each. Every repository, its ma
 - [Upstox MCP](https://upstox.com/developer/api-documentation/mcp-integration) — Upstox's hosted MCP: read-only access to holdings, orders, positions, mutual funds and funds; it cannot trade.
 
 IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, Tradier MCP and Webull Cloud MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
+IBKR AI Integration (official MCP), OursMeme Perpetual DEX MCP and Robinhood Trading MCP belong here too and are listed under [Execution layer](#3-execution-layer-how-it-acts).
 
 ### 2. Agent layer: how it thinks
 
@@ -177,6 +178,7 @@ IBKR AI Integration (official MCP), Public MCP (hosted), Robinhood Trading MCP, 
 
 - [IBKR AI Integration (official MCP)](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) [⚡](https://www.interactivebrokers.com/support/faq/content/connecting-ibkr-account-ai-platform-1437187133) — Interactive Brokers' hosted MCP: approve each order yourself, or let the agent trade inside a capped AI Partition.
 - [Public MCP (hosted)](https://public.com/mcp-trading) [⚡](https://public.com/mcp-trading) — Public's hosted MCP at mcp.public.com: live trades in US stocks, ETFs, options, crypto and bonds, not always confirmed one by one; separate from Public's open-source server that you run yourself.
+- [OursMeme Perpetual DEX MCP](https://ours.meme/agent.md) [📝](https://ours.meme/baw.md?lang=en) — OursMeme's hosted BNB Chain perpetual DEX MCP (testnet): market data and bounded non-custodial order execution via session keys or Binance Agentic Wallet.
 - [Robinhood Trading MCP](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) [⚡](https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/) — Robinhood's hosted MCP: trades only in a separate Agentic account, with an optional review step.
 - [Tradier MCP](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp) [⚡](https://docs.tradier.com/brokerage-api/using-ai/tradier-mcp) — Tradier's hosted MCP: quotes, option chains and account data, with stock, option and bracket orders on a paper or live account chosen by token.
 - [Webull Cloud MCP](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/) [⚡](https://developer.webull.com/apis/docs/AI-friendly-Resources/mcp/) — Webull's hosted Cloud MCP: market data, account and watchlists; orders are instructions you confirm in the Webull app, unlike Webull's open-source server that you run yourself.
