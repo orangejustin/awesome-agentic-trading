@@ -293,7 +293,7 @@ sources = [
 [[service]]
 id = "aikstockdata-mcp"
 brief = "aikstockdata's hosted MCP: Korean stocks' daily closes, DART filings with receipt times, earnings, and price moves after filings by filing type, with no account or key"
-brief_zh = "aikstockdata 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告、财报，以及按公告类型统计的公告后股价表现；不需要账户或密钥"
+brief_zh = "aikstockdata 官方托管的 MCP：韩国股票的每日收盘价、带受理时间的 DART 公告、财报，以及按公告种类统计的公告后股价表现；不需要账户或密钥"
 name = "aikstockdata MCP"
 provider = "SB Co., Ltd. (aikstockdata.com)"
 url = "https://aikstockdata.com/en/mcp"
@@ -301,7 +301,7 @@ layers = ["data"]
 orders = "none"
 checked = "2026-12-29"
 reads = "12 tools for KOSPI, KOSDAQ and KONEX stocks: daily closing prices, a market summary, rankings and a stock screener, DART filings with receipt time and market session, earnings including preliminary results, an earnings calendar, and market-adjusted price moves after filings, by filing type. One call lists at most 60 days of prices, and the filings tool covers the last 7 days; longer price histories are separate public files."
-reads_zh = "12 个工具，覆盖 KOSPI、KOSDAQ 和 KONEX 股票：每日收盘价、市场概况、排行和条件选股、带受理时间并标注盘前、盘中或盘后的 DART 公告、含初步业绩的财报、财报日历，以及按公告类型统计的公告后股价变动（已剔除大盘涨跌）。一次调用最多列出 60 天价格，公告工具只覆盖最近 7 天；更长的价格历史在另外的公开文件里。"
+reads_zh = "12 个工具，覆盖 KOSPI、KOSDAQ 和 KONEX 股票：每日收盘价、市场概况、排行和条件选股、带受理时间并标注盘前、盘中或盘后的 DART 公告、含初步业绩的财报、财报日历，以及按公告种类统计的公告后股价变动（已剔除大盘涨跌）。一次调用最多列出 60 天价格，公告工具只覆盖最近 7 天；更长的价格历史在另外的公开文件里。"
 limit = "Not real-time: prices are the previous trading day's close, updated once per trading day. It has no intraday prices, ETFs, investor flows, dividend history, balance sheets or consensus estimates. The data is for non-commercial use with attribution, and commercial redistribution is not allowed. Prices also carry the source's KOGL Type 4 terms, which bar commercial use and modification."
 limit_zh = "不是实时数据：价格是上一个交易日的收盘价，每个交易日更新一次。没有盘中价格、ETF、投资者资金流向、股息历史、资产负债表和一致预期。数据只能非商业使用并须注明出处，不允许商业再分发。价格数据还受来源方的 KOGL 第 4 类许可约束，禁止商业使用，也禁止修改。"
 sources = [

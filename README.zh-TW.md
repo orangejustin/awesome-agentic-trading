@@ -137,7 +137,7 @@
 
 #### 資料商官方 MCP（託管、閉源）
 
-- [aikstockdata MCP](https://aikstockdata.com/en/mcp)：aikstockdata 官方託管的 MCP：韓國股票的每日收盤價、帶受理時間的 DART 公告、財報，以及按公告型別統計的公告後股價表現；不需要帳戶或金鑰。
+- [aikstockdata MCP](https://aikstockdata.com/en/mcp)：aikstockdata 官方託管的 MCP：韓國股票的每日收盤價、帶受理時間的 DART 公告、財報，以及按公告種類統計的公告後股價表現；不需要帳戶或金鑰。
 - [CoinMarketCap MCP](https://coinmarketcap.com/api/documentation/ai-agent-hub/mcp)：CoinMarketCap 官方託管的 MCP：加密資產報價、市場指標、技術分析、新聞和熱門敘事，需要 API key。
 - [Dune MCP](https://docs.dune.com/docs/agents/mcp)：Dune 官方託管的 MCP：查詢資料表，對解碼後的鏈上資料編寫並執行 DuneSQL，按 API 額度計費。
 - [Equibles MCP (hosted)](https://equibles.com/docs/mcp)：Equibles 官方託管的 MCP：可搜尋的 SEC 文件和財報電話會議記錄、基本面、13F 持倉、內部人和國會議員交易，以及美國和國際上市股票的價格。
